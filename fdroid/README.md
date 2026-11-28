@@ -53,7 +53,9 @@ repository list.
       `fastlane/metadata/android/en-US/` (they supply F-Droid's Summary and
       Description, so do not duplicate those fields in the `.yml`). Changelogs
       `7.txt` and `700.txt` are present; `701.txt` and `702.txt` were removed
-      with the unpublished 32-bit/702 packages. Screenshots remain optional.
+      with the unpublished 32-bit/702 packages. Four phone screenshots show the
+      app name/header, the connected call screen, the server picker and the
+      language picker; they are mirrored into the local `fdroiddata` metadata.
 - [x] Confirm the F-Droid runner has enough disk: Jitsi's `node_modules` is
       about 6 GiB and the toolchain adds roughly 0.5 GiB. The local build
       succeeded with 22 GiB free.
@@ -67,10 +69,11 @@ repository list.
       fdroid build -v dev.communicator.helmchatrisen:700
       ```
 
-      Completed `2026-11-27` with fdroidserver 2.2.1. Plain `fdroid readmeta`
-      still fails on unrelated pre-existing `ac.ella.peerpop` metadata, hence
-      `-W ignore`. The full build succeeded from `62b575…` and produced the
-      arm64-v8a APK.
+      Completed with fdroidserver 2.2.1. Plain `fdroid readmeta` still fails on
+      unrelated pre-existing `ac.ella.peerpop` metadata, hence `-W ignore`. The
+      full build succeeded again on `2026-11-28` from `62b575…` after removing
+      the stale `Binaries:` reference and produced the arm64-v8a APK; the log is
+      `build/fdroid-logs/dev.communicator.helmchatrisen-700-20261128-183713.log`.
 - [x] Re-run `./gradlew :app:dependencies --configuration releaseRuntimeClasspath`
       on the tagged commit and confirm no Play Services, Firebase, GMS,
       install-referrer, Amplitude, Giphy or Google Sign-In dependency appears.
