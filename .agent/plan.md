@@ -1335,3 +1335,50 @@ HelmChatReborn is an Android voice communication (audio call) application tailor
   - fdroiddata contains the recipe and en-US fastlane texts for code 700
   - Metadata passes `rewritemeta` and targeted `lint -f`
   - Full `fdroid build` is verified locally; the inclusion merge request remains manual
+
+### Task_110_CaptureFdroidScreenshots: Capture phone screenshots for the F-Droid listing.
+- **Status:** COMPLETED (four real device captures; final full F-Droid build
+  verified afterwards)
+- **Updates:** Added screenshots under
+  `fastlane/metadata/android/en-US/images/phoneScreenshots/` from the running
+  version 1.7 app on the Android 37 emulator. After review and renames, the
+  final ordered set is `1.png` app name/header and main form, `2.png` connected
+  call screen with duration/participants and audio controls, `3.png` server
+  picker and `4.png` language picker. The earlier recent-rooms and standalone
+  room/form captures were dropped in the final ordering. No app code or UI
+  changed.
+- **Verification:** The installed package reports `versionName=1.7` and
+  `versionCode=7`. All four final files are valid non-interlaced 1080x2400 PNGs
+  with distinct SHA-256 hashes. `git diff --check` is clean.
+- **Acceptance Criteria:**
+  - F-Droid has screenshots from the actual app, including the app name and a
+    live call screen
+  - The final screenshot order matches the reviewed/renamed files
+  - No app source or UI behavior was changed only to produce the screenshots
+
+### Task_111_MirrorFdroidScreenshotsAndValidateMetadata: Mirror screenshots into fdroiddata.
+- **Status:** COMPLETED (metadata validation and final full F-Droid build passed)
+- **Updates:** Copied the four final screenshots plus `summary.txt`,
+  `description.txt` and changelog `700.txt` into
+  `metadata/dev.communicator.helmchatrisen/en-US/` in the local `fdroiddata`
+  checkout. Removed the stale six-screenshot copy after the review renamed the
+  fastlane files. During validation the recipe still contained a `Binaries:`
+  URL for the upstream signed APK; fdroidserver tried to compare that reference
+  with the source build, failed signature copying and rejected the build.
+  Removed `Binaries:` so F-Droid builds and signs from source. `fdroid/README.md`
+  now documents the four final screenshots.
+- **Verification:** With a temporary, restored `config.yml` rewrite for
+  fdroidserver 2.2.1, `fdroid rewritemeta dev.communicator.helmchatrisen`,
+  `fdroid lint -f dev.communicator.helmchatrisen` and `fdroid readmeta -W ignore`
+  passed after removing `Binaries:` and after the final four-screenshot sync.
+  `./scripts/fdroid-build-700.sh` then succeeded from `62b575…`; log
+  `build/fdroid-logs/dev.communicator.helmchatrisen-700-20261128-183713.log`.
+  The APK has versionCode `700` / versionName `1.7` and SHA-256
+  `0c0f091ba68ce13a1556c40c94d948977bc8bf7e0f647bcf1a1d699f713d7bf2`.
+  `config.yml` is unchanged in Git. `git diff --check` is clean in both
+  repositories.
+- **Acceptance Criteria:**
+  - Screenshots and texts are identical in fastlane and fdroiddata
+  - The recipe has no `Binaries:` reference to a signed upstream APK
+  - F-Droid metadata validation passes with fdroidserver 2.2.1
+  - `fdroiddata/config.yml` remains uncommitted and byte-for-byte unchanged

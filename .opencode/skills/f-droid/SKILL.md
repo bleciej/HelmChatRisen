@@ -105,6 +105,9 @@ Check every one of these before changing the recipe or helpers:
 
 - Exactly one build block, one `VercodeOperation`, code `700`, and an
   `arm64-v8a` `output` glob.
+- Do not declare `Binaries` for the upstream signed APK: fdroidserver compares
+  it with the source build, signature copying fails and the build is rejected.
+  F-Droid signs the source-built APK itself.
 - Changelogs contain `7.txt` and `700.txt`; codes `701`/`702` and their
   changelogs/helpers are gone.
 - `scripts/fdroid-install-deps.sh` installs Gradle 9.6.0 with the checksum from
