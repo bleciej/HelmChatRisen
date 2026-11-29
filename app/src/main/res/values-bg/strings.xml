@@ -9,6 +9,7 @@
     <string name="home_room_section">Стая</string>
     <string name="home_room_label">Име на стаята</string>
     <string name="home_room_placeholder">напр. nedelna-razhodka</string>
+    <string name="home_generate_room_name">Генериране на име на стая</string>
     <string name="home_display_name_label">Вашето име (по избор)</string>
     <string name="home_server_section">Сървър</string>
     <string name="home_server_custom_label">Адрес на Jitsi сървър</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Стабилен общностен проект на Freifunk München.</string>
     <string name="server_ccc_description">Сигурност и поверителност — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Анонимност — мрежовият колектив Systemli.</string>
+    <string name="server_inberlin_description">Независим общностен сървър от Берлин.</string>
+    <string name="server_opensuse_description">Общностен сървър на проекта openSUSE.</string>
     <string name="server_jitsi_description">Стабилен и сигурен проект на Jitsi.org.</string>
 
     <!-- Language selection -->

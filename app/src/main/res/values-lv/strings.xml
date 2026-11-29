@@ -9,6 +9,7 @@
     <string name="home_room_section">Telpa</string>
     <string name="home_room_label">Telpas nosaukums</string>
     <string name="home_room_placeholder">piem. svētdienas-brauciens</string>
+    <string name="home_generate_room_name">Ģenerēt istabas nosaukumu</string>
     <string name="home_display_name_label">Jūsu vārds (neobligāts)</string>
     <string name="home_server_section">Serveris</string>
     <string name="home_server_custom_label">Jitsi servera adrese</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Stabils kopienas projekts Freifunk München.</string>
     <string name="server_ccc_description">Drošība un privātums — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonimitāte — Systemli tīkla kolektīvs.</string>
+    <string name="server_inberlin_description">Neatkarīgs kopienas serveris no Berlīnes.</string>
+    <string name="server_opensuse_description">openSUSE projekta kopienas serveris.</string>
     <string name="server_jitsi_description">Stabils un drošs Jitsi.org projekts.</string>
 
     <!-- Language selection -->

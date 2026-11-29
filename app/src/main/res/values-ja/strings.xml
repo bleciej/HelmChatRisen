@@ -9,6 +9,7 @@
     <string name="home_room_section">ルーム</string>
     <string name="home_room_label">ルーム名</string>
     <string name="home_room_placeholder">例: sunday-ride</string>
+    <string name="home_generate_room_name">ルーム名を生成</string>
     <string name="home_display_name_label">あなたの名前（任意）</string>
     <string name="home_server_section">サーバー</string>
     <string name="home_server_custom_label">Jitsi サーバーアドレス</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Freifunk München による安定したコミュニティプロジェクト。</string>
     <string name="server_ccc_description">セキュリティとプライバシー — Chaos Computer Club München。</string>
     <string name="server_systemli_description">匿名性 — Systemli ネットワークコレクティブ。</string>
+    <string name="server_inberlin_description">ベルリンの独立したコミュニティサーバー。</string>
+    <string name="server_opensuse_description">openSUSEプロジェクトのコミュニティサーバー。</string>
     <string name="server_jitsi_description">Jitsi.org による安定かつ安全なプロジェクト。</string>
 
     <!-- Language selection -->

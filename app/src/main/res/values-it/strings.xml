@@ -9,6 +9,7 @@
     <string name="home_room_section">Stanza</string>
     <string name="home_room_label">Nome della stanza</string>
     <string name="home_room_placeholder">es. giro-della-domenica</string>
+    <string name="home_generate_room_name">Genera nome della stanza</string>
     <string name="home_display_name_label">Il tuo nome (facoltativo)</string>
     <string name="home_server_section">Server</string>
     <string name="home_server_custom_label">Indirizzo del server Jitsi</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Progetto comunitario stabile di Freifunk München.</string>
     <string name="server_ccc_description">Sicurezza e privacy — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonimato — collettivo di rete Systemli.</string>
+    <string name="server_inberlin_description">Server comunitario indipendente da Berlino.</string>
+    <string name="server_opensuse_description">Server comunitario del progetto openSUSE.</string>
     <string name="server_jitsi_description">Progetto stabile e sicuro di Jitsi.org.</string>
 
     <!-- Language selection -->

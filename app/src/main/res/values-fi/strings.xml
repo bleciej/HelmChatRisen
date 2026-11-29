@@ -9,6 +9,7 @@
     <string name="home_room_section">Huone</string>
     <string name="home_room_label">Huoneen nimi</string>
     <string name="home_room_placeholder">esim. sunnuntaiajelu</string>
+    <string name="home_generate_room_name">Luo huoneen nimi</string>
     <string name="home_display_name_label">Nimesi (valinnainen)</string>
     <string name="home_server_section">Palvelin</string>
     <string name="home_server_custom_label">Jitsi-palvelimen osoite</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Vakaa yhteisöprojekti Freifunk Müncheniltä.</string>
     <string name="server_ccc_description">Turvallisuus ja yksityisyys — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonyymius — Systemli-verkkokollektiivi.</string>
+    <string name="server_inberlin_description">Riippumaton yhteisöpalvelin Berliinistä.</string>
+    <string name="server_opensuse_description">openSUSE-projektin yhteisöpalvelin.</string>
     <string name="server_jitsi_description">Jitsi.orgin vakaa ja turvallinen projekti.</string>
 
     <!-- Language selection -->

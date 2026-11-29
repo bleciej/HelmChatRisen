@@ -80,6 +80,11 @@ class HomeViewModel : ViewModel() {
         _uiState.update { it.copy(roomName = value) }
     }
 
+    /** Replaces the room name with a fresh random letter-only suggestion. */
+    fun onGenerateRoomName() {
+        _uiState.update { it.copy(roomName = RoomNameGenerator.generate()) }
+    }
+
     fun onDisplayNameChange(value: String) {
         _uiState.update { it.copy(displayName = value) }
     }

@@ -1382,3 +1382,54 @@ HelmChatReborn is an Android voice communication (audio call) application tailor
   - The recipe has no `Binaries:` reference to a signed upstream APK
   - F-Droid metadata validation passes with fdroidserver 2.2.1
   - `fdroiddata/config.yml` remains uncommitted and byte-for-byte unchanged
+
+### Task_112_AddBerlinAndOpenSuseServers: Add two public Jitsi presets and verify connectivity.
+- **Status:** COMPLETED (live and in-app joins verified; physical helmet routing on the S25 is still a separate manual check)
+- **Updates:** Added `https://meet.in-berlin.de` and `https://meet.opensuse.org` to
+  `JitsiServers.presets` (the second was supplied as a bare host and is canonicalized to HTTPS as
+  usual) with short descriptions in the English default and all 29 locale catalogs. Escaped the
+  apostrophe in the Turkish description for aapt2. Added `byUrl()` cases to `JitsiServersTest` and
+  extended `HomeViewModelTest.presets_containVisibleServers` with both hosts and the curated
+  server list in `README.md`. No Jitsi call, audio, routing or navigation code changed;
+  `JitsiCallManager.DEFAULT_SERVER_URL` stays `https://meet.ffmuc.net`.
+- **Verification:** Live checks: both hosts answer `/config.js` with HTTP 200 and a matching Jitsi
+  domain, neither enables `requireLogin` nor an active `authdomain`, and a fresh BOSH session was
+  created at `/http-bind` (`<body ... sid=... authid=...>` with XMPP stream features). Plain HTTP
+  probes of `/xmpp-websocket` returned 404/501 without a Jitsi handshake, which did not block the
+  client. On `emulator-5554`, the universal debug APK joined `helmchatprob` audio-only on both new
+  presets: the UI showed Connected/01:57 on `meet.in-berlin.de` and Connected/00:29 on
+  `meet.opensuse.org`, and logcat recorded `CONFERENCE_JOINED` for each; openSUSE negotiated
+  `wss://meet.opensuse.org/xmpp-websocket`. `./gradlew testDebugUnitTest lintDebug assembleDebug
+  --no-daemon` passed: 211 JVM tests (0 failures/errors), lint 0 errors (only pre-existing
+  warnings), and arm64-v8a / armeabi-v7a / universal debug APKs.
+- **Acceptance Criteria:**
+  - Both servers appear in the home-screen picker with localized descriptions
+  - Bare host and full HTTPS URL resolve to the same canonical preset
+  - Live config and BOSH connectivity confirmed for both servers
+  - Short audio-only in-app calls succeed on both new servers
+  - `assembleDebug`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: short audio-only call on each new server from the S25 to confirm helmet routing
+
+### Task_113_FixBaselineProfileInstallFailure: Restore Android Studio release APK deploys.
+- **Status:** COMPLETED (CLI and Studio-shaped install verified; final Android Studio Run click still a manual confirmation)
+- **Updates:** Kept the user's AGP 9.5.3 catalog bump. Android Studio 2026.2.2 reports compatibility only through AGP 9.5.1 and deploys AGP's separate per-SDK dex-metadata (`.dm`) profiles alongside the release APK; that install path returned `INSTALL_BASELINE_PROFILE_FAILED` on `emulator-5554` (API 37, x86_64). Comparing the cached AGP 9.5.2 and 9.5.3 source jars showed only `version.properties` differs, so reverting the bump would not change build behavior. Disabled only `android.installation.enableBaselineProfile` in `app/build.gradle.kts`, leaving `release.optimization.enable = true`, R8, resource shrinking and the embedded `assets/dexopt/baseline.prof` / `baseline.profm` unchanged. Aligned the current README and 1.7 release-note AGP references from 9.5.2 to 9.5.3 (the historical 9.5.1 entry stays unchanged) and documented the IDE-install opt-out.
+- **Verification:** `clean assembleRelease` passed with AGP 9.5.3. The clean output metadata no longer contains a `baselineProfiles` section, no `.dm` files are generated anywhere under `app/build`, and the signed release APKs still contain the embedded baseline profile. A second `assembleRelease` with Android Studio's injected ABI/API properties produced the same 43 MB IDE APK with no `.dm` files. `adb install-multiple -r -t --user current --full --dont-kill --skip-verification` of that IDE APK succeeded and the app launched to its main activity. `apksigner verify` passed for all release outputs (certificate SHA-256 `dbce6bc9199558ae86ed0774d300adc2ecdd97b6438ae60c8af9e871876254c2`). `./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 211 JVM tests (0 failures/errors/skipped), lint 0 errors / 25 pre-existing warnings, and arm64-v8a / armeabi-v7a / universal debug APKs. `git diff --check` is clean.
+- **Acceptance Criteria:**
+  - AGP remains at 9.5.3 and release optimization stays enabled
+  - Android Studio receives no separate `.dm` profiles for release installs
+  - The release APK still contains an embedded baseline profile
+  - Clean release build, IDE-shaped release build, install and launch succeed on the x86_64 emulator
+  - `testDebugUnitTest`, `lintDebug`, `assembleDebug` and `git diff --check` pass
+  - Manual: run the release configuration again from Android Studio to confirm the IDE no longer reports `INSTALL_BASELINE_PROFILE_FAILED`
+
+### Task_114_AddRoomNameGeneratorButton: Add a one-tap hyphenated three-word meeting-name suggestion.
+- **Status:** COMPLETED (unit tests, lint, debug build and on-device emulator interaction verified)
+- **Updates:** Added a 25-character `RoomNameGenerator` that combines three recognizable English words separated by hyphens plus a random `0-9` suffix (for example `Restful-Glorious-Silence6`). Restored the length-map approach: 58 adjectives and 71 nouns are grouped by word length, and adjective/adjective/noun triples are computed to consume exactly 22 characters; the two hyphens and trailing digit complete the 25-character name. Wired `HomeViewModel.onGenerateRoomName()` to replace the room-name field, and added a 56 dp `Icons.Filled.Casino` trailing icon button inside the room-name `OutlinedTextField`. Added `home_generate_room_name` content-description text to the default and all 29 locale catalogs. Updated the `HomeScreen` preview and all call sites. No Jitsi call, audio, routing or navigation behavior changed.
+- **Verification:** `./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 217 JVM tests (0 failures/errors/skipped), lint 0 errors / 25 pre-existing warnings, and arm64-v8a / armeabi-v7a / universal debug APKs. On `emulator-5554`, the installed universal debug APK exposed the `Generate room name` semantics node inside the room field; tapping it changed the empty field to `Restful-Glorious-Silence6`, and a second tap changed it to `Silver-Daring-Landscapes2`.
+- **Acceptance Criteria:**
+  - The generator button sits at the right edge of the room-name field and is icon-only
+  - Generated names are 25-character hyphen-separated triples of recognizable English words followed by a random digit 0-9
+  - Adjective and noun lists each contain at least 20 words and are grouped by length to keep the total at 25 characters
+  - Generated names contain only upper- and lowercase ASCII letters, hyphens and the trailing digit
+  - Tapping the button replaces the current room name with a new valid suggestion
+  - New generator and ViewModel tests pass, and lint/build remain clean

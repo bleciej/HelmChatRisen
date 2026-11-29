@@ -9,6 +9,7 @@
     <string name="home_room_section">חדר</string>
     <string name="home_room_label">שם החדר</string>
     <string name="home_room_placeholder">למשל נסיעת-יום-ראשון</string>
+    <string name="home_generate_room_name">צור שם חדר</string>
     <string name="home_display_name_label">השם שלך (אופציונלי)</string>
     <string name="home_server_section">שרת</string>
     <string name="home_server_custom_label">כתובת שרת Jitsi</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">פרויקט קהילתי יציב של Freifunk München.</string>
     <string name="server_ccc_description">אבטחה ופרטיות — Chaos Computer Club München.</string>
     <string name="server_systemli_description">אנונימיות — קולקטיב הרשת Systemli.</string>
+    <string name="server_inberlin_description">שרת קהילה עצמאי מברלין.</string>
+    <string name="server_opensuse_description">שרת קהילה של פרויקט openSUSE.</string>
     <string name="server_jitsi_description">פרויקט יציב ומאובטח של Jitsi.org.</string>
 
     <!-- Language selection -->

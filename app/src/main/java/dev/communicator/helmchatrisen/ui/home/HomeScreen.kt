@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Dns
@@ -109,6 +110,7 @@ fun HomeScreen(
     state: HomeUiState,
     recentRooms: List<RecentRoom>,
     onRoomNameChange: (String) -> Unit,
+    onGenerateRoomName: () -> Unit,
     onDisplayNameChange: (String) -> Unit,
     onUseCustomServerChange: (Boolean) -> Unit,
     onPresetServerSelected: (JitsiServer) -> Unit = {},
@@ -217,6 +219,7 @@ fun HomeScreen(
                     JoinCard(
                         state = state,
                         onRoomNameChange = onRoomNameChange,
+                        onGenerateRoomName = onGenerateRoomName,
                         onDisplayNameChange = onDisplayNameChange,
                         onUseCustomServerChange = onUseCustomServerChange,
                         onPresetServerSelected = onPresetServerSelected,
@@ -634,6 +637,7 @@ private fun ServerPicker(
 private fun JoinCard(
     state: HomeUiState,
     onRoomNameChange: (String) -> Unit,
+    onGenerateRoomName: () -> Unit,
     onDisplayNameChange: (String) -> Unit,
     onUseCustomServerChange: (Boolean) -> Unit,
     onPresetServerSelected: (JitsiServer) -> Unit,
@@ -665,6 +669,18 @@ private fun JoinCard(
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.home_room_label)) },
                 placeholder = { Text(stringResource(R.string.home_room_placeholder)) },
+                trailingIcon = {
+                    IconButton(
+                        onClick = onGenerateRoomName,
+                        modifier = Modifier.size(56.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Casino,
+                            contentDescription = stringResource(R.string.home_generate_room_name),
+                            tint = MotorcyclePrimary,
+                        )
+                    }
+                },
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
                 textStyle = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp),
@@ -961,6 +977,7 @@ private fun HomeScreenPreview() {
                 ),
             ),
             onRoomNameChange = {},
+            onGenerateRoomName = {},
             onDisplayNameChange = {},
             onUseCustomServerChange = {},
             onPresetServerSelected = {},

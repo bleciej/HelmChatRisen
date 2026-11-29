@@ -9,6 +9,7 @@
     <string name="home_room_section">Oda</string>
     <string name="home_room_label">Oda adı</string>
     <string name="home_room_placeholder">ör. pazar-sürüşü</string>
+    <string name="home_generate_room_name">Oda adı oluştur</string>
     <string name="home_display_name_label">Adınız (isteğe bağlı)</string>
     <string name="home_server_section">Sunucu</string>
     <string name="home_server_custom_label">Jitsi sunucu adresi</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Freifunk München topluluğunun istikrarlı projesi.</string>
     <string name="server_ccc_description">Güvenlik ve gizlilik — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonimlik — Systemli ağ kolektifi.</string>
+    <string name="server_inberlin_description">Berlin\'den bağımsız topluluk sunucusu.</string>
+    <string name="server_opensuse_description">openSUSE projesinin topluluk sunucusu.</string>
     <string name="server_jitsi_description">Jitsi.org tarafından geliştirilen istikrarlı ve güvenli proje.</string>
 
     <!-- Language selection -->

@@ -27,6 +27,17 @@ class HomeViewModelTest {
         assertFalse(state.canJoin)
     }
 
+    /** Verifies that the generator fills the form with a valid three-word room name. */
+    @Test
+    fun onGenerateRoomName_fillsValidRoomName() {
+        viewModel.onGenerateRoomName()
+
+        val roomName = viewModel.uiState.value.roomName
+        assertTrue(roomName.matches(Regex("[A-Z][a-z]+-[A-Z][a-z]+-[A-Z][a-z]+[0-9]")))
+        assertEquals(25, roomName.length)
+        assertTrue(viewModel.uiState.value.canJoin)
+    }
+
     @Test
     fun canJoin_requiresRoomName() {
         viewModel.onRoomNameChange("   ")
@@ -268,6 +279,8 @@ class HomeViewModelTest {
                 "freejitsi01.netcup.net",
                 "webex.muc.ccc.de",
                 "meet.systemli.org",
+                "meet.in-berlin.de",
+                "meet.opensuse.org",
             ),
             hosts,
         )

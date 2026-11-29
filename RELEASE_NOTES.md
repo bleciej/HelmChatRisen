@@ -322,7 +322,7 @@ and applies the latest invite-copy and PiP-position UI changes.
   version reports it.
 - Local debug APK output under `/app/debug/` and raw `.agent/*logcat*.txt`
   captures are ignored by Git.
-- Android Gradle Plugin is pinned to 9.5.2 in the version catalog.
+- Android Gradle Plugin is pinned to 9.5.3 in the version catalog.
 
 ### Verification
 
@@ -463,12 +463,15 @@ The following capabilities are carried forward into the current 1.7 build.
 
 ## Build & packaging
 
-- Gradle Kotlin DSL, version catalog and AGP 9.5.2; app source compatibility is
+- Gradle Kotlin DSL, version catalog and AGP 9.5.3; app source compatibility is
   Java 11 while the Gradle daemon JVM toolchain is 21.
 - SDK levels: `compileSdk 37.2` / `targetSdk 37` / `minSdk 26` (required by
   Jitsi Meet SDK 13.1.1 and Compose 1.13.0).
 - Release APK builds: per-ABI (`arm64-v8a`, `armeabi-v7a`) plus a universal APK,
   R8-minified and resource-shrunk.
+- IDE installs omit AGP's separate per-SDK dex-metadata (`.dm`) profiles because
+  Android Studio cannot install them on the x86_64 emulator; the compiled baseline
+  profile remains embedded at `assets/dexopt/baseline.prof`.
 - App Bundle builds (`bundle*`): ABI splits are disabled automatically to
   produce a single AAB-compatible shrunk-resources output.
 - Release signing is supplied out-of-band via all four Gradle properties

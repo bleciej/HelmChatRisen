@@ -9,6 +9,7 @@
     <string name="home_room_section">Δωμάτιο</string>
     <string name="home_room_label">Όνομα δωματίου</string>
     <string name="home_room_placeholder">π.χ. kyriakatiki-volta</string>
+    <string name="home_generate_room_name">Δημιουργία ονόματος δωματίου</string>
     <string name="home_display_name_label">Το όνομά σας (προαιρετικό)</string>
     <string name="home_server_section">Διακομιστής</string>
     <string name="home_server_custom_label">Διεύθυνση διακομιστή Jitsi</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Σταθερό κοινοτικό έργο του Freifunk München.</string>
     <string name="server_ccc_description">Ασφάλεια και ιδιωτικότητα — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Ανωνυμία — το δίκτυο συλλογικότητας Systemli.</string>
+    <string name="server_inberlin_description">Ανεξάρτητος κοινοτικός διακομιστής από το Βερολίνο.</string>
+    <string name="server_opensuse_description">Κοινοτικός διακομιστής του έργου openSUSE.</string>
     <string name="server_jitsi_description">Σταθερό και ασφαλές έργο του Jitsi.org.</string>
 
     <!-- Language selection -->

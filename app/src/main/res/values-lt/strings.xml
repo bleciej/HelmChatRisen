@@ -9,6 +9,7 @@
     <string name="home_room_section">Patalpa</string>
     <string name="home_room_label">Patalpos pavadinimas</string>
     <string name="home_room_placeholder">pvz. sekmadienio-vaziavimas</string>
+    <string name="home_generate_room_name">Sugeneruoti kambario pavadinimą</string>
     <string name="home_display_name_label">Jūsų vardas (neprivaloma)</string>
     <string name="home_server_section">Serveris</string>
     <string name="home_server_custom_label">Jitsi serverio adresas</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Stabilus bendruomenės projektas Freifunk München.</string>
     <string name="server_ccc_description">Saugumas ir privatumas — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonimiškumas — Systemli tinklo kolektyvas.</string>
+    <string name="server_inberlin_description">Nepriklausomas bendruomenės serveris iš Berlyno.</string>
+    <string name="server_opensuse_description">openSUSE projekto bendruomenės serveris.</string>
     <string name="server_jitsi_description">Stabilus ir saugus Jitsi.org projektas.</string>
 
     <!-- Language selection -->

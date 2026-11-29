@@ -359,6 +359,7 @@ fun HelmChatApp(
                         state = homeState,
                         recentRooms = recentRooms,
                         onRoomNameChange = homeViewModel::onRoomNameChange,
+                        onGenerateRoomName = homeViewModel::onGenerateRoomName,
                         onDisplayNameChange = homeViewModel::onDisplayNameChange,
                         onUseCustomServerChange = homeViewModel::onUseCustomServerChange,
                         onPresetServerSelected = homeViewModel::onPresetServerSelected,

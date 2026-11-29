@@ -16,7 +16,7 @@ Riders need reliable voice communication, not video. HelmChat strips everything 
 ## Features
 
 - Join or create an audio room on any Jitsi server.
-- Curated drop-down of public Jitsi servers (meet.ffmuc.net, freejitsi01.netcup.net, webex.muc.ccc.de, meet.systemli.org), plus support for custom self-hosted instances.
+- Curated drop-down of public Jitsi servers (meet.ffmuc.net, freejitsi01.netcup.net, webex.muc.ccc.de, meet.systemli.org, meet.in-berlin.de, meet.opensuse.org), plus support for custom self-hosted instances.
 - Optional **JWT token** field for token-authenticated Jitsi deployments.
 - **Recent rooms** — the last 8 rooms persist across restarts and can be re-joined with one tap, edited or deleted.
 - **Invite friends** — share a room invitation (room name + plain browser link) from the join screen or from an active call; recipients without the app can join in a browser.
@@ -35,7 +35,7 @@ Riders need reliable voice communication, not video. HelmChat strips everything 
 | VoIP          | Jitsi Meet SDK 13.1.1, built locally from source with `LIBRE_BUILD=true`        |
 | Audio routing | Android `AudioManager`, Bluetooth SCO/HFP                                       |
 | Persistence   | DataStore Preferences (recent rooms), SharedPreferences (language < Android 13) |
-| Build         | Gradle 9.6.0 (Kotlin DSL), AGP 9.5.2, version catalog                           |
+| Build         | Gradle 9.6.0 (Kotlin DSL), AGP 9.5.3, version catalog                           |
 | SDK levels    | compileSdk 37.2 / targetSdk 37 / minSdk 26                                      |
 
 ## Project layout

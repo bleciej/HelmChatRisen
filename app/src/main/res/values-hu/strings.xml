@@ -9,6 +9,7 @@
     <string name="home_room_section">Szoba</string>
     <string name="home_room_label">Szoba neve</string>
     <string name="home_room_placeholder">pl. vasarnapi-tura</string>
+    <string name="home_generate_room_name">Szoba nevének generálása</string>
     <string name="home_display_name_label">Neved (nem kötelező)</string>
     <string name="home_server_section">Szerver</string>
     <string name="home_server_custom_label">Jitsi szerver címe</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Stabil közösségi projekt a Freifunk Münchentől.</string>
     <string name="server_ccc_description">Biztonság és adatvédelem — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Névtelenség — a Systemli hálózati kollektíva.</string>
+    <string name="server_inberlin_description">Független közösségi szerver Berlinből.</string>
+    <string name="server_opensuse_description">Az openSUSE projekt közösségi szervere.</string>
     <string name="server_jitsi_description">A Jitsi.org stabil és biztonságos projektje.</string>
 
     <!-- Language selection -->

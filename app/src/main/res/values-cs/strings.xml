@@ -9,6 +9,7 @@
     <string name="home_room_section">Místnost</string>
     <string name="home_room_label">Název místnosti</string>
     <string name="home_room_placeholder">např. nedelni-jizda</string>
+    <string name="home_generate_room_name">Vygenerovat název místnosti</string>
     <string name="home_display_name_label">Vaše jméno (nepovinné)</string>
     <string name="home_server_section">Server</string>
     <string name="home_server_custom_label">Adresa serveru Jitsi</string>
@@ -72,6 +73,8 @@
     <string name="server_ffmuc_description">Stabilní komunitní projekt Freifunk München.</string>
     <string name="server_ccc_description">Bezpečnost a soukromí — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonymita — síťové kolektiv Systemli.</string>
+    <string name="server_inberlin_description">Nezávislý komunitní server z Berlína.</string>
+    <string name="server_opensuse_description">Komunitní server projektu openSUSE.</string>
     <string name="server_jitsi_description">Stabilní a bezpečný projekt od Jitsi.org.</string>
 
     <!-- Language selection -->
