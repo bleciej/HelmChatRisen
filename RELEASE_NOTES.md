@@ -366,6 +366,13 @@ source and advances the release metadata to version 1.7, code 7 and tag `V1.7`.
   commit with `LIBRE_BUILD=true`, strips the install-attribution/GMS hooks and
   verifies the published POMs. `setAudioOnly()` and the audio-only behavior are
   unchanged.
+- **Smaller release APKs:** `packaging.jniLibs.useLegacyPackaging = true` in
+  `app/build.gradle.kts` keeps the Jitsi/WebRTC/React Native `.so` files
+  compressed, like upstream Jitsi Meet; AGP 9 rejects
+  `android:extractNativeLibs` in the source manifest. The arm64 APK is 25 MB
+  (24.5 MiB) and armeabi-v7a 23 MB, down from ~41 MB and ~32 MB with
+  uncompressed libraries. Installation extracts the libraries, so installs take
+  longer and use more on-device storage.
 - **Release metadata:** `appVersionName = "1.7"`, `appVersionCode = 7`,
   `appReleaseTag = "V1.7"` and `appReleaseDate = "2026-11-29"`; the in-app
   Application info dialog and artifact names use the new version. The dialog

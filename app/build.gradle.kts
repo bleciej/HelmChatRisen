@@ -149,6 +149,14 @@ android {
         compose = true
         buildConfig = true
     }
+    packaging {
+        jniLibs {
+            // Keep Jitsi's WebRTC/React Native .so files compressed in the APK, like upstream
+            // Jitsi Meet. This roughly halves the per-ABI download at the cost of longer installs
+            // and extra extracted files in the app's data directory.
+            useLegacyPackaging = true
+        }
+    }
     testOptions {
         unitTests {
             isReturnDefaultValues = true

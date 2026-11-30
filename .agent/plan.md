@@ -1433,3 +1433,21 @@ HelmChatReborn is an Android voice communication (audio call) application tailor
   - Generated names contain only upper- and lowercase ASCII letters, hyphens and the trailing digit
   - Tapping the button replaces the current room name with a new valid suggestion
   - New generator and ViewModel tests pass, and lint/build remain clean
+
+### Task_115_GooglePlayReleaseProcedure: Document the Play Store release workflow.
+- **Status:** COMPLETED (documentation only; no Kotlin/build changes)
+- **Updates:** Added `GOOGLE_PLAY_RELEASE.md`, a Polish, repo-specific release checklist covering version/tag synchronization (`app/build.gradle.kts`, `RELEASE_NOTES.md`, `README.md`, fastlane changelog, F-Droid recipe), Play Console setup (new vs existing app, Play App Signing/upload key, privacy policy, permissions and data-safety declarations, store listing assets), local FLOSS Jitsi SDK and signing prerequisites, quality gates, `bundleRelease` invocation separate from `assembleRelease`, signature verification with `jarsigner`, internal/closed/production tracks with the 12 testers / 14 days rule, staged rollout and artifact archiving with `mapping.txt`. Flagged current gaps: tree is at 1.7/7 with post-`V1.7` commits on `V1.8-rc`, no privacy policy/link in the app, `versionCode 700` is F-Droid-only, battery-optimization permission and cleartext HTTP need reviewer justification, and physical helmet/reconnect checks remain pending. Linked the procedure from `README.md`. Verified current facts with `git status`, `git log V1.7..HEAD`, the manifest, Gradle files and official Play Console help pages. No build/test run is required for Markdown-only changes.
+- **Acceptance Criteria:**
+  - The procedure is specific to this repository's package, versioning, signing and AAB packaging
+  - Play-specific requirements (target API 36+, App Signing, AAB, testing tracks, privacy policy) are included with official links
+  - README links to the procedure and `.agent/plan.md` records the change
+
+### Task_116_CompressReleaseNativeLibs: Halve per-ABI release APK size.
+- **Status:** COMPLETED (build, unit tests, lint and emulator install/launch verified; physical call not rechecked)
+- **Updates:** Investigated why the arm64 release APK (~41 MB) was over twice upstream Jitsi Meet's 18 MiB APK. Upstream explicitly uses `android:extractNativeLibs="true"`, so its WebRTC/React Native `.so` files are deflated, while our AGP 9 build stored them uncompressed. First tried the same manifest attribute; AGP 9.5.3 rejected it during `packageRelease` and directed the setting into the build script. Reverted the manifest and added `packaging { jniLibs { useLegacyPackaging = true } }` to `app/build.gradle.kts` with a comment on the install-time trade-off. Updated README's release section and the 1.7 release notes with the new sizes. No Kotlin/UI/Jitsi call behavior changed.
+- **Verification:** `./gradlew assembleRelease testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: arm64 25,687,106 bytes (24.5 MiB), armeabi-v7a 23,544,550 bytes (22.5 MiB), universal 56,152,003 bytes (53.5 MiB); previously ~41 MB / ~32 MB for the per-ABI builds. Merged release manifest contains `android:extractNativeLibs="true"`, and `libhermesvm.so` is DEFLATED (compress_type 8) in the arm64 APK. 217 JVM tests passed (0 failures/errors/skipped) and lint reported 0 errors / 25 pre-existing warnings. The universal release APK installed successfully on `emulator-5554` and launched to the home screen with no FATAL/ANR in logcat, confirming the extracted-library install path works. A separate `./gradlew bundleRelease --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` also passed, so the Play AAB is unaffected.
+- **Acceptance Criteria:**
+  - Native libraries are compressed in all release APKs without a deprecated manifest attribute
+  - Per-ABI release APKs are clearly smaller than before and documented in README/RELEASE_NOTES
+  - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: confirm install/update time and that Jitsi audio calls still work with extracted libraries on a physical device
