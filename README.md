@@ -93,15 +93,17 @@ finish if any non-FLOSS POM metadata is published. Built AARs are never committe
 
 Release APKs are **per-ABI** (`arm64-v8a`, `armeabi-v7a`) plus a universal build, and are R8-minified. ABI splits are disabled automatically for `bundle*`, so `bundleRelease` produces one AAB-compatible output. Outputs are written to `app/build/outputs/apk/release/` and `app/build/outputs/bundle/release/`:
 
-- `HelmChatRisen-1.7-release-arm64-v8a.apk`
-- `HelmChatRisen-1.7-release-armeabi-v7a.apk`
-- `HelmChatRisen-1.7-release.apk` (universal)
-- `HelmChatRisen-1.7-release.aab`
+- `HelmChatRisen-1.8-release-arm64-v8a.apk`
+- `HelmChatRisen-1.8-release-armeabi-v7a.apk`
+- `HelmChatRisen-1.8-release.apk` (universal)
+- `HelmChatRisen-1.8-release.aab`
+
+Release APKs keep Jitsi's WebRTC/React Native `.so` files compressed via `packaging.jniLibs.useLegacyPackaging = true` in [`app/build.gradle.kts`](app/build.gradle.kts), matching upstream Jitsi Meet. The source-built audio-only Jitsi SDK also drops the unused `react-native-video`/`react-native-youtube-iframe` playback backends and bundles only the ten Jitsi notification sounds that the intercom can still play; the unused WAV variants and MP3s for chat, lobby, reactions, recording/live streaming and E2EE are not packaged. Per-ABI downloads are about 21 MB (arm64-v8a, 22,391,488 B) and 19 MB (armeabi-v7a, 20,248,932 B), down from ~41 MB and ~32 MB with uncompressed libraries. The universal APK is 52,856,385 B. Installation takes longer and uses more app data because Android extracts the libraries at install time.
 
 Release signing is supplied out-of-band via all four Gradle properties (`releaseStoreFile`, `releaseStorePassword`, `releaseKeyAlias`, `releaseKeyPassword`) and is never committed. **If they are absent the build still succeeds but produces unsigned, unverifiable artifacts.** Verify signed APKs before publishing, for example:
 
 ```bash
-apksigner verify --print-certs app/build/outputs/apk/release/HelmChatRisen-1.7-release-arm64-v8a.apk
+apksigner verify --print-certs app/build/outputs/apk/release/HelmChatRisen-1.8-release-arm64-v8a.apk
 ```
 
 The build patches the merged Jitsi JS bundle (see the `androidComponents` block in [`app/build.gradle.kts`](app/build.gradle.kts)) to shorten the conference reload countdown to ~5 s; the patch fails loudly if the SDK bundle changes so the target can be updated deliberately.
@@ -110,6 +112,7 @@ The build patches the merged Jitsi JS bundle (see the `androidComponents` block 
 
 Full history and upgrade notes are in [`RELEASE_NOTES.md`](RELEASE_NOTES.md#installation--upgrade-notes). In short:
 
+- **1.7 → 1.8:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade with a smaller audio-only source-built SDK.
 - **1.6 → 1.7:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade to the source-built FLOSS Jitsi SDK.
 - **1.5 → 1.6:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade.
 - **1.4 → 1.5:** application ID changed from `com.example.helmChatRisen` to `dev.communicator.helmchatrisen`; installs as a separate app and does not migrate recent rooms, JWT tokens or the language choice.
@@ -124,6 +127,13 @@ bootstrap scripts are in [`fdroid/`](fdroid/README.md) and
 the Jitsi SDK from source with `LIBRE_BUILD=true` before assembling the
 per-ABI release APKs; the linked README lists the remaining steps before an
 official inclusion request.
+
+## Google Play
+
+The release procedure for the Play Store — versioning, Play App Signing, AAB
+packaging, policy declarations, testing tracks and staged rollout — is in
+[`GOOGLE_PLAY_RELEASE.md`](GOOGLE_PLAY_RELEASE.md). Play uses the signed app
+bundle; the per-ABI APKs remain for F-Droid and sideloading.
 
 ## Permissions
 

@@ -1451,3 +1451,43 @@ HelmChatReborn is an Android voice communication (audio call) application tailor
   - Per-ABI release APKs are clearly smaller than before and documented in README/RELEASE_NOTES
   - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass
   - Manual: confirm install/update time and that Jitsi audio calls still work with extracted libraries on a physical device
+
+### Task_117_HideVideoControlsAndDropCameraPermission: Finish the safe audio-only hardening step.
+- **Status:** COMPLETED (build, unit tests and lint verified; physical call not rechecked)
+- **Updates:** Removed the CAMERA permission that the Jitsi SDK merges into app manifests by adding a `tools:node="remove"` declaration in `app/src/main/AndroidManifest.xml`. Added `toggle-camera-button.enabled=false` and `video-mute.enabled=false` through a shared, testable `videoFeatureFlags()` helper in `JitsiCallManager.kt`, applied to both per-call options and `configureDefaultOptions()`. The helper keeps the two option builders consistent and avoids relying on Android `Bundle` behaviour in JVM tests. The manifest removal node needed a local `tools:ignore="PermissionImpliesUnsupportedChromeOsHardware"` because lint analyses the node as a permission request even though the merger removes it. No SDK source, Jitsi audio routing or Compose UI changed.
+- **Verification:** `./gradlew assembleRelease testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed. No `android.permission.CAMERA` remains in the merged release manifest, any packaged release manifest, or `aapt dump permissions` of the arm64 APK. Both new flag strings are present in `classes3.dex`. 218 JVM tests passed (0 failures/errors/skipped; one new helper test) and lint reported 0 errors / 25 pre-existing warnings. APK sizes were unchanged apart from a few manifest bytes: arm64 25,687,598 B, armeabi-v7a 23,545,042 B, universal 56,152,491 B.
+- **Acceptance Criteria:**
+  - The released APK does not request CAMERA even though the SDK manifest declares it
+  - Camera and video-mute controls are hidden in both per-call and default Jitsi options
+  - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: confirm on a device that no camera permission prompt appears and that audio calls still connect
+
+### Task_118_PruneVideoPlaybackFromSourceSdk: Remove unused video playback backends from the source-built SDK.
+- **Status:** COMPLETED (build, unit tests and lint verified; physical call not rechecked)
+- **Updates:** Extended `scripts/build-jitsi-libre-sdk.sh` to prune the audio-only SDK: `react-native-video` and `react-native-youtube-iframe` are removed from `android/settings.gradle` autolinking/codegen, Metro resolves their JS imports to no-op stubs in `patches/helmchat-audio-only/`, and the direct `com.brentvatne.react.ReactVideoPackage()` registration is removed from `ReactHostHolder.java`. The first rebuild attempt failed on that hardcoded registration; the script was made idempotent and the SDK was rebuilt and published. WebRTC/native call libs remain intact.
+- **Verification:** SDK rebuilt and published with `SKIP_NPM_CI=1 ./scripts/build-jitsi-libre-sdk.sh`, then `./gradlew assembleRelease testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed. 218 JVM tests, 0 failures/errors/skipped; lint 0 errors / 25 warnings. Release APKs: arm64 23,496,283 B (was 25,687,598 B, -2.09 MiB), armeabi-v7a 21,353,727 B (was 23,545,042 B, -2.09 MiB), universal 53,961,180 B. `classes.dex` dropped from ~8.27 MiB to ~8.44 MiB total DEX moved to 8,855,148 + 8,501,524 + 364,244 B (from 8,663,172 + 7,467,832 + 5,576,108 B) and `com/brentvatne`, `androidx/media3`, `ExoPlayer` strings are absent from all release DEX. No `android.permission.CAMERA` in the APK.
+- **Acceptance Criteria:**
+  - The source-built SDK publishes successfully with the audio-only patches
+  - Media3/ExoPlayer/video package classes disappear from the release DEX and APKs shrink measurably
+  - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass with the new SDK
+  - Manual: confirm an audio call still connects with the pruned SDK
+
+### Task_119_BumpReleaseMetadataTo18: Prepare the 1.8/8 release line.
+- **Status:** COMPLETED (build, unit tests, lint and AAB verified; physical call not rechecked)
+- **Updates:** Set `appVersionName = "1.8"`, `appVersionCode = 8`, `appReleaseTag = "V1.8"` (derived) and `appReleaseDate = "2026-12-20"` in `app/build.gradle.kts`. Treated the requested `2026-12-j20` as a typo because `AppInfoMetadataTest.releaseDate_isIsoDate` requires `yyyy-MM-dd`. Updated release artifact names and the 1.7 → 1.8 upgrade note in `README.md`; added the 1.8 section/header/matrix/history entries in `RELEASE_NOTES.md`. Left the F-Droid recipe pinned to the tagged `V1.7` commit because no final `V1.8` commit exists yet, and left the untracked `GOOGLE_PLAY_RELEASE.md` untouched.
+- **Verification:** `./gradlew assembleRelease testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 218 tests, 0 failures/errors/skipped; lint 0 errors / 25 warnings. Debug and release `BuildConfig` contain `VERSION_CODE=8`, `VERSION_NAME="1.8"`, `RELEASE_TAG="V1.8"`, `RELEASE_DATE="2026-12-20"`. `assembleRelease` produced `HelmChatRisen-1.8-release-{arm64-v8a,armeabi-v7a}.apk` and the universal APK; a separate `./gradlew bundleRelease` produced `HelmChatRisen-1.8-release.aab` (56,284,177 B).
+- **Acceptance Criteria:**
+  - Version name/code/date are 1.8/8/2026-12-20 and the derived tag is `V1.8`
+  - Generated BuildConfig and artifact names use the new values
+  - `assembleRelease`, `testDebugUnitTest`, `lintDebug` and `bundleRelease` pass
+  - Manual: create the final `V1.8` tag, then update the F-Droid recipe commit/code and re-run `fdroid lint`/`build`
+
+### Task_120_PruneJitsiSoundAssets: Remove unreachable Jitsi notification assets.
+- **Status:** COMPLETED (SDK rebuild, build, unit tests, lint and AAB verified; physical call not rechecked)
+- **Updates:** Audited the pinned Jitsi 13.1.1 checkout: the seven bundled `.wav` files are copied by a Gradle wildcard but never referenced by any JS/native source, while many `.mp3` files are registered at startup for features HelmChatRisen disables (chat, lobby, reactions, recording/live streaming, E2EE). Extended `scripts/build-jitsi-libre-sdk.sh` with idempotent patches that bundle only the ten reachable notification files and make `registerSound()` skip every other name with an empty source, preventing `react-native-sound` load errors. Added a post-publish check that compares the AAR sound list with the Gradle allowlist. No Kotlin, navigation or WebRTC/audio routing code changed.
+- **Verification:** `SKIP_NPM_CI=1 ./scripts/build-jitsi-libre-sdk.sh` rebuilt and published the SDK, and the published AAR contains exactly the ten allowlisted `.mp3` files. `./gradlew assembleRelease testDebugUnitTest lintDebug --refresh-dependencies --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 218 tests, 0 failures/errors/skipped, lint 0 errors / 25 warnings. Release APKs: arm64 22,391,488 B, armeabi-v7a 20,248,932 B, universal 52,856,385 B — each 1,104,795 B smaller than before. The arm64 APK has ten `assets/sounds/` entries and no `.wav`. A separate `./gradlew bundleRelease` passed with a 55,534,726 B AAB. `git diff --check` is clean.
+- **Acceptance Criteria:**
+  - No `.wav` or unreachable `.mp3` file remains under `assets/sounds` in release APKs
+  - The pruned SDK still registers the join/leave, mute/noise and outgoing-call sounds used by the audio-only call UI
+  - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass with equal or smaller APKs
+  - Manual: confirm notification sounds and helmet audio still behave correctly on a physical phone

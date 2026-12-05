@@ -5,16 +5,16 @@ plugins {
 }
 
 /** Version name shared by the artifact names and the in-app Application info dialog. */
-val appVersionName = "1.7"
+val appVersionName = "1.8"
 
-/** Version code for the 1.7 release line. */
-val appVersionCode = 7
+/** Version code for the 1.8 release line. */
+val appVersionCode = 8
 
 /** Release tag published for this build (kept in sync with RELEASE_NOTES.md). */
 val appReleaseTag = "V$appVersionName"
 
 /** Release date published for this build (kept in sync with RELEASE_NOTES.md). */
-val appReleaseDate = "2026-11-29"
+val appReleaseDate = "2026-12-20"
 
 /** Minimum supported API level, also shown in the Application info dialog. */
 val appMinSdk = 26

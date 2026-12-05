@@ -2,17 +2,17 @@
 
 |                      |                                  |
 |----------------------|----------------------------------|
-| Version              | 1.7                              |
-| Version code         | 7                                |
-| Tag                  | `V1.7`                           |
-| Release date         | 2026-11-29                       |
-| Last updated         | 2026-11-29                       |
+| Version              | 1.8                              |
+| Version code         | 8                                |
+| Tag                  | `V1.8`                           |
+| Release date         | 2026-12-20                       |
+| Last updated         | 2026-12-20                       |
 | Minimum Android      | 8.0 (API 26)                     |
 | Target / compile SDK | 37 / 37.2                        |
 | Application ID       | `dev.communicator.helmchatrisen` |
 
 Release history in chronological order (oldest first). The current release is
-**1.7** with version code 7 and tag `V1.7`; create the tag from the final release
+**1.8** with version code 8 and tag `V1.8`; create the tag from the final release
 commit before publishing. The shared sections at the end describe the
 functionality and build/upgrade rules that apply to the current build.
 
@@ -21,7 +21,8 @@ functionality and build/upgrade rules that apply to the current build.
 - [1.4 — 2026-11-14](#14--2026-11-14)
 - [1.5 — 2026-11-17](#15--2026-11-17)
 - [1.6 — 2026-11-22](#16--2026-11-22)
-- [1.7 — 2026-11-29 (current)](#17--2026-11-29-current)
+- [1.7 — 2026-11-29](#17--2026-11-29)
+- [1.8 — 2026-12-20 (current)](#18--2026-12-20-current)
 
 ## Release matrix
 
@@ -31,6 +32,7 @@ functionality and build/upgrade rules that apply to the current build.
 | 1.5     |            5 | `V1.5` | 2026-11-17   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37              |
 | 1.6     |            6 | `V1.6` | 2026-11-22   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
 | 1.7     |            7 | `V1.7` | 2026-11-29   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
+| 1.8     |            8 | `V1.8` | 2026-12-20   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
 
 ## 1.4 — 2026-11-14
 
@@ -350,7 +352,7 @@ and applies the latest invite-copy and PiP-position UI changes.
   `DELETE_FAILED_INTERNAL_ERROR`, but the Gradle runner replaced the app and
   executed the test. Physical helmet/PiP checks remain manual.
 
-## 1.7 — 2026-11-29 (current)
+## 1.7 — 2026-11-29
 
 ### Summary
 
@@ -369,10 +371,12 @@ source and advances the release metadata to version 1.7, code 7 and tag `V1.7`.
 - **Smaller release APKs:** `packaging.jniLibs.useLegacyPackaging = true` in
   `app/build.gradle.kts` keeps the Jitsi/WebRTC/React Native `.so` files
   compressed, like upstream Jitsi Meet; AGP 9 rejects
-  `android:extractNativeLibs` in the source manifest. The arm64 APK is 25 MB
-  (24.5 MiB) and armeabi-v7a 23 MB, down from ~41 MB and ~32 MB with
-  uncompressed libraries. Installation extracts the libraries, so installs take
-  longer and use more on-device storage.
+  `android:extractNativeLibs` in the source manifest. The source-built audio-only
+  SDK additionally drops unused `react-native-video`/`react-native-youtube-iframe`
+  playback backends and their Media3/ExoPlayer classes from DEX. Per-ABI APKs are
+  23,496,283 B (arm64-v8a, ~22.4 MiB) and 21,353,727 B (armeabi-v7a, ~20.4 MiB),
+  down from ~41 MB and ~32 MB with uncompressed libraries. Installation extracts
+  the libraries, so installs take longer and use more on-device storage.
 - **Release metadata:** `appVersionName = "1.7"`, `appVersionCode = 7`,
   `appReleaseTag = "V1.7"` and `appReleaseDate = "2026-11-29"`; the in-app
   Application info dialog and artifact names use the new version. The dialog
@@ -408,21 +412,20 @@ source and advances the release metadata to version 1.7, code 7 and tag `V1.7`.
 
 ### Verification
 
-- `./gradlew testDebugUnitTest assembleDebug lintDebug --console=plain
+- `./gradlew assembleRelease testDebugUnitTest lintDebug --console=plain
   --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m
-  -Dfile.encoding=UTF-8"` passed: 209 JVM tests (0 failures/errors/skips),
-  lint 0 errors / 26 warnings,
-  three debug APKs.
+  -Dfile.encoding=UTF-8"` passed: 209 JVM tests (0 failures/errors/skipped),
+  lint 0 errors / 26 warnings, and three release APKs:
+  23,496,283 B (arm64-v8a), 21,353,727 B (armeabi-v7a), 53,961,180 B (universal).
 - `./gradlew connectedAndroidTest` passed on `Medium_Phone_API_37.0`: 3 tests,
   including the AppCompat theme smoke test and the call timer accessibility
   test. The rebuilt debug APK was installed
   on the emulator, launched, stayed alive and rendered the home screen; no
   `Theme.AppCompat` or fatal Jitsi/React Native error appeared in logcat.
-- `./gradlew assembleRelease` and, in a separate invocation,
-  `./gradlew bundleRelease` passed; three release APKs and the AAB are named
-  below. All four signing properties were supplied for the final run, so the
-  artifacts are signed with the developer's own self-signed certificate
-  (APK Signature Scheme v2).
+- `./gradlew assembleRelease` and, separately, `./gradlew bundleRelease` should
+  be used for release packaging. If signing properties are supplied, artifacts
+  are signed with the developer's certificate (APK Signature Scheme v2);
+  without them, APKs are unsigned and not publishable.
 - Generated debug/release BuildConfig contains `VERSION_CODE=7`,
   `VERSION_NAME="1.7"`, `RELEASE_TAG="V1.7"` and `RELEASE_DATE="2026-11-29"`.
   `releaseRuntimeClasspath` resolves Jitsi 13.1.1 locally and contains no
@@ -432,9 +435,57 @@ source and advances the release metadata to version 1.7, code 7 and tag `V1.7`.
   routing with SDK 13.1.1 on a physical device/intercom still require a manual
   check.
 
+## 1.8 — 2026-12-20 (current)
+
+### Summary
+
+This release keeps the audio-only intercom behavior and focuses on smaller
+downloads, faster room entry and release preparation while staying on the FLOSS
+Jitsi 13.1.1 SDK.
+
+### Highlights
+
+- **Smaller release APKs:** native libraries stay compressed via
+  `packaging.jniLibs.useLegacyPackaging = true`, and the source-built SDK no
+  longer autolinks `react-native-video`/`react-native-youtube-iframe` or keeps
+  their native package registration. It also bundles only the ten reachable
+  Jitsi notification sounds; unused WAV variants and MP3s for chat, lobby,
+  reactions, recording/live streaming and E2EE are pruned. Per-ABI APKs are
+  22,391,488 B (arm64-v8a, ~21.4 MiB) and 20,248,932 B (armeabi-v7a, ~19.3 MiB),
+  about 3.14 MiB smaller than the 1.7 artifacts, including 1.05 MiB saved by the
+  sound pruning. WebRTC audio libraries are unchanged.
+- **Audio-only hardening:** the SDK-provided `android.permission.CAMERA` is
+  removed from the merged manifest, and `toggle-camera-button.enabled` plus
+  `video-mute.enabled` are disabled in both per-call and default Jitsi options.
+- **Room entry:** one-tap generation of hyphenated three-word room names and
+  two additional public server presets (`meet.in-berlin.de`, `meet.opensuse.org`).
+- **Release preparation:** documented the Google Play release workflow in
+  `GOOGLE_PLAY_RELEASE.md`. The F-Droid recipe remains pinned to the tagged
+  `V1.7` commit until a final `V1.8` commit is available.
+
+### Verification
+
+- `./gradlew assembleRelease testDebugUnitTest lintDebug --refresh-dependencies
+  --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m
+  -Dfile.encoding=UTF-8"` passed: 218 JVM tests (0 failures/errors/skipped),
+  lint 0 errors / 25 warnings, three release APKs named for 1.8. A separate
+  `./gradlew bundleRelease` passed and produced `HelmChatRisen-1.8-release.aab`
+  (55,534,726 B).
+- Release APKs are 22,391,488 B (arm64-v8a), 20,248,932 B (armeabi-v7a) and
+  52,856,385 B (universal), each 1,104,795 B smaller than before sound pruning.
+  The arm64 APK contains exactly ten files under `assets/sounds/` and no `.wav`
+  files; the SDK build script verifies the same allowlist in the published AAR.
+- Generated `BuildConfig` contains `VERSION_CODE=8`, `VERSION_NAME="1.8"`,
+  `RELEASE_TAG="V1.8"` and `RELEASE_DATE="2026-12-20"`.
+- The rebuilt SDK published successfully; no `com/brentvatne`, `androidx/media3`
+  or `ExoPlayer` classes remain in release DEX, and no `CAMERA` permission is in
+  the merged/packaged manifests or `aapt dump permissions`.
+- Manual checks still pending: physical helmet/Bluetooth routing, camera
+  permission prompt absence on device, and an audio call with the pruned SDK.
+
 ## Current feature baseline
 
-The following capabilities are carried forward into the current 1.7 build.
+The following capabilities are carried forward into the current 1.8 build.
 
 - **Audio-only group calls:** any Jitsi server, with video disabled, car-mode
   defaults, Opus capped at 24 kbps, and forced WebRTC noise suppression, echo
@@ -487,9 +538,9 @@ The following capabilities are carried forward into the current 1.7 build.
   present the release tasks succeed but produce **unsigned, unverifiable**
   artifacts that must not be published. The final 1.7 artifacts were built with
   a local `keystore.jks` (PKCS#12) and verified with `apksigner`.
-- Deterministic output names: `HelmChatRisen-1.7-release-<abi>.apk`,
-  `HelmChatRisen-1.7-release.apk` (universal) and
-  `HelmChatRisen-1.7-release.aab`.
+- Deterministic output names: `HelmChatRisen-1.8-release-<abi>.apk`,
+  `HelmChatRisen-1.8-release.apk` (universal) and
+  `HelmChatRisen-1.8-release.aab`.
 - The build patches the merged Jitsi JS bundle to shorten the conference reload
   countdown to ~5 s; its pattern ignores minified identifier names and fails
   loudly if that JS logic changes in a future SDK upgrade.
@@ -640,7 +691,7 @@ recipe:
 - **Manual verification pending:** watch the label advance during a live call,
   including across a reconnect.
 
-## Known limitations (current 1.7 build)
+## Known limitations (current 1.8 build)
 
 - Physical verification of Bluetooth helmet intercom routing remains
   environment-dependent. The recent fixes still need a retest on the Samsung
@@ -688,22 +739,24 @@ recipe:
 - **1.6 → 1.7:** the application ID and stored user data are unchanged; the
   source-built FLOSS Jitsi SDK replaces the prebuilt AAR in the same in-place
   upgrade.
+- **1.7 → 1.8:** the application ID and stored user data are unchanged; this is
+  a normal in-place upgrade with a smaller audio-only source-built SDK.
 - App label: `HelmChat Risen`; in-app title: `HelmChat - Risen`.
 - Release signing configuration is required for installable/publishable release
   artifacts: all four Gradle properties must be present, otherwise the build
-  emits unsigned APKs/AABs. Debug builds work without it. For 1.7 the local
-  `keystore.jks` is configured in `~/.gradle/gradle.properties` (outside the
-  repository) and the outputs are signed with a self-signed certificate.
-- Release APKs: `HelmChatRisen-1.7-release-arm64-v8a.apk`,
-  `HelmChatRisen-1.7-release-armeabi-v7a.apk` and the universal
-  `HelmChatRisen-1.7-release.apk`. F-Droid publishes only the first one, as
-  `dev.communicator.helmchatrisen_700.apk`.
+  emits unsigned APKs/AABs. Debug builds work without it. Configure the keystore
+  in `~/.gradle/gradle.properties` (outside the repository) before building
+  publishable artifacts.
+- Release APKs: `HelmChatRisen-1.8-release-arm64-v8a.apk`,
+  `HelmChatRisen-1.8-release-armeabi-v7a.apk` and the universal
+  `HelmChatRisen-1.8-release.apk`. F-Droid currently publishes only the arm64-v8a
+  package from the pinned 1.7 recipe until the 1.8 recipe is updated.
 
 ## Building release artifacts
 
 ```bash
-# After committing the release tree and creating the annotated V1.7 tag:
-git checkout tags/V1.7
+# After committing the release tree and creating the annotated V1.8 tag:
+git checkout tags/V1.8
 
 # Provide releaseStoreFile, releaseStorePassword, releaseKeyAlias and
 # releaseKeyPassword via ~/.gradle/gradle.properties or -P before building.
@@ -713,11 +766,12 @@ git checkout tags/V1.7
 
 # Confirm every APK is signed before publishing.
 apksigner verify --print-certs \
-  app/build/outputs/apk/release/HelmChatRisen-1.7-release-arm64-v8a.apk
+  app/build/outputs/apk/release/HelmChatRisen-1.8-release-arm64-v8a.apk
 ```
 
 APKs are written under `app/build/outputs/apk/release/` and bundles under
 `app/build/outputs/bundle/release/`. Any manual copy under `app/release/` is
-local-only and ignored by Git. The `V1.7` tag is published on `github` and
-matches the release commit used by the F-Droid recipe; verify it before
-building published binaries from a clean tag.
+local-only and ignored by Git. Create/publish the `V1.8` tag from the final
+release commit and verify it before building published binaries from a clean
+tag. The F-Droid recipe remains pinned to `V1.7` until it is intentionally
+updated for 1.8.

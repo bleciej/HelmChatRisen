@@ -8,6 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.jitsi.meet.sdk.BroadcastEvent
+import org.jitsi.meet.sdk.JitsiMeetConferenceOptions
 
 class JitsiCallManagerTest {
 
@@ -384,6 +385,66 @@ class JitsiCallManagerTest {
         assertNull(JitsiServers.byUrl(""))
     }
 
+    /**
+     * Verifies that the shared flag map hides both video controls for audio-only calls.
+     */
+    @Test
+    fun videoFeatureFlags_hidesCameraAndVideoMuteControls() {
+        assertEquals(
+            mapOf(
+                "toggle-camera-button.enabled" to false,
+                "video-mute.enabled" to false,
+            ),
+            videoFeatureFlags(),
+        )
+    }
+
+    /**
+     * Verifies that per-call conference options apply the shared audio-only hardening.
+     */
+    @Test
+    fun buildConferenceOptions_appliesAudioOnlyVideoAndPrivacyFlags() {
+        val appliedFlags = linkedMapOf<String, Boolean>()
+        val options = callManager.buildConferenceOptions(
+            roomName = "TestRideGroup123",
+            serverUrl = "https://meet.ffmuc.net",
+            displayName = "RiderOne",
+            isMuted = true,
+            flagSink = appliedFlags,
+        )
+
+        assertNotNull(options)
+        assertAudioOnlyFlags(appliedFlags)
+    }
+
+    /**
+     * Verifies that default conference options apply the same shared audio-only hardening.
+     */
+    @Test
+    fun buildDefaultConferenceOptions_appliesAudioOnlyVideoAndPrivacyFlags() {
+        val appliedFlags = linkedMapOf<String, Boolean>()
+        val options = callManager.buildDefaultConferenceOptions(
+            serverUrl = "https://meet.ffmuc.net",
+            flagSink = appliedFlags,
+        )
+
+        assertNotNull(options)
+        assertAudioOnlyFlags(appliedFlags)
+    }
+
+    /**
+     * Verifies that the shared feature-flag map exposes the video-disable controls.
+     */
+    @Test
+    fun audioOnlyFeatureFlags_disablesVideoControls() {
+        val flags = audioOnlyFeatureFlags()
+
+        assertEquals(false, flags["toggle-camera-button.enabled"])
+        assertEquals(false, flags["video-mute.enabled"])
+        assertEquals(true, flags["audio-only.enabled"])
+        assertEquals(true, flags["car-mode.enabled"])
+    }
+
     @Test
     fun buildConferenceOptions_createsOptionsSuccessfully() {
         val options = callManager.buildConferenceOptions(
@@ -674,5 +735,42 @@ class JitsiCallManagerTest {
 
         tracker.onConferenceJoined()
         assertEquals(5_000L, tracker.startedAtMillis.value)
+    }
+
+
+    /**
+     * Asserts the shared audio-only, car-mode and privacy settings applied to Jitsi options.
+     *
+     * @param appliedFlags feature flags captured while building options.
+     */
+    private fun assertAudioOnlyFlags(appliedFlags: Map<String, Boolean>) {
+        val expectedFalseFlags = listOf(
+            "welcomepage.enabled",
+            "prejoinpage.enabled",
+            "tile-view.enabled",
+            "video-share.enabled",
+            "lobby-mode.enabled",
+            "filmstrip.enabled",
+            "chat.enabled",
+            "invite.enabled",
+            "add-people.enabled",
+            "calendar.enabled",
+            "recording.enabled",
+            "livestreaming.enabled",
+            "screen-sharing.enabled",
+            "android.screensharing.enabled",
+            "notifications.enabled",
+            "call-integration.enabled",
+            "pip.enabled",
+            "audio-device-button.enabled",
+            "toggle-camera-button.enabled",
+            "video-mute.enabled",
+        )
+        expectedFalseFlags.forEach { flag ->
+            assertEquals("Expected $flag to be disabled", false, appliedFlags[flag])
+        }
+        assertEquals(true, appliedFlags["car-mode.enabled"])
+        assertEquals(true, appliedFlags["audio-only.enabled"])
+        assertEquals(true, appliedFlags["audio-focus.disabled"])
     }
 }
