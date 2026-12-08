@@ -1,6 +1,6 @@
 # F-Droid recipe (proposal)
 
-[`dev.communicator.helmchatrisen.yml`](dev.communicator.helmchatrisen.yml) is a
+[`dev.communicator.helmchatrisen.yml`](../fdroid/dev.communicator.helmchatrisen.yml) is a
 **proposed** `fdroiddata` metadata file for HelmChatRisen 1.7 (tag `V1.7`). It is kept in this
 repository so the build can be reviewed together with the source; it is not a
 substitute for the authoritative metadata in `fdroiddata/metadata/`.

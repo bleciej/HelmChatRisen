@@ -1,0 +1,2 @@
+1.7 : appels de groupe audio uniquement avec routage vers l'intercom casque Bluetooth, 30 langues, mise en page adaptative, surveillance de reconnexion et compte à rebours de 5 s. Jitsi Meet SDK 13.1.1 est maintenant compilé depuis les sources avec LIBRE_BUILD=true ; sans dépendances GMS, Firebase, analytics ni install-referrer.
+La radio en arrière-plan est désormais atténuée pendant les appels, et un minuteur affiche la durée au-dessus du bouton de routage.

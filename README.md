@@ -2,6 +2,12 @@
 
 **Voice intercom for motorcyclists.** An Android, audio-only push-and-talk-style group calling app built on the Jitsi Meet SDK, with an interface designed to be operated with gloves on — at speed.
 
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="30%" alt="HelmChat screenshot 1" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="30%" alt="HelmChat screenshot 3" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="30%" alt="HelmChat screenshot 4" />
+</p>
+
 ## Why HelmChat?
 
 Riders need reliable voice communication, not video. HelmChat strips everything a motorcyclist doesn't need out of a standard Jitsi client:
@@ -121,18 +127,18 @@ Full history and upgrade notes are in [`RELEASE_NOTES.md`](RELEASE_NOTES.md#inst
 
 ## F-Droid
 
-A candidate `fdroiddata` recipe, upstream app descriptions and the buildserver
-bootstrap scripts are in [`fdroid/`](fdroid/README.md) and
-[`fastlane/metadata/android/`](fastlane/metadata/android/). The recipe builds
-the Jitsi SDK from source with `LIBRE_BUILD=true` before assembling the
-per-ABI release APKs; the linked README lists the remaining steps before an
-official inclusion request.
+A candidate `fdroiddata` recipe, upstream app descriptions and build notes are in
+[`fdroid/`](fdroid/) and [`docs/FDROID_RELEASE.md`](docs/FDROID_RELEASE.md).
+Fastlane metadata is in [`fastlane/metadata/android/`](fastlane/metadata/android/).
+The recipe builds the Jitsi SDK from source with `LIBRE_BUILD=true` before
+assembling the per-ABI release APK; the linked doc lists the remaining steps
+before an official inclusion request.
 
 ## Google Play
 
 The release procedure for the Play Store — versioning, Play App Signing, AAB
 packaging, policy declarations, testing tracks and staged rollout — is in
-[`GOOGLE_PLAY_RELEASE.md`](GOOGLE_PLAY_RELEASE.md). Play uses the signed app
+[`docs/GOOGLE_PLAY_RELEASE.md`](docs/GOOGLE_PLAY_RELEASE.md). Play uses the signed app
 bundle; the per-ABI APKs remain for F-Droid and sideloading.
 
 ## Permissions

@@ -1,0 +1,2 @@
+Wydanie F-Droid dla arm64-v8a (HelmChatRisen 1.7). Rozmowy Jitsi audio-only, routing do interkomu w kasku i wolny Jitsi SDK 13.1.1 ze źródeł. Kod 700 = kod ABI F-Droid (z 7). Przyciszanie radia i licznik czasu rozmowy.
+Dialog informacji pokazuje wersję Jitsi SDK; AppCompat 1.8.0; preset meet.jit.si tymczasowo ukryty.

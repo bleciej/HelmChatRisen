@@ -1,0 +1,2 @@
+F-Droid-Build für arm64-v8a (HelmChatRisen 1.7). Audio-only-Jitsi-Anrufe, Helm-Intercom-Routing und freies Jitsi SDK 13.1.1 aus Quellcode. Version-Code 700 ist der F-Droid-ABI-Code abgeleitet von Code 7. Radio-Ducking während Anrufen und Anrufdauer-Timer.
+App-Info-Dialog zeigt die gebündelte Jitsi-SDK-Version; AppCompat 1.8.0; Preset meet.jit.si vorübergehend ausgeblendet.

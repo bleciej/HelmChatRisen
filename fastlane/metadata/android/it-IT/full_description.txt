@@ -1,0 +1,27 @@
+HelmChat è un interfono vocale per motociclisti. È un'app per chiamate di
+gruppo solo audio, basata su Jitsi Meet SDK, con un'interfaccia progettata per
+essere usata con i guanti — anche in movimento.
+
+I flussi video sono rigorosamente disattivati e il codec Opus è limitato a
+24 kb/s per ridurre il consumo di dati e batteria. Un tema scuro ad alto
+contrasto, un pulsante microfono da 168 dp, feedback aptico e una notifica di
+chiamata in corso la rendono utilizzabile in moto. L'instradamento Bluetooth
+SCO/HFP invia l'audio della chiamata all'interfono del casco, con un pulsante
+dedicato per passare tra auricolare e altoparlante del telefono.
+
+Puoi entrare o creare una stanza su server Jitsi pubblici selezionati, usare il
+tuo server self-hosted oppure fornire un token JWT per installazioni con
+autenticazione. Le stanze recenti vengono ricordate e un invito può essere
+condiviso come semplice link del browser. L'app offre 30 lingue, selezione della
+lingua per app su Android 13+ e un layout adattivo per telefoni, tablet e
+pieghevoli.
+
+Questa build usa Jitsi Meet SDK 13.1.1 compilato dal sorgente con
+LIBRE_BUILD=true. Non viene usato alcun AAR Jitsi precompilato e il grafo delle
+dipendenze della release non contiene librerie Play Services, Firebase,
+analytics o install-referrer. Il bundle JS di Jitsi viene patchato in fase di
+build per ridurre il conto alla rovescia di ricaricamento della conferenza a
+circa cinque secondi per le connessioni in moto.
+
+L'app è distribuita con licenza MIT. Il codice sorgente, la ricetta di build e
+le note di rilascio sono disponibili nel repository pubblico collegato sopra.

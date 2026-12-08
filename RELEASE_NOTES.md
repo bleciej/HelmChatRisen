@@ -460,7 +460,7 @@ Jitsi 13.1.1 SDK.
 - **Room entry:** one-tap generation of hyphenated three-word room names and
   two additional public server presets (`meet.in-berlin.de`, `meet.opensuse.org`).
 - **Release preparation:** documented the Google Play release workflow in
-  `GOOGLE_PLAY_RELEASE.md`. The F-Droid recipe remains pinned to the tagged
+  `docs/GOOGLE_PLAY_RELEASE.md`. The F-Droid recipe remains pinned to the tagged
   `V1.7` commit until a final `V1.8` commit is available.
 
 ### Verification
@@ -569,8 +569,9 @@ no forbidden group in `releaseRuntimeClasspath`.
 Remaining work before official inclusion:
 
 - The candidate recipe and upstream descriptions in
-  [`fdroid/`](fdroid/README.md) and `fastlane/metadata/android/` must be copied
-  into an `fdroiddata` checkout before the inclusion merge request is opened;
+  [`fdroid/`](fdroid/), [`docs/FDROID_RELEASE.md`](docs/FDROID_RELEASE.md), and
+  [`fastlane/metadata/android/`](fastlane/metadata/android/) must be copied into an
+  `fdroiddata` checkout before the inclusion merge request is opened;
   the recipe runs
   `scripts/fdroid-install-deps.sh` first (JDK 17/21, build tools and a
   checksum-pinned Gradle 9.6), then `scripts/build-jitsi-libre-sdk.sh`

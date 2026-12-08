@@ -1,0 +1,2 @@
+1.7: rozmowy grupowe audio-only z routingiem do interkomu w kasku przez Bluetooth, 30 języków, układ adaptacyjny, watchdog ponownego łączenia i 5-sekundowe odliczanie do przeładowania konferencji. Jitsi Meet SDK 13.1.1 jest teraz budowany ze źródeł z LIBRE_BUILD=true; bez zależności GMS, Firebase, analityki i install-referrer.
+Radio w tle jest teraz przyciszane podczas rozmów interkomu, a licznik czasu rozmowy pokazuje czas nad przyciskiem trasy.

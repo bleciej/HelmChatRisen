@@ -1,0 +1,2 @@
+1.7: chiamate di gruppo solo audio con instradamento all'interfono casco via Bluetooth, 30 lingue, layout adattivo, watchdog di riconnessione e conto alla rovescia di 5 s. Jitsi Meet SDK 13.1.1 ora è compilato dal sorgente con LIBRE_BUILD=true; senza dipendenze GMS, Firebase, analytics o install-referrer.
+La radio in background ora viene attenuata durante le chiamate e un timer mostra la durata sopra il pulsante di percorso.
