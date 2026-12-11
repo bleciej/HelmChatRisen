@@ -1,6 +1,7 @@
 package dev.communicator.helmchatrisen.ui.home
 
 import dev.communicator.helmchatrisen.data.RecentRoom
+import dev.communicator.helmchatrisen.jitsi.JitsiServer
 import dev.communicator.helmchatrisen.jitsi.JitsiServers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -209,7 +210,7 @@ class HomeViewModelTest {
         val systemli = JitsiServers.byUrl("https://meet.systemli.org")
         assertTrue(systemli != null)
 
-        viewModel.onPresetServerSelected(systemli!!)
+        viewModel.onServerSelected(systemli!!)
 
         val state = viewModel.uiState.value
         assertFalse(state.useCustomServer)
@@ -224,7 +225,7 @@ class HomeViewModelTest {
         viewModel.onCustomServerUrlChange("https://moj-serwer.pl")
         viewModel.onJwtTokenChange("secret-token")
 
-        viewModel.onPresetServerSelected(JitsiServers.byUrl("https://freejitsi01.netcup.net")!!)
+        viewModel.onServerSelected(JitsiServers.byUrl("https://freejitsi01.netcup.net")!!)
 
         val state = viewModel.uiState.value
         assertEquals("", state.customServerUrl)
@@ -260,7 +261,7 @@ class HomeViewModelTest {
     @Test
     fun createCallRequest_usesSelectedPreset() {
         viewModel.onRoomNameChange("ride")
-        viewModel.onPresetServerSelected(JitsiServers.byUrl("https://webex.muc.ccc.de")!!)
+        viewModel.onServerSelected(JitsiServers.byUrl("https://webex.muc.ccc.de")!!)
 
         val request = viewModel.createCallRequest()
 
@@ -289,5 +290,93 @@ class HomeViewModelTest {
         // meet.jit.si stays hidden until its moderator sign-in flow is fixed.
         assertNull(JitsiServers.byUrl("https://meet.jit.si"))
         assertEquals("meet.ffmuc.net", JitsiServers.default.host)
+    }
+
+    /** Verifies that refreshing the server list keeps a still-available selection. */
+    @Test
+    fun onServersChanged_keepsSelectionWhenItIsStillAvailable() {
+        viewModel.onServerSelected(JitsiServers.byUrl("https://meet.systemli.org")!!)
+
+        viewModel.onServersChanged(JitsiServers.presets)
+
+        assertEquals("https://meet.systemli.org", viewModel.uiState.value.selectedServerUrl)
+    }
+
+    /** Verifies that removing the selected server falls back to the first remaining entry. */
+    @Test
+    fun onServersChanged_fallsBackWhenSelectedServerIsRemoved() {
+        val systemli = JitsiServers.byUrl("https://meet.systemli.org")!!
+        viewModel.onServerSelected(systemli)
+
+        viewModel.onServersChanged(JitsiServers.presets.filterNot { it == systemli })
+
+        val state = viewModel.uiState.value
+        assertEquals("https://meet.ffmuc.net", state.selectedServerUrl)
+        assertEquals("meet.ffmuc.net", state.selectedServer.host)
+    }
+
+    /** Verifies that adding the first server selects it when the stored list was empty. */
+    @Test
+    fun onServersChanged_selectsFirstServerAfterEmptyList() {
+        viewModel.onServersChanged(emptyList())
+        val added = JitsiServer(url = "https://moj-serwer.pl")
+
+        viewModel.onServersChanged(listOf(added))
+
+        val state = viewModel.uiState.value
+        assertFalse(state.useCustomServer)
+        assertEquals("https://moj-serwer.pl", state.selectedServerUrl)
+        assertEquals(added, state.selectedServer)
+    }
+
+    /** Verifies that an empty server list blocks joining until a valid custom URL is entered. */
+    @Test
+    fun emptyServerList_requiresValidCustomServerForJoinAndInvite() {
+        viewModel.onRoomNameChange("ride")
+        viewModel.onServersChanged(emptyList())
+
+        assertFalse(viewModel.uiState.value.canJoin)
+        assertFalse(viewModel.uiState.value.canInvite)
+
+        viewModel.onUseCustomServerChange(true)
+        assertFalse(viewModel.uiState.value.canJoin)
+
+        viewModel.onCustomServerUrlChange("moj-serwer.pl")
+        assertTrue(viewModel.uiState.value.canJoin)
+        assertTrue(viewModel.uiState.value.canInvite)
+    }
+
+    /** Verifies that a recent room on a hidden preset reopens in custom-server mode. */
+    @Test
+    fun applyRecentRoom_usesCustomModeForHiddenPreset() {
+        val hiddenPreset = JitsiServers.byUrl("https://meet.ffmuc.net")!!
+        viewModel.onServersChanged(JitsiServers.presets.filterNot { it == hiddenPreset })
+
+        viewModel.applyRecentRoom(
+            RecentRoom(roomName = "ride", serverUrl = "https://meet.ffmuc.net"),
+        )
+
+        val state = viewModel.uiState.value
+        assertTrue(state.useCustomServer)
+        assertEquals("https://meet.ffmuc.net", state.customServerUrl)
+        assertEquals("https://meet.ffmuc.net", state.effectiveServerUrl)
+    }
+
+    /** Verifies that a recent room on a stored custom server reopens in drop-down mode. */
+    @Test
+    fun applyRecentRoom_selectsStoredCustomServer() {
+        viewModel.onServersChanged(
+            JitsiServers.presets + JitsiServer(url = "https://moj-serwer.pl"),
+        )
+
+        viewModel.applyRecentRoom(
+            RecentRoom(roomName = "ride", serverUrl = "https://moj-serwer.pl/"),
+        )
+
+        val state = viewModel.uiState.value
+        assertFalse(state.useCustomServer)
+        assertEquals("https://moj-serwer.pl", state.selectedServerUrl)
+        assertEquals("", state.customServerUrl)
+        assertEquals("https://moj-serwer.pl", state.effectiveServerUrl)
     }
 }

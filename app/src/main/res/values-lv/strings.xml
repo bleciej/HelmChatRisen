@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Pielāgots serveris</string>
+    <string name="home_server_added_description">Jūsu pievienotais serveris.</string>
+    <string name="home_server_none">Nav saglabātu serveru</string>
+    <string name="home_server_none_hint">Pievienojiet serveri vai izmantojiet pielāgotu.</string>
+    <string name="home_server_remove">Noņemt serveri %1$s</string>
+    <string name="home_server_add">Pievienot serveri</string>
+    <string name="home_server_add_title">Pievienot Jitsi serveri</string>
+    <string name="home_server_add_body">Serveris paliks sarakstā pēc lietotnes restartēšanas.</string>
+    <string name="home_server_add_confirm">Pievienot</string>
+    <string name="home_server_add_cancel">Atcelt</string>
+    <string name="home_server_duplicate">Šis serveris jau ir sarakstā.</string>
     <string name="server_netcup_description">Labākā savienojuma kvalitāte — Netcup datu centrs Vācijā.</string>
     <string name="server_ffmuc_description">Stabils kopienas projekts Freifunk München.</string>
     <string name="server_ccc_description">Drošība un privātums — Chaos Computer Club München.</string>

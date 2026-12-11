@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Eigen server</string>
+    <string name="home_server_added_description">Door jou toegevoegde server.</string>
+    <string name="home_server_none">Geen opgeslagen servers</string>
+    <string name="home_server_none_hint">Voeg een server toe of gebruik een eigen server.</string>
+    <string name="home_server_remove">Server %1$s verwijderen</string>
+    <string name="home_server_add">Server toevoegen</string>
+    <string name="home_server_add_title">Jitsi-server toevoegen</string>
+    <string name="home_server_add_body">De server blijft in de lijst staan na het herstarten van de app.</string>
+    <string name="home_server_add_confirm">Toevoegen</string>
+    <string name="home_server_add_cancel">Annuleren</string>
+    <string name="home_server_duplicate">Deze server staat al in de lijst.</string>
     <string name="server_netcup_description">Beste linkkwaliteit — Netcup-datacenter in Duitsland.</string>
     <string name="server_ffmuc_description">Stabiel communityproject van Freifunk München.</string>
     <string name="server_ccc_description">Veiligheid en privacy — Chaos Computer Club München.</string>

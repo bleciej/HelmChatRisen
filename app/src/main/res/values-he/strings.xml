@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">שרת מותאם אישית</string>
+    <string name="home_server_added_description">שרת שהוספת.</string>
+    <string name="home_server_none">אין שרתים שמורים</string>
+    <string name="home_server_none_hint">הוסף שרת או השתמש בשרת מותאם אישית.</string>
+    <string name="home_server_remove">הסר שרת %1$s</string>
+    <string name="home_server_add">הוסף שרת</string>
+    <string name="home_server_add_title">הוסף שרת Jitsi</string>
+    <string name="home_server_add_body">השרת יישאר ברשימה לאחר הפעלה מחדש של האפליקציה.</string>
+    <string name="home_server_add_confirm">הוסף</string>
+    <string name="home_server_add_cancel">ביטול</string>
+    <string name="home_server_duplicate">השרת הזה כבר ברשימה.</string>
     <string name="server_netcup_description">איכות קישור הטובה ביותר — מרכז נתונים Netcup בגרמניה.</string>
     <string name="server_ffmuc_description">פרויקט קהילתי יציב של Freifunk München.</string>
     <string name="server_ccc_description">אבטחה ופרטיות — Chaos Computer Club München.</string>

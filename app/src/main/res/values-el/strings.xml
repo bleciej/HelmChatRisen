@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Προσαρμοσμένος διακομιστής</string>
+    <string name="home_server_added_description">Διακομιστής που προσθέσατε εσείς.</string>
+    <string name="home_server_none">Δεν υπάρχουν αποθηκευμένοι διακομιστές</string>
+    <string name="home_server_none_hint">Προσθέστε έναν διακομιστή ή χρησιμοποιήστε προσαρμοσμένο.</string>
+    <string name="home_server_remove">Αφαίρεση διακομιστή %1$s</string>
+    <string name="home_server_add">Προσθήκη διακομιστή</string>
+    <string name="home_server_add_title">Προσθήκη διακομιστή Jitsi</string>
+    <string name="home_server_add_body">Ο διακομιστής παραμένει στη λίστα μετά την επανεκκίνηση της εφαρμογής.</string>
+    <string name="home_server_add_confirm">Προσθήκη</string>
+    <string name="home_server_add_cancel">Άκυρο</string>
+    <string name="home_server_duplicate">Αυτός ο διακομιστής είναι ήδη στη λίστα.</string>
     <string name="server_netcup_description">Καλύτερη ποιότητα σύνδεσης — κέντρο δεδομένων Netcup στη Γερμανία.</string>
     <string name="server_ffmuc_description">Σταθερό κοινοτικό έργο του Freifunk München.</string>
     <string name="server_ccc_description">Ασφάλεια και ιδιωτικότητα — Chaos Computer Club München.</string>

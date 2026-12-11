@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Server personalizat</string>
+    <string name="home_server_added_description">Server adăugat de tine.</string>
+    <string name="home_server_none">Niciun server salvat</string>
+    <string name="home_server_none_hint">Adaugă un server sau folosește unul personalizat.</string>
+    <string name="home_server_remove">Elimină serverul %1$s</string>
+    <string name="home_server_add">Adaugă server</string>
+    <string name="home_server_add_title">Adaugă server Jitsi</string>
+    <string name="home_server_add_body">Serverul rămâne în listă după repornirea aplicației.</string>
+    <string name="home_server_add_confirm">Adaugă</string>
+    <string name="home_server_add_cancel">Anulează</string>
+    <string name="home_server_duplicate">Acest server este deja în listă.</string>
     <string name="server_netcup_description">Cea mai bună calitate a legăturii — centrul de date Netcup din Germania.</string>
     <string name="server_ffmuc_description">Proiect comunitar stabil al Freifunk München.</string>
     <string name="server_ccc_description">Securitate și confidențialitate — Chaos Computer Club München.</string>

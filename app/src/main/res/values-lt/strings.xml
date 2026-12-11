@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Pasirinktinis serveris</string>
+    <string name="home_server_added_description">Jūsų pridėtas serveris.</string>
+    <string name="home_server_none">Nėra išsaugotų serverių</string>
+    <string name="home_server_none_hint">Pridėkite serverį arba naudokite pasirinktinį.</string>
+    <string name="home_server_remove">Pašalinti serverį %1$s</string>
+    <string name="home_server_add">Pridėti serverį</string>
+    <string name="home_server_add_title">Pridėti Jitsi serverį</string>
+    <string name="home_server_add_body">Serveris liks sąraše paleidus programą iš naujo.</string>
+    <string name="home_server_add_confirm">Pridėti</string>
+    <string name="home_server_add_cancel">Atšaukti</string>
+    <string name="home_server_duplicate">Šis serveris jau yra sąraše.</string>
     <string name="server_netcup_description">Geriausia ryšio kokybė — Netcup duomenų centras Vokietijoje.</string>
     <string name="server_ffmuc_description">Stabilus bendruomenės projektas Freifunk München.</string>
     <string name="server_ccc_description">Saugumas ir privatumas — Chaos Computer Club München.</string>

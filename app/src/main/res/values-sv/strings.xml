@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Anpassad server</string>
+    <string name="home_server_added_description">Server tillagd av dig.</string>
+    <string name="home_server_none">Inga sparade servrar</string>
+    <string name="home_server_none_hint">Lägg till en server eller använd en anpassad.</string>
+    <string name="home_server_remove">Ta bort server %1$s</string>
+    <string name="home_server_add">Lägg till server</string>
+    <string name="home_server_add_title">Lägg till Jitsi-server</string>
+    <string name="home_server_add_body">Servern finns kvar i listan när appen startas om.</string>
+    <string name="home_server_add_confirm">Lägg till</string>
+    <string name="home_server_add_cancel">Avbryt</string>
+    <string name="home_server_duplicate">Den här servern finns redan i listan.</string>
     <string name="server_netcup_description">Bästa länkkvalitet — Netcup-datacenter i Tyskland.</string>
     <string name="server_ffmuc_description">Stabilt communityprojekt av Freifunk München.</string>
     <string name="server_ccc_description">Säkerhet och integritet — Chaos Computer Club München.</string>

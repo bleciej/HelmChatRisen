@@ -25,11 +25,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.History
@@ -91,8 +93,9 @@ import androidx.compose.ui.unit.sp
 import dev.communicator.helmchatrisen.R
 import dev.communicator.helmchatrisen.data.AppLanguage
 import dev.communicator.helmchatrisen.data.RecentRoom
+import dev.communicator.helmchatrisen.data.canonicalServerKey
+import dev.communicator.helmchatrisen.data.normalizeServerListEntry
 import dev.communicator.helmchatrisen.jitsi.JitsiServer
-import dev.communicator.helmchatrisen.jitsi.JitsiServers
 import dev.communicator.helmchatrisen.ui.theme.HelmChatRisenTheme
 import dev.communicator.helmchatrisen.ui.theme.MotorcyclePrimary
 import dev.communicator.helmchatrisen.ui.theme.MotorcycleSecondary
@@ -113,7 +116,9 @@ fun HomeScreen(
     onGenerateRoomName: () -> Unit,
     onDisplayNameChange: (String) -> Unit,
     onUseCustomServerChange: (Boolean) -> Unit,
-    onPresetServerSelected: (JitsiServer) -> Unit = {},
+    onServerSelected: (JitsiServer) -> Unit = {},
+    onServerAdded: (String) -> Unit = {},
+    onServerRemoved: (JitsiServer) -> Unit = {},
     onCustomServerUrlChange: (String) -> Unit,
     onJwtTokenChange: (String) -> Unit,
     onRecentRoomSelected: (RecentRoom) -> Unit,
@@ -129,6 +134,7 @@ fun HomeScreen(
 ) {
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showAppInfoDialog by remember { mutableStateOf(false) }
+    var showAddServerDialog by remember { mutableStateOf(false) }
 
     val context: Context = LocalContext.current
     LaunchedEffect(Unit) {
@@ -222,7 +228,9 @@ fun HomeScreen(
                         onGenerateRoomName = onGenerateRoomName,
                         onDisplayNameChange = onDisplayNameChange,
                         onUseCustomServerChange = onUseCustomServerChange,
-                        onPresetServerSelected = onPresetServerSelected,
+                        onServerSelected = onServerSelected,
+                        onAddServer = { showAddServerDialog = true },
+                        onServerRemoved = onServerRemoved,
                         onCustomServerUrlChange = onCustomServerUrlChange,
                         onJwtTokenChange = onJwtTokenChange,
                         onOpenMeetJitSiInBrowser = onOpenMeetJitSiInBrowser,
@@ -256,6 +264,17 @@ fun HomeScreen(
 
     if (showAppInfoDialog) {
         AppInfoDialog(onDismiss = { showAppInfoDialog = false })
+    }
+
+    if (showAddServerDialog) {
+        AddServerDialog(
+            existingServers = state.servers,
+            onAdd = { url ->
+                showAddServerDialog = false
+                onServerAdded(url)
+            },
+            onDismiss = { showAddServerDialog = false },
+        )
     }
 }
 
@@ -530,15 +549,28 @@ private fun serverHost(serverUrl: String): String {
 }
 
 /**
- * Drop-down with the curated public Jitsi servers. Rows are intentionally tall (76 dp) and
- * show a short description so the choice can be made with gloves on.
+ * Drop-down with the curated and rider-added Jitsi servers. Rows are intentionally tall (76 dp)
+ * and show a short description so the choice can be made with gloves on. Every row has a remove
+ * action, and the menu ends with an "Add server" entry.
+ *
+ * @param servers the selectable servers.
+ * @param selected the currently selected server.
+ * @param onSelect picks a server.
+ * @param onRemove removes a server from the stored list.
+ * @param onAdd opens the add-server dialog.
  */
 @Composable
 private fun ServerPicker(
+    servers: List<JitsiServer>,
     selected: JitsiServer,
     onSelect: (JitsiServer) -> Unit,
+    onRemove: (JitsiServer) -> Unit,
+    onAdd: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
+    val selectedEntry = servers.firstOrNull {
+        it.url.equals(selected.url, ignoreCase = true)
+    }
 
     Box {
         Surface(
@@ -563,14 +595,15 @@ private fun ServerPicker(
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = selected.host,
+                        text = selectedEntry?.host ?: stringResource(R.string.home_server_none),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = stringResource(selected.descriptionRes),
+                        text = selectedEntry?.let { serverDescription(it) }
+                            ?: stringResource(R.string.home_server_none_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2,
@@ -590,21 +623,22 @@ private fun ServerPicker(
             onDismissRequest = { expanded = false },
             modifier = Modifier.fillMaxWidth(0.92f),
         ) {
-            JitsiServers.presets.forEach { preset ->
+            servers.forEach { server ->
                 DropdownMenuItem(
+                    modifier = Modifier.heightIn(min = 76.dp),
                     text = {
                         Column {
                             Text(
-                                text = preset.host,
+                                text = server.host,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = if (preset == selected) {
+                                fontWeight = if (server.url == selectedEntry?.url) {
                                     FontWeight.Bold
                                 } else {
                                     FontWeight.Normal
                                 },
                             )
                             Text(
-                                text = stringResource(preset.descriptionRes),
+                                text = serverDescription(server),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
@@ -614,9 +648,9 @@ private fun ServerPicker(
                     },
                     onClick = {
                         expanded = false
-                        onSelect(preset)
+                        onSelect(server)
                     },
-                    leadingIcon = if (preset == selected) {
+                    leadingIcon = if (server.url == selectedEntry?.url) {
                         {
                             Icon(
                                 imageVector = Icons.Filled.Check,
@@ -627,10 +661,139 @@ private fun ServerPicker(
                     } else {
                         null
                     },
+                    trailingIcon = {
+                        IconButton(
+                            onClick = { onRemove(server) },
+                            modifier = Modifier.size(56.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Delete,
+                                contentDescription = stringResource(
+                                    R.string.home_server_remove,
+                                    server.host,
+                                ),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    },
                 )
             }
+
+            if (servers.isNotEmpty()) {
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+                )
+            }
+
+            DropdownMenuItem(
+                modifier = Modifier.heightIn(min = 64.dp),
+                text = {
+                    Text(
+                        text = stringResource(R.string.home_server_add),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MotorcyclePrimary,
+                    )
+                },
+                onClick = {
+                    expanded = false
+                    onAdd()
+                },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Filled.Add,
+                        contentDescription = null,
+                        tint = MotorcyclePrimary,
+                    )
+                },
+            )
         }
     }
+}
+
+/**
+ * Resolves the short description shown for [server].
+ *
+ * @param server the server to describe.
+ * @return the translated preset description, or the generic rider-added description.
+ */
+@Composable
+private fun serverDescription(server: JitsiServer): String =
+    server.descriptionRes?.let { stringResource(it) }
+        ?: stringResource(R.string.home_server_added_description)
+
+/**
+ * Dialog for adding a Jitsi server to the stored picker list.
+ *
+ * The confirmation button stays disabled until the text resolves to a valid URL that is not
+ * already visible in [existingServers].
+ *
+ * @param existingServers the servers currently shown in the picker.
+ * @param onAdd stores the normalized URL.
+ * @param onDismiss closes the dialog without adding anything.
+ */
+@Composable
+private fun AddServerDialog(
+    existingServers: List<JitsiServer>,
+    onAdd: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var url by remember { mutableStateOf("") }
+    val normalized = normalizeServerListEntry(url)
+    val duplicate = normalized != null && existingServers.any {
+        canonicalServerKey(it.url) == canonicalServerKey(normalized)
+    }
+    val showError = url.isNotBlank() && (normalized == null || duplicate)
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.home_server_add_title)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.home_server_add_body))
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = url,
+                    onValueChange = { url = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.home_server_custom_label)) },
+                    placeholder = { Text(stringResource(R.string.home_server_custom_support)) },
+                    singleLine = true,
+                    isError = showError,
+                    supportingText = {
+                        when {
+                            normalized == null && url.isNotBlank() -> {
+                                Text(stringResource(R.string.home_server_invalid))
+                            }
+                            duplicate -> {
+                                Text(stringResource(R.string.home_server_duplicate))
+                            }
+                        }
+                    },
+                    shape = RoundedCornerShape(16.dp),
+                    textStyle = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Uri,
+                        imeAction = ImeAction.Done,
+                    ),
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { normalized?.let(onAdd) },
+                enabled = normalized != null && !duplicate,
+            ) {
+                Text(stringResource(R.string.home_server_add_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.home_server_add_cancel))
+            }
+        },
+    )
 }
 
 @Composable
@@ -640,7 +803,9 @@ private fun JoinCard(
     onGenerateRoomName: () -> Unit,
     onDisplayNameChange: (String) -> Unit,
     onUseCustomServerChange: (Boolean) -> Unit,
-    onPresetServerSelected: (JitsiServer) -> Unit,
+    onServerSelected: (JitsiServer) -> Unit,
+    onAddServer: () -> Unit,
+    onServerRemoved: (JitsiServer) -> Unit,
     onCustomServerUrlChange: (String) -> Unit,
     onJwtTokenChange: (String) -> Unit,
     onOpenMeetJitSiInBrowser: () -> Unit,
@@ -716,8 +881,11 @@ private fun JoinCard(
             Spacer(Modifier.height(12.dp))
 
             ServerPicker(
+                servers = state.servers,
                 selected = state.selectedServer,
-                onSelect = onPresetServerSelected,
+                onSelect = onServerSelected,
+                onRemove = onServerRemoved,
+                onAdd = onAddServer,
             )
 
             Spacer(Modifier.height(12.dp))
@@ -980,7 +1148,9 @@ private fun HomeScreenPreview() {
             onGenerateRoomName = {},
             onDisplayNameChange = {},
             onUseCustomServerChange = {},
-            onPresetServerSelected = {},
+            onServerSelected = {},
+            onServerAdded = {},
+            onServerRemoved = {},
             onCustomServerUrlChange = {},
             onJwtTokenChange = {},
             onRecentRoomSelected = {},

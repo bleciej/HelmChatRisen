@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Власний сервер</string>
+    <string name="home_server_added_description">Сервер, доданий вами.</string>
+    <string name="home_server_none">Немає збережених серверів</string>
+    <string name="home_server_none_hint">Додайте сервер або використайте власний.</string>
+    <string name="home_server_remove">Видалити сервер %1$s</string>
+    <string name="home_server_add">Додати сервер</string>
+    <string name="home_server_add_title">Додати сервер Jitsi</string>
+    <string name="home_server_add_body">Сервер залишиться у списку після перезапуску застосунку.</string>
+    <string name="home_server_add_confirm">Додати</string>
+    <string name="home_server_add_cancel">Скасувати</string>
+    <string name="home_server_duplicate">Цей сервер уже є у списку.</string>
     <string name="server_netcup_description">Найкраща якість з\'єднання — центр обробки даних Netcup у Німеччині.</string>
     <string name="server_ffmuc_description">Стабільний громадський проєкт Freifunk München.</string>
     <string name="server_ccc_description">Безпека та приватність — Chaos Computer Club München.</string>

@@ -20,10 +20,13 @@ data class HomeUiState(
     val selectedServerUrl: String = JitsiCallManager.DEFAULT_SERVER_URL,
     val customServerUrl: String = "",
     val jwtToken: String = "",
+    val servers: List<JitsiServer> = JitsiServers.presets,
 ) {
-    /** Preset currently picked in the server drop-down. */
+    /** Server currently picked in the drop-down, falling back to the first available entry. */
     val selectedServer: JitsiServer
-        get() = JitsiServers.byUrl(selectedServerUrl) ?: JitsiServers.default
+        get() = servers.firstOrNull { it.url.equals(selectedServerUrl, ignoreCase = true) }
+            ?: servers.firstOrNull()
+            ?: JitsiServers.default
 
     /** Server URL that will actually be used when joining. */
     val effectiveServerUrl: String
@@ -33,13 +36,17 @@ data class HomeUiState(
             selectedServerUrl
         }
 
+    /** True when a custom URL or at least one stored server is available for joining. */
     val isServerUrlValid: Boolean
-        get() = !useCustomServer ||
-            (customServerUrl.isNotBlank() && customServerUrl.none(Char::isWhitespace))
+        get() = if (useCustomServer) {
+            customServerUrl.isNotBlank() && customServerUrl.none(Char::isWhitespace)
+        } else {
+            servers.isNotEmpty()
+        }
 
     /** True when the rider can share an invite link for the entered room. */
     val canInvite: Boolean
-        get() = roomName.isNotBlank()
+        get() = roomName.isNotBlank() && isServerUrlValid
 
     val canJoin: Boolean
         get() = roomName.isNotBlank() && isServerUrlValid
@@ -99,8 +106,33 @@ class HomeViewModel : ViewModel() {
         }
     }
 
-    /** Picks one of the curated public servers from the drop-down. */
-    fun onPresetServerSelected(server: JitsiServer) {
+    /**
+     * Replaces the selectable server list, keeping the current choice when it is still available.
+     *
+     * When the rider removed the selected server, the first remaining server is selected so the
+     * picker never shows a stale entry. An empty list leaves the URL untouched; the home screen
+     * then asks the rider to add a server or use the custom-server form.
+     *
+     * @param servers the servers currently stored by the repository.
+     */
+    fun onServersChanged(servers: List<JitsiServer>) {
+        _uiState.update { current ->
+            val selectionStillAvailable = servers.any {
+                it.url.equals(current.selectedServerUrl, ignoreCase = true)
+            }
+            current.copy(
+                servers = servers,
+                selectedServerUrl = if (selectionStillAvailable) {
+                    current.selectedServerUrl
+                } else {
+                    servers.firstOrNull()?.url ?: current.selectedServerUrl
+                },
+            )
+        }
+    }
+
+    /** Picks a server from the drop-down. */
+    fun onServerSelected(server: JitsiServer) {
         _uiState.update {
             it.copy(
                 selectedServerUrl = server.url,
@@ -125,14 +157,14 @@ class HomeViewModel : ViewModel() {
      */
     fun applyRecentRoom(room: RecentRoom) {
         val serverUrl = callManager.sanitizeServerUrl(room.serverUrl)
-        val preset = JitsiServers.byUrl(serverUrl)
         _uiState.update { current ->
+            val savedServer = JitsiServers.byUrl(serverUrl, current.servers)
             current.copy(
                 roomName = room.roomName,
                 displayName = room.displayName.orEmpty(),
-                useCustomServer = preset == null,
-                selectedServerUrl = preset?.url ?: JitsiServers.default.url,
-                customServerUrl = if (preset == null) serverUrl else "",
+                useCustomServer = savedServer == null,
+                selectedServerUrl = savedServer?.url ?: JitsiServers.default.url,
+                customServerUrl = if (savedServer == null) serverUrl else "",
                 jwtToken = "",
             )
         }

@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Сопствени сервер</string>
+    <string name="home_server_added_description">Сервер који сте додали.</string>
+    <string name="home_server_none">Нема сачуваних сервера</string>
+    <string name="home_server_none_hint">Додајте сервер или користите сопствени.</string>
+    <string name="home_server_remove">Уклони сервер %1$s</string>
+    <string name="home_server_add">Додај сервер</string>
+    <string name="home_server_add_title">Додај Jitsi сервер</string>
+    <string name="home_server_add_body">Сервер остаје на листи након поновног покретања апликације.</string>
+    <string name="home_server_add_confirm">Додај</string>
+    <string name="home_server_add_cancel">Откажи</string>
+    <string name="home_server_duplicate">Овај сервер је већ на листи.</string>
     <string name="server_netcup_description">Најбољи квалитет везе — Netcup дата центар у Немачкој.</string>
     <string name="server_ffmuc_description">Стабилан пројекат заједнице Freifunk München.</string>
     <string name="server_ccc_description">Безбедност и приватност — Chaos Computer Club München.</string>

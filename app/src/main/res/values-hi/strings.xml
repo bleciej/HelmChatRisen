@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">कस्टम सर्वर</string>
+    <string name="home_server_added_description">आपके द्वारा जोड़ा गया सर्वर।</string>
+    <string name="home_server_none">कोई सहेजा गया सर्वर नहीं</string>
+    <string name="home_server_none_hint">सर्वर जोड़ें या कस्टम सर्वर का उपयोग करें।</string>
+    <string name="home_server_remove">सर्वर %1$s हटाएँ</string>
+    <string name="home_server_add">सर्वर जोड़ें</string>
+    <string name="home_server_add_title">Jitsi सर्वर जोड़ें</string>
+    <string name="home_server_add_body">ऐप फिर से शुरू होने पर सर्वर सूची में बना रहेगा।</string>
+    <string name="home_server_add_confirm">जोड़ें</string>
+    <string name="home_server_add_cancel">रद्द करें</string>
+    <string name="home_server_duplicate">यह सर्वर पहले से सूची में है।</string>
     <string name="server_netcup_description">सर्वश्रेष्ठ लिंक गुणवत्ता — जर्मनी में Netcup डेटा सेंटर।</string>
     <string name="server_ffmuc_description">Freifunk München का स्थिर सामुदायिक प्रोजेक्ट।</string>
     <string name="server_ccc_description">सुरक्षा और गोपनीयता — Chaos Computer Club München।</string>

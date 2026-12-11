@@ -116,4 +116,13 @@ class JitsiServersTest {
         assertEquals("https://meet.opensuse.org", JitsiServers.byUrl("https://meet.opensuse.org")?.url)
         assertEquals("https://meet.opensuse.org", JitsiServers.byUrl("meet.opensuse.org/")?.url)
     }
+
+    /** Verifies that the picker list overload searches rider-added servers, not just presets. */
+    @Test
+    fun byUrl_matchesServerFromSuppliedList() {
+        val added = JitsiServer(url = "https://moj-serwer.pl")
+
+        assertEquals(added, JitsiServers.byUrl("moj-serwer.pl/", listOf(added)))
+        assertNull(JitsiServers.byUrl("meet.ffmuc.net", listOf(added)))
+    }
 }

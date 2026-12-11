@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Mukautettu palvelin</string>
+    <string name="home_server_added_description">Sinun lisäämäsi palvelin.</string>
+    <string name="home_server_none">Ei tallennettuja palvelimia</string>
+    <string name="home_server_none_hint">Lisää palvelin tai käytä mukautettua.</string>
+    <string name="home_server_remove">Poista palvelin %1$s</string>
+    <string name="home_server_add">Lisää palvelin</string>
+    <string name="home_server_add_title">Lisää Jitsi-palvelin</string>
+    <string name="home_server_add_body">Palvelin pysyy luettelossa, kun sovellus käynnistetään uudelleen.</string>
+    <string name="home_server_add_confirm">Lisää</string>
+    <string name="home_server_add_cancel">Peruuta</string>
+    <string name="home_server_duplicate">Tämä palvelin on jo luettelossa.</string>
     <string name="server_netcup_description">Paras yhteyden laatu — Netcupin datakeskus Saksassa.</string>
     <string name="server_ffmuc_description">Vakaa yhteisöprojekti Freifunk Müncheniltä.</string>
     <string name="server_ccc_description">Turvallisuus ja yksityisyys — Chaos Computer Club München.</string>

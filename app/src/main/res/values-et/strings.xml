@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Kohandatud server</string>
+    <string name="home_server_added_description">Sinu lisatud server.</string>
+    <string name="home_server_none">Salvestatud servereid pole</string>
+    <string name="home_server_none_hint">Lisa server või kasuta kohandatud serverit.</string>
+    <string name="home_server_remove">Eemalda server %1$s</string>
+    <string name="home_server_add">Lisa server</string>
+    <string name="home_server_add_title">Lisa Jitsi server</string>
+    <string name="home_server_add_body">Server jääb rakenduse taaskäivitamisel loendisse.</string>
+    <string name="home_server_add_confirm">Lisa</string>
+    <string name="home_server_add_cancel">Tühista</string>
+    <string name="home_server_duplicate">See server on juba loendis.</string>
     <string name="server_netcup_description">Parim ühenduse kvaliteet — Netcupi andmekeskus Saksamaal.</string>
     <string name="server_ffmuc_description">Stabiilne kogukonnaprojekt Freifunk München.</string>
     <string name="server_ccc_description">Turvalisus ja privaatsus — Chaos Computer Club München.</string>

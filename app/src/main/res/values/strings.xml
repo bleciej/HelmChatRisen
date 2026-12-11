@@ -73,6 +73,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Custom server</string>
+    <string name="home_server_added_description">Server added by you.</string>
+    <string name="home_server_none">No saved servers</string>
+    <string name="home_server_none_hint">Add a server or use a custom one.</string>
+    <string name="home_server_remove">Remove server %1$s</string>
+    <string name="home_server_add">Add server</string>
+    <string name="home_server_add_title">Add Jitsi server</string>
+    <string name="home_server_add_body">The server stays in the list after an app restart.</string>
+    <string name="home_server_add_confirm">Add</string>
+    <string name="home_server_add_cancel">Cancel</string>
+    <string name="home_server_duplicate">This server is already on the list.</string>
     <string name="server_netcup_description">Best link quality — Netcup data center in Germany.</string>
     <string name="server_ffmuc_description">Stable community project by Freifunk München.</string>
     <string name="server_ccc_description">Security and privacy — Chaos Computer Club München.</string>

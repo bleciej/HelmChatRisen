@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Eigener Server</string>
+    <string name="home_server_added_description">Von dir hinzugefügter Server.</string>
+    <string name="home_server_none">Keine gespeicherten Server</string>
+    <string name="home_server_none_hint">Füge einen Server hinzu oder verwende einen eigenen.</string>
+    <string name="home_server_remove">Server %1$s entfernen</string>
+    <string name="home_server_add">Server hinzufügen</string>
+    <string name="home_server_add_title">Jitsi-Server hinzufügen</string>
+    <string name="home_server_add_body">Der Server bleibt nach einem Neustart der App in der Liste.</string>
+    <string name="home_server_add_confirm">Hinzufügen</string>
+    <string name="home_server_add_cancel">Abbrechen</string>
+    <string name="home_server_duplicate">Dieser Server ist bereits in der Liste.</string>
     <string name="server_netcup_description">Beste Verbindungsqualität — Netcup-Rechenzentrum in Deutschland.</string>
     <string name="server_ffmuc_description">Stabiles Gemeinschaftsprojekt von Freifunk München.</string>
     <string name="server_ccc_description">Sicherheit und Datenschutz — Chaos Computer Club München.</string>

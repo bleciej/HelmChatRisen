@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">自定义服务器</string>
+    <string name="home_server_added_description">你添加的服务器。</string>
+    <string name="home_server_none">没有已保存的服务器</string>
+    <string name="home_server_none_hint">添加服务器或使用自定义服务器。</string>
+    <string name="home_server_remove">移除服务器 %1$s</string>
+    <string name="home_server_add">添加服务器</string>
+    <string name="home_server_add_title">添加 Jitsi 服务器</string>
+    <string name="home_server_add_body">重启应用后服务器仍会保留在列表中。</string>
+    <string name="home_server_add_confirm">添加</string>
+    <string name="home_server_add_cancel">取消</string>
+    <string name="home_server_duplicate">此服务器已在列表中。</string>
     <string name="server_netcup_description">最佳连接质量——位于德国的 Netcup 数据中心。</string>
     <string name="server_ffmuc_description">Freifunk München 的稳定社区项目。</string>
     <string name="server_ccc_description">安全与隐私——Chaos Computer Club München。</string>

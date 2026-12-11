@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">カスタムサーバー</string>
+    <string name="home_server_added_description">あなたが追加したサーバーです。</string>
+    <string name="home_server_none">保存されたサーバーはありません</string>
+    <string name="home_server_none_hint">サーバーを追加するか、カスタムサーバーを使用してください。</string>
+    <string name="home_server_remove">サーバー %1$s を削除</string>
+    <string name="home_server_add">サーバーを追加</string>
+    <string name="home_server_add_title">Jitsi サーバーを追加</string>
+    <string name="home_server_add_body">アプリを再起動してもサーバーは一覧に残ります。</string>
+    <string name="home_server_add_confirm">追加</string>
+    <string name="home_server_add_cancel">キャンセル</string>
+    <string name="home_server_duplicate">このサーバーはすでに一覧にあります。</string>
     <string name="server_netcup_description">最高の回線品質 — ドイツの Netcup データセンター。</string>
     <string name="server_ffmuc_description">Freifunk München による安定したコミュニティプロジェクト。</string>
     <string name="server_ccc_description">セキュリティとプライバシー — Chaos Computer Club München。</string>

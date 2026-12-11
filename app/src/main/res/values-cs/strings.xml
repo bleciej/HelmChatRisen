@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Vlastní server</string>
+    <string name="home_server_added_description">Server přidaný vámi.</string>
+    <string name="home_server_none">Žádné uložené servery</string>
+    <string name="home_server_none_hint">Přidejte server nebo použijte vlastní.</string>
+    <string name="home_server_remove">Odebrat server %1$s</string>
+    <string name="home_server_add">Přidat server</string>
+    <string name="home_server_add_title">Přidat server Jitsi</string>
+    <string name="home_server_add_body">Server zůstane v seznamu i po restartu aplikace.</string>
+    <string name="home_server_add_confirm">Přidat</string>
+    <string name="home_server_add_cancel">Zrušit</string>
+    <string name="home_server_duplicate">Tento server už je v seznamu.</string>
     <string name="server_netcup_description">Nejlepší kvalita spojení — datové centrum Netcup v Německu.</string>
     <string name="server_ffmuc_description">Stabilní komunitní projekt Freifunk München.</string>
     <string name="server_ccc_description">Bezpečnost a soukromí — Chaos Computer Club München.</string>

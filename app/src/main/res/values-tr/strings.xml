@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Özel sunucu</string>
+    <string name="home_server_added_description">Tarafınızdan eklenen sunucu.</string>
+    <string name="home_server_none">Kayıtlı sunucu yok</string>
+    <string name="home_server_none_hint">Bir sunucu ekleyin veya özel bir sunucu kullanın.</string>
+    <string name="home_server_remove">%1$s sunucusunu kaldır</string>
+    <string name="home_server_add">Sunucu ekle</string>
+    <string name="home_server_add_title">Jitsi sunucusu ekle</string>
+    <string name="home_server_add_body">Sunucu, uygulama yeniden başlatıldıktan sonra listede kalır.</string>
+    <string name="home_server_add_confirm">Ekle</string>
+    <string name="home_server_add_cancel">İptal</string>
+    <string name="home_server_duplicate">Bu sunucu zaten listede.</string>
     <string name="server_netcup_description">En iyi bağlantı kalitesi — Almanya merkezli Netcup veri merkezi.</string>
     <string name="server_ffmuc_description">Freifunk München topluluğunun istikrarlı projesi.</string>
     <string name="server_ccc_description">Güvenlik ve gizlilik — Chaos Computer Club München.</string>

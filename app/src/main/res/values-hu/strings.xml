@@ -69,6 +69,16 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Egyéni szerver</string>
+    <string name="home_server_added_description">Az Ön által hozzáadott szerver.</string>
+    <string name="home_server_none">Nincsenek mentett szerverek</string>
+    <string name="home_server_none_hint">Adjon hozzá szervert, vagy használjon egyénit.</string>
+    <string name="home_server_remove">Szerver %1$s eltávolítása</string>
+    <string name="home_server_add">Szerver hozzáadása</string>
+    <string name="home_server_add_title">Jitsi-szerver hozzáadása</string>
+    <string name="home_server_add_body">A szerver az alkalmazás újraindítása után is a listán marad.</string>
+    <string name="home_server_add_confirm">Hozzáadás</string>
+    <string name="home_server_add_cancel">Mégse</string>
+    <string name="home_server_duplicate">Ez a szerver már szerepel a listán.</string>
     <string name="server_netcup_description">Legjobb kapcsolatminőség — Netcup adatközpont Németországban.</string>
     <string name="server_ffmuc_description">Stabil közösségi projekt a Freifunk Münchentől.</string>
     <string name="server_ccc_description">Biztonság és adatvédelem — Chaos Computer Club München.</string>

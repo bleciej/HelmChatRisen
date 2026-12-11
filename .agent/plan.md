@@ -1491,3 +1491,15 @@ HelmChatReborn is an Android voice communication (audio call) application tailor
   - The pruned SDK still registers the join/leave, mute/noise and outgoing-call sounds used by the audio-only call UI
   - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass with equal or smaller APKs
   - Manual: confirm notification sounds and helmet audio still behave correctly on a physical phone
+
+### Task_121_EditableServerList: Let riders add and remove Jitsi servers.
+- **Status:** COMPLETED (build, unit tests and lint verified; physical UI check not performed)
+- **Updates:** Added a persisted server catalog that keeps the curated `JitsiServers.presets` as the installation default while letting riders hide presets and add custom servers. `ServerCatalog.kt` holds a `@Serializable` preferences model plus pure merge/add/remove functions; `ServerListRepository.kt` stores only the differences (`addedServers`, `removedServers` canonical keys) as JSON in DataStore, so future preset-list changes still reach existing installs. `JitsiServer.descriptionRes` is now nullable for rider-added entries, and `JitsiServers.byUrl()` gained a list overload. `HomeUiState` carries the stored `servers` list, `onServersChanged()` keeps or repoints the selection when an entry disappears, and `applyRecentRoom()` recognizes rider-added servers. `HomeScreen`'s `ServerPicker` now renders the stored list, has a 56 dp remove action on every row, an "Add server" menu entry, and a validation dialog that rejects invalid, whitespace-containing or duplicate URLs. `HelmChatApp` wires the repository flow and auto-selects a newly added server. Added the ten server-list strings to English, Polish and all 28 other shipped locale catalogs (bg, cs, da, de, el, es, et, fi, fr, he, hi, hr, hu, it, ja, lt, lv, nl, no, pt, ro, ru, sk, sr, sv, tr, uk, zh), keeping the `%1$s` placeholder in `home_server_remove`, then removed the temporary `MissingTranslation` suppression from the new default strings. Updated the README feature line.
+- **Verification:** `./gradlew assembleDebug testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 245 JVM tests (0 failures/errors/skipped), lint 0 errors / 30 warnings (all pre-existing project warnings; no new source/resource warnings), and arm64-v8a, armeabi-v7a plus universal debug APKs produced. Every locale catalog now carries all 15 `home_server_*` keys and preserves the `home_server_remove` placeholder; lint reports no `MissingTranslation` findings. `git diff --check` is clean.
+- **Acceptance Criteria:**
+  - A fresh install shows the curated preset list unchanged
+  - Riders can add a valid server, remove any list entry, and both changes persist across restarts
+  - Invalid and duplicate additions are rejected in the dialog
+  - Removing the selected server never leaves a stale picker selection
+  - `assembleDebug`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: exercise the dropdown with gloves on a device, including add, remove, restart persistence and joining an added server

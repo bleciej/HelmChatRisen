@@ -4,14 +4,15 @@ import androidx.annotation.StringRes
 import dev.communicator.helmchatrisen.R
 
 /**
- * A public Jitsi Meet server offered in the server picker on the home screen.
+ * A Jitsi Meet server offered in the server picker on the home screen.
  *
  * @param url base URL passed to the Jitsi SDK.
- * @param descriptionRes short, translated hint about the server's strengths.
+ * @param descriptionRes short, translated hint about the server's strengths, or `null` for a
+ *   server the rider added to the list.
  */
 data class JitsiServer(
     val url: String,
-    @StringRes val descriptionRes: Int,
+    @StringRes val descriptionRes: Int? = null,
 ) {
     /** Host shown in the picker, e.g. `meet.ffmuc.net`. */
     val host: String
@@ -67,19 +68,21 @@ object JitsiServers {
     }
 
     /**
-     * Finds the preset matching [url], ignoring case, a missing scheme and trailing slashes.
+     * Finds the server matching [url] in [servers], ignoring case, a missing scheme and trailing
+     * slashes.
      *
-     * `http://` URLs never match: presets are advertised over `https` only. The join path
-     * upgrades a known host to its canonical `https` URL instead, see
+     * `http://` URLs never match an `https://` entry: presets are advertised over `https` only.
+     * The join path upgrades a known host to its canonical `https` URL instead, see
      * [JitsiCallManager.sanitizeServerUrl].
      *
      * @param url the server URL to match, as typed by the rider or loaded from a recent room.
-     * @return the matching preset, or `null` when the URL is not a known preset.
+     * @param servers the list to search, defaulting to the curated [presets].
+     * @return the matching server, or `null` when the URL is not in [servers].
      */
-    fun byUrl(url: String): JitsiServer? {
+    fun byUrl(url: String, servers: List<JitsiServer> = presets): JitsiServer? {
         val candidate = normalizeServerUrl(url) ?: return null
-        return presets.firstOrNull { preset ->
-            preset.url.equals(candidate, ignoreCase = true)
+        return servers.firstOrNull { server ->
+            server.url.equals(candidate, ignoreCase = true)
         }
     }
 }

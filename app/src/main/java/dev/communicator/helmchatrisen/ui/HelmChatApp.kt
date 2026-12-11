@@ -63,9 +63,11 @@ import dev.communicator.helmchatrisen.audio.resolveAudioRouteControl
 import dev.communicator.helmchatrisen.data.AppLanguage
 import dev.communicator.helmchatrisen.data.RecentRoom
 import dev.communicator.helmchatrisen.data.RecentRoomsRepository
+import dev.communicator.helmchatrisen.data.ServerListRepository
 import dev.communicator.helmchatrisen.audio.BluetoothAudioRouter
 import dev.communicator.helmchatrisen.jitsi.CallState
 import dev.communicator.helmchatrisen.jitsi.JitsiCallManager
+import dev.communicator.helmchatrisen.jitsi.JitsiServers
 import dev.communicator.helmchatrisen.jitsi.RoomLinks
 import dev.communicator.helmchatrisen.service.AudioCallService
 import dev.communicator.helmchatrisen.ui.call.CallScreen
@@ -213,7 +215,14 @@ fun HelmChatApp(
     val recentRoomsRepository = remember(context) { RecentRoomsRepository(context) }
     val recentRooms by recentRoomsRepository.recentRooms
         .collectAsStateWithLifecycle(initialValue = emptyList())
+    val serverListRepository = remember(context) { ServerListRepository(context) }
+    val servers by serverListRepository.servers
+        .collectAsStateWithLifecycle(initialValue = JitsiServers.presets)
     val coroutineScope = rememberCoroutineScope()
+
+    LaunchedEffect(servers) {
+        homeViewModel.onServersChanged(servers)
+    }
 
     val callManager = remember { JitsiCallManager.getInstance() }
     val audioRouter = remember(context) { BluetoothAudioRouter.getInstance(context) }
@@ -362,7 +371,17 @@ fun HelmChatApp(
                         onGenerateRoomName = homeViewModel::onGenerateRoomName,
                         onDisplayNameChange = homeViewModel::onDisplayNameChange,
                         onUseCustomServerChange = homeViewModel::onUseCustomServerChange,
-                        onPresetServerSelected = homeViewModel::onPresetServerSelected,
+                        onServerSelected = homeViewModel::onServerSelected,
+                        onServerAdded = { url ->
+                            coroutineScope.launch {
+                                serverListRepository.addServer(url)?.let { server ->
+                                    homeViewModel.onServerSelected(server)
+                                }
+                            }
+                        },
+                        onServerRemoved = { server ->
+                            coroutineScope.launch { serverListRepository.removeServer(server) }
+                        },
                         onCustomServerUrlChange = homeViewModel::onCustomServerUrlChange,
                         onJwtTokenChange = homeViewModel::onJwtTokenChange,
                         onRecentRoomSelected = homeViewModel::applyRecentRoom,
