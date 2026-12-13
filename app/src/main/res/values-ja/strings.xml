@@ -18,10 +18,9 @@
     <string name="home_jwt_label">JWT トークン（任意）</string>
     <string name="home_jwt_placeholder">例: eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">JWT 認証を使用するサーバーでのみ必要です</string>
-    <string name="home_meet_jitsi_title">meet.jit.si はサインインが必要です</string>
-    <string name="home_meet_jitsi_warning">このサーバーではサインイン済みのモデレーターが必要です（Google/GitHub/Facebook）。ブラウザでルームを開いてサインインし、ミーティングを開始してから、ここに戻って参加者として参加してください。</string>
+    <string name="home_meet_jitsi_title">このサーバーにはサインイン済みのホストが必要です</string>
+    <string name="home_meet_jitsi_warning">新しいルームを開始するには、ホストがブラウザでサインインする必要があります。「ホストです」をタップしてサインインし、ミーティングを開始してから、ここに戻って参加者として参加してください。ルームがすでに存在する場合は、そのまま参加してください。</string>
     <string name="home_meet_jitsi_password_note">注意: パスワード保護されたルームはこのアプリで開けない場合があります。パスワードなしのルームか別のサーバーを使用してください。</string>
-    <string name="home_meet_jitsi_open">ブラウザでルームを開く</string>
     <string name="home_meet_jitsi_host">ホストです</string>
     <string name="home_join">通話に参加</string>
     <string name="home_join_hint">音声のみの接続 — 動画なし、データ使用量が少なく、バッテリーが長持ちします。</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">匿名性 — Systemli ネットワークコレクティブ。</string>
     <string name="server_inberlin_description">ベルリンの独立したコミュニティサーバー。</string>
     <string name="server_opensuse_description">openSUSEプロジェクトのコミュニティサーバー。</string>
-    <string name="server_jitsi_description">Jitsi.org による安定かつ安全なプロジェクト。</string>
 
     <!-- Language selection -->
     <string name="language_button">言語を変更</string>

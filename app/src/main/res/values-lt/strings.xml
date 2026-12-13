@@ -18,10 +18,9 @@
     <string name="home_jwt_label">JWT raktas (neprivaloma)</string>
     <string name="home_jwt_placeholder">pvz. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Reikalingas tik serveriams su JWT autentifikavimu</string>
-    <string name="home_meet_jitsi_title">meet.jit.si reikalauja prisijungimo</string>
-    <string name="home_meet_jitsi_warning">Šis serveris reikalauja prisijungusio moderatoriaus (Google/GitHub/Facebook). Atidarykite patalpą naršyklėje, prisijunkite ir pradėkite susitikimą, tada grįžkite čia ir prisijunkite kaip dalyvis.</string>
+    <string name="home_meet_jitsi_title">Šiam serveriui reikia prisijungusio šeimininko</string>
+    <string name="home_meet_jitsi_warning">Norint pradėti naują kambarį, šeimininkas turi prisijungti naršyklėje. Bakstelėkite „Aš esu šeimininkas“, prisijunkite ir pradėkite susitikimą, tada grįžkite čia ir prisijunkite kaip dalyvis. Jei kambarys jau yra, tiesiog prisijunkite.</string>
     <string name="home_meet_jitsi_password_note">Pastaba: slaptažodžiu apsaugotos patalpos šioje programoje gali neatsidaryti — naudokite patalpą be slaptažodžio arba kitą serverį.</string>
-    <string name="home_meet_jitsi_open">Atidaryti patalpą naršyklėje</string>
     <string name="home_meet_jitsi_host">Aš esu šeimininkas</string>
     <string name="home_join">Prisijungti prie skambučio</string>
     <string name="home_join_hint">Ryšys tik balsu — jokio vaizdo, mažiau duomenų ir ilgesnė baterijos veikimo trukmė.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Anonimiškumas — Systemli tinklo kolektyvas.</string>
     <string name="server_inberlin_description">Nepriklausomas bendruomenės serveris iš Berlyno.</string>
     <string name="server_opensuse_description">openSUSE projekto bendruomenės serveris.</string>
-    <string name="server_jitsi_description">Stabilus ir saugus Jitsi.org projektas.</string>
 
     <!-- Language selection -->
     <string name="language_button">Keisti kalbą</string>

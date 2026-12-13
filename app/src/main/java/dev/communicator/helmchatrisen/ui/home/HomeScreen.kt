@@ -37,7 +37,6 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Translate
@@ -124,7 +123,6 @@ fun HomeScreen(
     onRecentRoomSelected: (RecentRoom) -> Unit,
     onRecentRoomDelete: (RecentRoom) -> Unit,
     onClearRecentRooms: () -> Unit,
-    onOpenMeetJitSiInBrowser: () -> Unit,
     onHostSetup: () -> Unit,
     onJoinCall: () -> Unit,
     onInvite: () -> Unit,
@@ -233,7 +231,6 @@ fun HomeScreen(
                         onServerRemoved = onServerRemoved,
                         onCustomServerUrlChange = onCustomServerUrlChange,
                         onJwtTokenChange = onJwtTokenChange,
-                        onOpenMeetJitSiInBrowser = onOpenMeetJitSiInBrowser,
                         onHostSetup = onHostSetup,
                         onJoinCall = onJoinCall,
                         onInvite = onInvite,
@@ -808,7 +805,6 @@ private fun JoinCard(
     onServerRemoved: (JitsiServer) -> Unit,
     onCustomServerUrlChange: (String) -> Unit,
     onJwtTokenChange: (String) -> Unit,
-    onOpenMeetJitSiInBrowser: () -> Unit,
     onHostSetup: () -> Unit,
     onJoinCall: () -> Unit,
     onInvite: () -> Unit,
@@ -952,13 +948,10 @@ private fun JoinCard(
                 }
             }
 
-            AnimatedVisibility(visible = state.isMeetJitSiServer) {
+            AnimatedVisibility(visible = state.conferenceAuthRequired && state.jwtToken.isBlank()) {
                 Column {
                     Spacer(Modifier.height(20.dp))
-                    MeetJitSiWarning(
-                        onHostSetup = onHostSetup,
-                        onOpenInBrowser = onOpenMeetJitSiInBrowser,
-                    )
+                    HostSignInPrompt(onHostSetup = onHostSetup)
                 }
             }
 
@@ -1019,11 +1012,17 @@ private fun JoinCard(
     }
 }
 
+/**
+ * Explains that the selected server needs a signed-in host and offers the browser sign-in.
+ *
+ * A server with an authenticated moderator only lets guests join a room that a host has already
+ * started. The embedded Jitsi UI cannot finish the OAuth sign-in those servers use, so the host
+ * action leaves the app and continues in the system browser.
+ *
+ * @param onHostSetup opens the current room in the browser for host sign-in.
+ */
 @Composable
-private fun MeetJitSiWarning(
-    onHostSetup: () -> Unit,
-    onOpenInBrowser: () -> Unit,
-) {
+private fun HostSignInPrompt(onHostSetup: () -> Unit) {
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.error.copy(alpha = 0.08f),
@@ -1081,30 +1080,6 @@ private fun MeetJitSiWarning(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(
-                onClick = onOpenInBrowser,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 64.dp),
-                shape = RoundedCornerShape(16.dp),
-                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.error),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = MaterialTheme.colorScheme.error,
-                ),
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.OpenInBrowser,
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp),
-                )
-                Spacer(Modifier.width(10.dp))
-                Text(
-                    text = stringResource(R.string.home_meet_jitsi_open),
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
         }
     }
 }
@@ -1156,7 +1131,36 @@ private fun HomeScreenPreview() {
             onRecentRoomSelected = {},
             onRecentRoomDelete = {},
             onClearRecentRooms = {},
-            onOpenMeetJitSiInBrowser = {},
+            onHostSetup = {},
+            onJoinCall = {},
+            onInvite = {},
+        )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFF090B0E)
+@Composable
+private fun HomeScreenHostSignInPreview() {
+    HelmChatRisenTheme {
+        HomeScreen(
+            state = HomeUiState(
+                roomName = "niedzielna-przejezdzajka",
+                selectedServerUrl = "https://meet.jit.si",
+                conferenceAuthRequired = true,
+            ),
+            recentRooms = emptyList(),
+            onRoomNameChange = {},
+            onGenerateRoomName = {},
+            onDisplayNameChange = {},
+            onUseCustomServerChange = {},
+            onServerSelected = {},
+            onServerAdded = {},
+            onServerRemoved = {},
+            onCustomServerUrlChange = {},
+            onJwtTokenChange = {},
+            onRecentRoomSelected = {},
+            onRecentRoomDelete = {},
+            onClearRecentRooms = {},
             onHostSetup = {},
             onJoinCall = {},
             onInvite = {},

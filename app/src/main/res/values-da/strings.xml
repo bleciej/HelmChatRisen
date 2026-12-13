@@ -18,10 +18,9 @@
     <string name="home_jwt_label">JWT-token (valgfrit)</string>
     <string name="home_jwt_placeholder">f.eks. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Kræves kun af servere med JWT-godkendelse</string>
-    <string name="home_meet_jitsi_title">meet.jit.si kræver login</string>
-    <string name="home_meet_jitsi_warning">Denne server kræver en logget ind moderator (Google/GitHub/Facebook). Åbn rummet i browseren, log ind og start mødet, og kom så tilbage hertil og deltag som deltager.</string>
+    <string name="home_meet_jitsi_title">Denne server kræver en logget ind vært</string>
+    <string name="home_meet_jitsi_warning">For at starte et nyt rum skal værten logge ind i browseren. Tryk på “Jeg er værten”, log ind og start mødet, og kom så tilbage hertil og deltag som deltager. Hvis rummet allerede findes, skal du bare deltage.</string>
     <string name="home_meet_jitsi_password_note">Bemærk: adgangskodebeskyttede rum åbner muligvis ikke i denne app — brug et rum uden adgangskode eller en anden server.</string>
-    <string name="home_meet_jitsi_open">Åbn rummet i browseren</string>
     <string name="home_meet_jitsi_host">Jeg er værten</string>
     <string name="home_join">Deltag i opkald</string>
     <string name="home_join_hint">Kun tale — ingen video, mindre data og længere batteritid.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Anonymitet — netværkskollektivet Systemli.</string>
     <string name="server_inberlin_description">Uafhængig fællesskabsserver fra Berlin.</string>
     <string name="server_opensuse_description">Fællesskabsserver drevet af openSUSE-projektet.</string>
-    <string name="server_jitsi_description">Stabilt og sikkert projekt af Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">Skift sprog</string>

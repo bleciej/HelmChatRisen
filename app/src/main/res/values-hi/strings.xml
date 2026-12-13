@@ -18,10 +18,9 @@
     <string name="home_jwt_label">JWT टोकन (वैकल्पिक)</string>
     <string name="home_jwt_placeholder">जैसे eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">केवल JWT प्रमाणीकरण वाले सर्वर के लिए आवश्यक</string>
-    <string name="home_meet_jitsi_title">meet.jit.si में साइन-इन आवश्यक है</string>
-    <string name="home_meet_jitsi_warning">इस सर्वर के लिए साइन-इन किया हुआ मॉडरेटर आवश्यक है (Google/GitHub/Facebook)। ब्राउज़र में कमरा खोलें, साइन इन करें और मीटिंग शुरू करें, फिर यहाँ वापस आकर प्रतिभागी के रूप में शामिल हों।</string>
+    <string name="home_meet_jitsi_title">इस सर्वर के लिए साइन-इन किया हुआ होस्ट आवश्यक है</string>
+    <string name="home_meet_jitsi_warning">नया कमरा शुरू करने के लिए होस्ट को ब्राउज़र में साइन इन करना होगा। “मैं होस्ट हूँ” पर टैप करें, साइन इन करें और मीटिंग शुरू करें, फिर यहाँ वापस आकर प्रतिभागी के रूप में शामिल हों। अगर कमरा पहले से मौजूद है, तो बस शामिल हो जाएँ।</string>
     <string name="home_meet_jitsi_password_note">नोट: पासवर्ड से सुरक्षित कमरे इस ऐप में नहीं खुल सकते — बिना पासवर्ड वाला कमरा या दूसरा सर्वर उपयोग करें।</string>
-    <string name="home_meet_jitsi_open">ब्राउज़र में कमरा खोलें</string>
     <string name="home_meet_jitsi_host">मैं होस्ट हूँ</string>
     <string name="home_join">कॉल में शामिल हों</string>
     <string name="home_join_hint">केवल आवाज़ कनेक्शन — कोई वीडियो नहीं, कम डेटा और लंबी बैटरी लाइफ।</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">गुमनामी — Systemli नेटवर्क कलेक्टिव।</string>
     <string name="server_inberlin_description">बर्लिन का स्वतंत्र सामुदायिक सर्वर।</string>
     <string name="server_opensuse_description">openSUSE परियोजना का सामुदायिक सर्वर।</string>
-    <string name="server_jitsi_description">Jitsi.org का स्थिर और सुरक्षित प्रोजेक्ट।</string>
 
     <!-- Language selection -->
     <string name="language_button">भाषा बदलें</string>

@@ -29,6 +29,8 @@ import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Speaker
+import androidx.compose.material.icons.filled.VpnKey
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -58,6 +60,7 @@ import dev.communicator.helmchatrisen.ui.theme.HelmChatRisenTheme
 import dev.communicator.helmchatrisen.ui.theme.LeaveRed
 import dev.communicator.helmchatrisen.ui.theme.MicMutedRed
 import dev.communicator.helmchatrisen.ui.theme.MicUnmutedGreen
+import dev.communicator.helmchatrisen.ui.theme.MotorcyclePrimary
 import dev.communicator.helmchatrisen.ui.theme.MotorcycleSecondary
 import dev.communicator.helmchatrisen.ui.theme.MotorcycleTertiary
 import dev.communicator.helmchatrisen.ui.theme.ScoBlue
@@ -80,6 +83,8 @@ import dev.communicator.helmchatrisen.ui.theme.SpeakerYellow
  * @param isEnding whether the app is waiting for Jitsi to finish a requested hang-up.
  * @param callStartedAtMillis monotonic timestamp of the first confirmed join, or `0` before the
  *   timer should be shown.
+ * @param conferenceAuthRequired whether the deployment needs a signed-in host to start the room,
+ *   which triggers the in-call host card until the conference is joined.
  */
 data class CallScreenState(
     val roomName: String,
@@ -95,6 +100,7 @@ data class CallScreenState(
     val errorMessage: String? = null,
     val isEnding: Boolean = false,
     val callStartedAtMillis: Long = 0L,
+    val conferenceAuthRequired: Boolean = false,
 )
 
 /**
@@ -114,6 +120,8 @@ data class CallScreenState(
  * @param onEnterPictureInPicture invoked when the rider minimizes the call.
  * @param hostSetup whether Jitsi's own sign-in UI must stay interactive.
  * @param onHostSetupDone invoked when the rider finishes the host sign-in step.
+ * @param onHostSetup invoked when the rider wants to start the room as its host in the system
+ *   browser while the participant waits in Jitsi's lobby.
  * @param conferenceContent the embedded Jitsi view rendered behind the custom overlay.
  */
 @Composable
@@ -128,6 +136,7 @@ fun CallScreen(
     onEnterPictureInPicture: () -> Unit = {},
     hostSetup: Boolean = false,
     onHostSetupDone: () -> Unit = {},
+    onHostSetup: () -> Unit = {},
     conferenceContent: @Composable () -> Unit = {},
 ) {
     val haptics = LocalHapticFeedback.current
@@ -168,6 +177,7 @@ fun CallScreen(
                 },
                 onInvite = onInvite,
                 onEnterPictureInPicture = onEnterPictureInPicture,
+                onHostSetup = onHostSetup,
             )
         }
     }
@@ -185,6 +195,7 @@ fun CallScreen(
  * @param onLeaveCall invoked when the rider ends the call.
  * @param onInvite invoked when the rider shares the room invitation.
  * @param onEnterPictureInPicture invoked when the rider minimizes the call.
+ * @param onHostSetup invoked when the rider starts the room as its host in the system browser.
  */
 @Composable
 private fun CallContent(
@@ -194,6 +205,7 @@ private fun CallContent(
     onLeaveCall: () -> Unit,
     onInvite: () -> Unit,
     onEnterPictureInPicture: () -> Unit,
+    onHostSetup: () -> Unit,
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -204,14 +216,21 @@ private fun CallContent(
         val horizontalPadding = if (maxWidth >= 600.dp) 40.dp else 20.dp
         val micSize = if (compactHeight) 136.dp else 168.dp
         val scrollState = rememberScrollState()
+        // Offered only while the rider waits in Jitsi's lobby: no error, no reconnect, no timer.
+        val showHostCard = state.conferenceAuthRequired && !state.isConnected &&
+            !state.isReconnecting && !state.isOffline && !state.isEnding &&
+            state.errorMessage == null
+        // The host card adds a fixed block above the microphone control. Medium-height windows
+        // must then scroll as well, so the hang-up button never ends up off-screen.
+        val scrollable = compactHeight || (showHostCard && maxHeight < 760.dp)
 
         /**
          * Keeps the controls centered on tall windows and prevents unbounded-height weights when
-         * a short landscape window has to scroll.
+         * the window layout has to scroll.
          */
         @Composable
         fun ColumnScope.CallSpacer() {
-            if (compactHeight) {
+            if (scrollable) {
                 Spacer(Modifier.height(16.dp))
             } else {
                 Spacer(Modifier.weight(1f))
@@ -221,7 +240,7 @@ private fun CallContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .then(if (compactHeight) Modifier.verticalScroll(scrollState) else Modifier)
+                .then(if (scrollable) Modifier.verticalScroll(scrollState) else Modifier)
                 .padding(horizontal = horizontalPadding, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -281,6 +300,11 @@ private fun CallContent(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+            }
+
+            if (showHostCard) {
+                Spacer(Modifier.height(if (compactHeight) 12.dp else 20.dp))
+                HostWaitingCard(onHostSetup = onHostSetup)
             }
 
             CallSpacer()
@@ -373,6 +397,67 @@ private fun CallContent(
                     contentDescription = stringResource(R.string.home_invite),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(30.dp),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Explains that the room has to be started by its host and offers the browser sign-in action.
+ *
+ * Shown while the participant waits in Jitsi's lobby on a deployment that requires a signed-in
+ * host. The action opens the room in the system browser; once the host starts it there, this
+ * call joins automatically, so the card disappears without any further tap.
+ *
+ * @param onHostSetup invoked when the rider wants to start the room as its host.
+ */
+@Composable
+private fun HostWaitingCard(onHostSetup: () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = MotorcycleTertiary.copy(alpha = 0.12f),
+        border = BorderStroke(1.dp, MotorcycleTertiary.copy(alpha = 0.45f)),
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Filled.Warning,
+                    contentDescription = null,
+                    tint = MotorcycleTertiary,
+                    modifier = Modifier.size(20.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.home_meet_jitsi_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MotorcycleTertiary,
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            Button(
+                onClick = onHostSetup,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(72.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MotorcyclePrimary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                ),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.VpnKey,
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                )
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    text = stringResource(R.string.home_meet_jitsi_host),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
                 )
             }
         }
@@ -845,6 +930,27 @@ private fun CallScreenReconnectingPreview() {
             onToggleSpeaker = {},
             onLeaveCall = {},
             onInvite = {},
+        )
+    }
+}
+
+/** Preview of the connecting call layout while the rider waits for a host to start the room. */
+@Preview(showBackground = true, backgroundColor = 0xFF090B0E, heightDp = 800)
+@Composable
+private fun CallScreenHostWaitingPreview() {
+    HelmChatRisenTheme {
+        CallScreen(
+            state = CallScreenState(
+                roomName = "niedzielna-przejezdzajka",
+                serverUrl = "https://meet.jit.si",
+                isConnected = false,
+                conferenceAuthRequired = true,
+            ),
+            onToggleMute = {},
+            onToggleSpeaker = {},
+            onLeaveCall = {},
+            onInvite = {},
+            onHostSetup = {},
         )
     }
 }

@@ -18,10 +18,9 @@
     <string name="home_jwt_label">JWT токен (опционално)</string>
     <string name="home_jwt_placeholder">нпр. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Потребно само за сервере са JWT аутентификацијом</string>
-    <string name="home_meet_jitsi_title">meet.jit.si захтева пријаву</string>
-    <string name="home_meet_jitsi_warning">Овај сервер захтева пријављеног модератора (Google/GitHub/Facebook). Отвори собу у прегледачу, пријави се и покрени састанак, затим се врати овде и придружи се као учесник.</string>
+    <string name="home_meet_jitsi_title">Овај сервер захтева пријављеног домаћина</string>
+    <string name="home_meet_jitsi_warning">Да би се покренула нова соба, домаћин мора да се пријави у прегледачу. Додирни „Ја сам домаћин”, пријави се и покрени састанак, затим се врати овде и придружи се као учесник. Ако соба већ постоји, једноставно се придружи.</string>
     <string name="home_meet_jitsi_password_note">Напомена: собе заштићене лозинком можда се неће отворити у овој апликацији — користи собу без лозинке или други сервер.</string>
-    <string name="home_meet_jitsi_open">Отвори собу у прегледачу</string>
     <string name="home_meet_jitsi_host">Ја сам домаћин</string>
     <string name="home_join">Придружи се разговору</string>
     <string name="home_join_hint">Веза само за звук — без видеа, мање података и дуже трајање батерије.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Анонимност — мрежни колектив Systemli.</string>
     <string name="server_inberlin_description">Независни заједнички сервер из Берлина.</string>
     <string name="server_opensuse_description">Заједнички сервер пројекта openSUSE.</string>
-    <string name="server_jitsi_description">Стабилан и сигуран пројекат Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">Промени језик</string>

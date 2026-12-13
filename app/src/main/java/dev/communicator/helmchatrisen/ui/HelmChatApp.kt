@@ -69,6 +69,7 @@ import dev.communicator.helmchatrisen.jitsi.CallState
 import dev.communicator.helmchatrisen.jitsi.JitsiCallManager
 import dev.communicator.helmchatrisen.jitsi.JitsiServers
 import dev.communicator.helmchatrisen.jitsi.RoomLinks
+import dev.communicator.helmchatrisen.jitsi.normalizeServerUrl
 import dev.communicator.helmchatrisen.service.AudioCallService
 import dev.communicator.helmchatrisen.ui.call.CallScreen
 import dev.communicator.helmchatrisen.ui.call.CallScreenState
@@ -104,6 +105,7 @@ private data class CallRouteUiState(
  * @param onToggleSpeaker switches the audio route based on the current routing state.
  * @param onLeaveCall ends the conference through the normal hang-up flow.
  * @param onInvite shares the invitation for the supplied route.
+ * @param onHostSetup opens the current room in the system browser so its host can sign in.
  * @param onEnterPictureInPicture minimizes the call into Picture-in-Picture.
  */
 private data class CallRouteUiActions(
@@ -111,6 +113,7 @@ private data class CallRouteUiActions(
     val onToggleSpeaker: (AudioRoutingState) -> Unit,
     val onLeaveCall: () -> Unit,
     val onInvite: (CallRoute) -> Unit,
+    val onHostSetup: (CallRoute) -> Unit,
     val onEnterPictureInPicture: () -> Unit,
 )
 
@@ -140,6 +143,7 @@ private fun CallRouteEntry(
         onToggleSpeaker = { actions.onToggleSpeaker(state.routingState) },
         onLeaveCall = actions.onLeaveCall,
         onInvite = { actions.onInvite(state.route) },
+        onHostSetup = { actions.onHostSetup(state.route) },
         isInPictureInPicture = state.isInPictureInPicture,
         onEnterPictureInPicture = actions.onEnterPictureInPicture,
         hostSetup = hostSetupActive,
@@ -153,6 +157,7 @@ private fun CallRouteEntry(
                 modifier = Modifier.fillMaxSize(),
                 token = state.route.token,
                 interactive = hostSetupActive,
+                awaitingModerator = state.route.conferenceAuthRequired,
             )
         },
     )
@@ -269,6 +274,7 @@ fun HelmChatApp(
                 displayName = request.displayName,
                 token = request.token,
                 hostSetup = request.hostSetup,
+                conferenceAuthRequired = request.conferenceAuthRequired,
             ),
         )
     }
@@ -391,21 +397,12 @@ fun HelmChatApp(
                         onClearRecentRooms = {
                             coroutineScope.launch { recentRoomsRepository.clear() }
                         },
-                        onOpenMeetJitSiInBrowser = {
-                            openMeetJitSiInBrowser(context, homeState.roomName)
-                        },
                         onHostSetup = {
-                            homeViewModel.createCallRequest(hostSetup = true)?.let { request ->
-                                startCallWithPermissionCheck(
-                                    request = request,
-                                    context = context,
-                                    onGranted = ::startCall,
-                                    onPermissionNeeded = { request ->
-                                        pendingCall = request
-                                        permissionLauncher.launch(requestedPermissions())
-                                    },
-                                )
-                            }
+                            openMeetJitSiHostSignIn(
+                                context = context,
+                                roomName = homeState.roomName,
+                                serverUrl = homeState.effectiveServerUrl,
+                            )
                         },
                         onJoinCall = {
                             homeViewModel.createCallRequest()?.let { request ->
@@ -460,6 +457,7 @@ fun HelmChatApp(
                                 errorMessage = callErrorMessage(callState),
                                 isEnding = callState is CallState.Ending,
                                 callStartedAtMillis = callStartedAtMillis,
+                                conferenceAuthRequired = route.conferenceAuthRequired && route.token.isNullOrBlank(),
                             ),
                             route = route,
                             routingState = routingState,
@@ -479,6 +477,13 @@ fun HelmChatApp(
                                     context = context,
                                     roomName = invitedRoute.roomName,
                                     serverUrl = invitedRoute.serverUrl,
+                                )
+                            },
+                            onHostSetup = { hostRoute ->
+                                openMeetJitSiHostSignIn(
+                                    context = context,
+                                    roomName = hostRoute.roomName,
+                                    serverUrl = hostRoute.serverUrl,
                                 )
                             },
                             onEnterPictureInPicture = onEnterPictureInPicture,
@@ -641,21 +646,24 @@ private fun openAppSettings(context: Context) {
 }
 
 /**
- * meet.jit.si requires a moderator to sign in with Google/GitHub/Facebook before a room can
- * be started. The embedded Jitsi UI is hidden behind our own overlay, so the rider can
- * authenticate in the system browser and then join the already-started room from the app.
+ * Opens the room in the system browser so the rider can sign in as moderator (host) and start
+ * the meeting. The in-app Jitsi UI cannot complete the OAuth sign-in used by authenticated
+ * servers (the sign-in page redirects back to the official Jitsi Meet app). After starting the
+ * meeting in the browser the rider returns to HelmChatRisen and joins as a participant.
+ *
+ * @param context context used to start the browser intent.
+ * @param roomName the room to open, or blank to open the server root.
+ * @param serverUrl the selected Jitsi server base URL, with or without a scheme.
  */
-private fun openMeetJitSiInBrowser(context: Context, roomName: String) {
+internal fun openMeetJitSiHostSignIn(context: Context, roomName: String, serverUrl: String) {
+    val base = normalizeServerUrl(serverUrl)?.takeIf { it.none(Char::isWhitespace) }
+    if (base == null) {
+        Timber.w("Cannot open host sign-in for invalid server URL '%s'", serverUrl)
+        return
+    }
     val room = roomName.trim()
-    val url = if (room.isBlank()) {
-        "https://meet.jit.si"
-    } else {
-        "https://meet.jit.si/${Uri.encode(room)}"
-    }
-    val intent = Intent(Intent.ACTION_VIEW, url.toUri()).apply {
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    }
-    context.startActivity(intent)
+    val url = if (room.isBlank()) base else RoomLinks.roomLink(base, room)
+    openInExternalBrowser(context, url.toUri())
 }
 
 /**

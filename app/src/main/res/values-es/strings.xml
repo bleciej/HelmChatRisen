@@ -18,10 +18,9 @@
     <string name="home_jwt_label">Token JWT (opcional)</string>
     <string name="home_jwt_placeholder">p. ej. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Solo lo requieren los servidores con autenticación JWT</string>
-    <string name="home_meet_jitsi_title">meet.jit.si requiere iniciar sesión</string>
-    <string name="home_meet_jitsi_warning">Este servidor requiere un moderador con sesión iniciada (Google/GitHub/Facebook). Abre la sala en el navegador, inicia sesión y comienza la reunión; luego vuelve aquí y únete como participante.</string>
+    <string name="home_meet_jitsi_title">Este servidor necesita un anfitrión con sesión iniciada</string>
+    <string name="home_meet_jitsi_warning">Para iniciar una nueva sala, el anfitrión debe iniciar sesión en el navegador. Toca «Soy el anfitrión», inicia sesión y comienza la reunión; luego vuelve aquí y únete como participante. Si la sala ya existe, simplemente únete.</string>
     <string name="home_meet_jitsi_password_note">Nota: las salas protegidas con contraseña pueden no abrirse en esta aplicación — usa una sala sin contraseña u otro servidor.</string>
-    <string name="home_meet_jitsi_open">Abrir sala en el navegador</string>
     <string name="home_meet_jitsi_host">Soy el anfitrión</string>
     <string name="home_join">Unirse a la llamada</string>
     <string name="home_join_hint">Conexión solo de voz — sin vídeo, menos datos y más duración de batería.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Anonimato — colectivo de red Systemli.</string>
     <string name="server_inberlin_description">Servidor comunitario independiente de Berlín.</string>
     <string name="server_opensuse_description">Servidor comunitario del proyecto openSUSE.</string>
-    <string name="server_jitsi_description">Proyecto estable y seguro de Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">Cambiar idioma</string>

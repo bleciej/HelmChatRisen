@@ -18,10 +18,9 @@
     <string name="home_jwt_label">Jeton JWT (facultatif)</string>
     <string name="home_jwt_placeholder">ex. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Requis uniquement par les serveurs avec authentification JWT</string>
-    <string name="home_meet_jitsi_title">meet.jit.si nécessite une connexion</string>
-    <string name="home_meet_jitsi_warning">Ce serveur exige un modérateur connecté (Google/GitHub/Facebook). Ouvrez le salon dans votre navigateur, connectez-vous et démarrez la réunion, puis revenez ici et rejoignez en tant que participant.</string>
+    <string name="home_meet_jitsi_title">Ce serveur nécessite un hôte connecté</string>
+    <string name="home_meet_jitsi_warning">Pour démarrer un nouveau salon, l\'hôte doit se connecter dans le navigateur. Touchez « Je suis l\'hôte », connectez-vous et démarrez la réunion, puis revenez ici et rejoignez en tant que participant. Si le salon existe déjà, rejoignez-le simplement.</string>
     <string name="home_meet_jitsi_password_note">Remarque : les salons protégés par mot de passe peuvent ne pas s\'ouvrir dans cette application — utilisez un salon sans mot de passe ou un autre serveur.</string>
-    <string name="home_meet_jitsi_open">Ouvrir le salon dans le navigateur</string>
     <string name="home_meet_jitsi_host">Je suis l\'hôte</string>
     <string name="home_join">Rejoindre l\'appel</string>
     <string name="home_join_hint">Connexion audio uniquement — pas de vidéo, moins de données et une meilleure autonomie.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Anonymat — collectif réseau Systemli.</string>
     <string name="server_inberlin_description">Serveur communautaire indépendant de Berlin.</string>
     <string name="server_opensuse_description">Serveur communautaire du projet openSUSE.</string>
-    <string name="server_jitsi_description">Projet stable et sécurisé de Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">Changer de langue</string>

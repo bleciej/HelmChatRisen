@@ -124,6 +124,86 @@ class JitsiCallManagerTest {
         assertFalse(shouldPostponeJoinRetry(isNetworkAvailable = true))
     }
 
+    /**
+     * A moderator-gated room keeps the rider in Jitsi's lobby, so the watchdog re-arms instead of
+     * rebuilding the view that runs the SDK's own lobby retry.
+     */
+    @Test
+    fun shouldKeepWaitingForModerator_holdsTheFirstJoinInTheLobby() {
+        val room = "ride"
+        val url = "https://meet.jit.si"
+
+        assertTrue(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = false,
+                callState = CallState.Connecting(room, url),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = false,
+            ),
+        )
+        // Once joined, a dropped conference must use the normal reconnect watchdog.
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = false,
+                callState = CallState.Connecting(room, url),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = true,
+            ),
+        )
+        // Leaving or a different room ends the wait.
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = true,
+                callState = CallState.Connecting(room, url),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = false,
+            ),
+        )
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = false,
+                callState = CallState.Connecting(room, url),
+                roomName = room,
+                currentRoomName = "other",
+                hasConnectedConference = false,
+            ),
+        )
+    }
+
+    /** Plain deployments keep the regular connect deadline that recreates a stalled view. */
+    @Test
+    fun shouldKeepWaitingForModerator_isFalseWithoutTheHostRequirement() {
+        val room = "ride"
+
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = false,
+                isLeaving = false,
+                callState = CallState.Connecting(room, "https://meet.ffmuc.net"),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = false,
+            ),
+        )
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = false,
+                callState = CallState.Reconnecting(room, "https://meet.jit.si"),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = false,
+            ),
+        )
+    }
+
     /** Repeated eligible timeouts increment the retry count; settled calls clear it. */
     @Test
     fun reconnectAttemptTracker_recordsOnlyEligibleAttemptsAndResets() {

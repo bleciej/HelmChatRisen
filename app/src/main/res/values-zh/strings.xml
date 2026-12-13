@@ -18,10 +18,9 @@
     <string name="home_jwt_label">JWT 令牌（可选）</string>
     <string name="home_jwt_placeholder">例如 eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">仅使用 JWT 身份验证的服务器需要</string>
-    <string name="home_meet_jitsi_title">meet.jit.si 需要登录</string>
-    <string name="home_meet_jitsi_warning">此服务器需要已登录的主持人（Google/GitHub/Facebook）。请在浏览器中打开房间、登录并开始会议，然后返回此处以参与者身份加入。</string>
+    <string name="home_meet_jitsi_title">此服务器需要已登录的主持人</string>
+    <string name="home_meet_jitsi_warning">要开始新房间，主持人必须在浏览器中登录。点按“我是主持人”，登录并开始会议，然后返回此处以参与者身份加入。如果房间已经存在，直接加入即可。</string>
     <string name="home_meet_jitsi_password_note">注意：受密码保护的房间可能无法在此应用中打开——请使用无密码房间或其他服务器。</string>
-    <string name="home_meet_jitsi_open">在浏览器中打开房间</string>
     <string name="home_meet_jitsi_host">我是主持人</string>
     <string name="home_join">加入通话</string>
     <string name="home_join_hint">仅语音连接——无视频、流量更少、续航更长。</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">匿名——Systemli 网络集体。</string>
     <string name="server_inberlin_description">来自柏林的独立社区服务器。</string>
     <string name="server_opensuse_description">openSUSE 项目的社区服务器。</string>
-    <string name="server_jitsi_description">Jitsi.org 稳定且安全的项目。</string>
 
     <!-- Language selection -->
     <string name="language_button">更改语言</string>

@@ -18,10 +18,9 @@
     <string name="home_jwt_label">Токен JWT (необов\'язково)</string>
     <string name="home_jwt_placeholder">напр. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Потрібен лише для серверів з автентифікацією JWT</string>
-    <string name="home_meet_jitsi_title">meet.jit.si вимагає входу</string>
-    <string name="home_meet_jitsi_warning">Цей сервер вимагає модератора, який увійшов у систему (Google/GitHub/Facebook). Відкрийте кімнату в браузері, увійдіть і почніть зустріч, потім поверніться сюди й приєднайтеся як учасник.</string>
+    <string name="home_meet_jitsi_title">Цей сервер потребує авторизованого господаря</string>
+    <string name="home_meet_jitsi_warning">Щоб почати нову кімнату, господар має увійти в браузері. Торкніться «Я господар», увійдіть і почніть зустріч, потім поверніться сюди й приєднайтеся як учасник. Якщо кімната вже існує, просто приєднайтеся.</string>
     <string name="home_meet_jitsi_password_note">Примітка: кімнати із паролем можуть не відкритися в цьому застосунку — використовуйте кімнату без пароля або інший сервер.</string>
-    <string name="home_meet_jitsi_open">Відкрити кімнату в браузері</string>
     <string name="home_meet_jitsi_host">Я господар</string>
     <string name="home_join">Приєднатися до виклику</string>
     <string name="home_join_hint">З\'єднання лише голосом — без відео, менше даних і довший час роботи батареї.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Анонімність — мережевий колектив Systemli.</string>
     <string name="server_inberlin_description">Незалежний громадський сервер з Берліна.</string>
     <string name="server_opensuse_description">Громадський сервер проєкту openSUSE.</string>
-    <string name="server_jitsi_description">Стабільний і безпечний проєкт Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">Змінити мову</string>

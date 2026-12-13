@@ -18,10 +18,9 @@
     <string name="home_jwt_label">JWT-tunniste (valinnainen)</string>
     <string name="home_jwt_placeholder">esim. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Tarvitaan vain palvelimilla, joissa on JWT-todennus</string>
-    <string name="home_meet_jitsi_title">meet.jit.si vaatii kirjautumisen</string>
-    <string name="home_meet_jitsi_warning">Tämä palvelin vaatii kirjautuneen moderaattorin (Google/GitHub/Facebook). Avaa huone selaimessa, kirjaudu sisään ja aloita kokous, palaa sitten tänne ja liity osallistujana.</string>
+    <string name="home_meet_jitsi_title">Tämä palvelin vaatii kirjautuneen isännän</string>
+    <string name="home_meet_jitsi_warning">Uuden huoneen aloittamiseksi isännän täytyy kirjautua selaimessa. Napauta ”Olen isäntä”, kirjaudu sisään ja aloita kokous, palaa sitten tänne ja liity osallistujana. Jos huone on jo olemassa, liity vain mukaan.</string>
     <string name="home_meet_jitsi_password_note">Huomautus: salasanalla suojatut huoneet eivät ehkä avaudu tässä sovelluksessa — käytä huonetta ilman salasanaa tai toista palvelinta.</string>
-    <string name="home_meet_jitsi_open">Avaa huone selaimessa</string>
     <string name="home_meet_jitsi_host">Olen isäntä</string>
     <string name="home_join">Liity puheluun</string>
     <string name="home_join_hint">Vain puheyhteys — ei videota, vähemmän dataa ja pidempi akunkesto.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Anonyymius — Systemli-verkkokollektiivi.</string>
     <string name="server_inberlin_description">Riippumaton yhteisöpalvelin Berliinistä.</string>
     <string name="server_opensuse_description">openSUSE-projektin yhteisöpalvelin.</string>
-    <string name="server_jitsi_description">Jitsi.orgin vakaa ja turvallinen projekti.</string>
 
     <!-- Language selection -->
     <string name="language_button">Vaihda kieli</string>

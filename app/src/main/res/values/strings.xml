@@ -20,10 +20,9 @@
     <string name="home_jwt_label">JWT token (optional)</string>
     <string name="home_jwt_placeholder">e.g. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Required only by servers with JWT authentication</string>
-    <string name="home_meet_jitsi_title">meet.jit.si requires sign-in</string>
-    <string name="home_meet_jitsi_warning">This server requires a signed-in moderator (Google/GitHub/Facebook). Open the room in your browser, sign in and start the meeting, then come back here and join as a participant.</string>
+    <string name="home_meet_jitsi_title">This server needs a signed-in host</string>
+    <string name="home_meet_jitsi_warning">To start a new room, the host must sign in using the browser. Tap “I am the host”, sign in and start the meeting, then come back here and join as a participant. If the room already exists, just join.</string>
     <string name="home_meet_jitsi_password_note">Note: password-protected rooms may not open in this app — use a room without a password or another server.</string>
-    <string name="home_meet_jitsi_open">Open room in browser</string>
     <string name="home_meet_jitsi_host">I am the host</string>
     <string name="home_join">Join call</string>
     <string name="home_join_hint">Voice-only connection — no video, less data and longer battery life.</string>
@@ -89,8 +88,6 @@
     <string name="server_systemli_description">Anonymity — the Systemli network collective.</string>
     <string name="server_inberlin_description">Independent community server from Berlin.</string>
     <string name="server_opensuse_description">Community server run by the openSUSE project.</string>
-    <!-- Kept for the next release, when meet.jit.si returns to the preset list. -->
-    <string name="server_jitsi_description" tools:ignore="UnusedResources">Stable and secure project by Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">Change language</string>

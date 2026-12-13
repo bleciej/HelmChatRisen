@@ -18,10 +18,9 @@
     <string name="home_jwt_label">Token JWT (nepovinné)</string>
     <string name="home_jwt_placeholder">např. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Vyžadují pouze servery s autentizací JWT</string>
-    <string name="home_meet_jitsi_title">meet.jit.si vyžaduje přihlášení</string>
-    <string name="home_meet_jitsi_warning">Tento server vyžaduje přihlášeného moderátora (Google/GitHub/Facebook). Otevřete místnost v prohlížeči, přihlaste se a zahajte schůzku, poté se sem vraťte a připojte se jako účastník.</string>
+    <string name="home_meet_jitsi_title">Tento server vyžaduje přihlášeného hostitele</string>
+    <string name="home_meet_jitsi_warning">Pro zahájení nové místnosti se musí hostitel přihlásit v prohlížeči. Klepněte na „Jsem hostitel“, přihlaste se a zahajte schůzku, poté se sem vraťte a připojte se jako účastník. Pokud místnost již existuje, stačí se připojit.</string>
     <string name="home_meet_jitsi_password_note">Poznámka: místnosti chráněné heslem se v této aplikaci nemusí otevřít — použijte místnost bez hesla nebo jiný server.</string>
-    <string name="home_meet_jitsi_open">Otevřít místnost v prohlížeči</string>
     <string name="home_meet_jitsi_host">Jsem hostitel</string>
     <string name="home_join">Připojit se k hovoru</string>
     <string name="home_join_hint">Spojení pouze hlasem — žádné video, méně dat a delší výdrž baterie.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Anonymita — síťové kolektiv Systemli.</string>
     <string name="server_inberlin_description">Nezávislý komunitní server z Berlína.</string>
     <string name="server_opensuse_description">Komunitní server projektu openSUSE.</string>
-    <string name="server_jitsi_description">Stabilní a bezpečný projekt od Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">Změnit jazyk</string>

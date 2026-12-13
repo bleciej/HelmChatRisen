@@ -148,6 +148,13 @@ class JitsiCallManager {
          */
         internal const val CONNECT_RETRY_CHECK_MS = 10_000L
 
+        /**
+         * How often the first-join watchdog checks again while the rider waits in Jitsi's lobby for
+         * a host to start the room. The SDK retries the lobby on its own, so the watchdog only
+         * watches for a join or a hang-up instead of rebuilding the view.
+         */
+        internal const val MODERATOR_WAIT_RECHECK_MS = 30_000L
+
         /** Delay used to retry a stalled first join as soon as a default network returns. */
         private const val FIRST_JOIN_RETRY_ON_NETWORK_MS = 0L
 
@@ -334,6 +341,13 @@ class JitsiCallManager {
      */
     private var hasConnectedConference = false
 
+    /**
+     * Whether the current first join is expected to wait in Jitsi's lobby for a host to start the
+     * room. While set, the first-join watchdog keeps the SDK's own lobby retry alive instead of
+     * rebuilding the view, so a rider who starts the room in the browser is joined automatically.
+     */
+    private var awaitingModerator = false
+
     private var hangUpConfirmationTimeout: Runnable? = null
     private var hangUpAbortTimeout: Runnable? = null
 
@@ -404,6 +418,8 @@ class JitsiCallManager {
      * @param displayName the rider's display name, or `null` to use [DEFAULT_DISPLAY_NAME].
      * @param isMuted `true` to join with the microphone muted.
      * @param token an optional JWT for token-auth servers.
+     * @param awaitingModerator `true` when the deployment needs a signed-in host, so the rider may
+     *   legitimately wait in Jitsi's lobby instead of hitting a stalled join.
      * @throws IllegalArgumentException when [roomName] is blank.
      */
     fun join(
@@ -413,6 +429,7 @@ class JitsiCallManager {
         displayName: String? = null,
         isMuted: Boolean = false,
         token: String? = null,
+        awaitingModerator: Boolean = false,
     ) {
         require(roomName.isNotBlank()) { "Room name cannot be empty" }
 
@@ -437,6 +454,7 @@ class JitsiCallManager {
         // previous call must not push this new join into Reconnecting.
         unregisterBroadcastReceiver()
         hasConferenceConfirmation = false
+        this.awaitingModerator = awaitingModerator
         if (!isRestoredView) {
             hasConnectedConference = false
             reconnectAttemptTracker.reset()
@@ -729,6 +747,7 @@ class JitsiCallManager {
         reconnectAttemptTracker.reset()
         hasConferenceConfirmation = false
         hasConnectedConference = false
+        awaitingModerator = false
         callStartTracker.reset()
         resetMuteState()
         unregisterBroadcastReceiver()
@@ -1063,6 +1082,19 @@ class JitsiCallManager {
                 scheduleConnectTimeout(roomName, CONNECT_RETRY_CHECK_MS)
                 return@Runnable
             }
+            if (shouldKeepWaitingForModerator(
+                    awaitingModerator = awaitingModerator,
+                    isLeaving = isLeaving,
+                    callState = _callState.value,
+                    roomName = roomName,
+                    currentRoomName = currentRoomName,
+                    hasConnectedConference = hasConnectedConference,
+                )
+            ) {
+                Timber.d("Waiting in Jitsi's lobby for the host of '$roomName'")
+                scheduleConnectTimeout(roomName, MODERATOR_WAIT_RECHECK_MS)
+                return@Runnable
+            }
             Timber.w("Connection to room '$roomName' timed out, retrying with a fresh view")
             requestForcedRejoin(roomName)
         }
@@ -1359,6 +1391,7 @@ class JitsiCallManager {
         val room = currentRoomName ?: return
         hasConferenceConfirmation = true
         hasConnectedConference = true
+        awaitingModerator = false
         reconnectAttemptTracker.reset()
         callStartTracker.onConferenceJoined()
         _callState.value = CallState.Connected(room, currentServerUrl)
@@ -1637,6 +1670,37 @@ internal fun handsOverJoinDeadlineToRejoin(
  * @return `true` while offline, so the retry loop only polls until coverage returns.
  */
 internal fun shouldPostponeJoinRetry(isNetworkAvailable: Boolean): Boolean = !isNetworkAvailable
+
+/**
+ * Reports whether the first-join watchdog must keep waiting for a host instead of rebuilding the
+ * Jitsi view.
+ *
+ * A deployment that requires a signed-in host keeps anonymous participants in Jitsi's lobby, which
+ * retries on its own every few seconds. Recreating the view on the regular connect deadline would
+ * throw that lobby wait away, so the watchdog only polls again until the conference joins or the
+ * rider leaves. Reconnects are unaffected: they use the separate reconnect deadline.
+ *
+ * @param awaitingModerator `true` when the join expects Jitsi's lobby because the room still has to
+ *   be started by its host.
+ * @param isLeaving whether a hang-up is in progress.
+ * @param callState the current call state.
+ * @param roomName the room the pending deadline belongs to.
+ * @param currentRoomName the room still owned by the manager, or `null` when none is active.
+ * @param hasConnectedConference whether this join attempt already reported a joined conference.
+ * @return `true` when the deadline must be re-armed instead of forcing a fresh view.
+ */
+internal fun shouldKeepWaitingForModerator(
+    awaitingModerator: Boolean,
+    isLeaving: Boolean,
+    callState: CallState,
+    roomName: String,
+    currentRoomName: String?,
+    hasConnectedConference: Boolean,
+): Boolean = awaitingModerator &&
+    !isLeaving &&
+    callState is CallState.Connecting &&
+    !hasConnectedConference &&
+    currentRoomName == roomName
 
 /**
  * Reports whether a callback still belongs to the embedded view that produced it.

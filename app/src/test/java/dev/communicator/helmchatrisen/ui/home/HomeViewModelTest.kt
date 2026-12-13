@@ -1,5 +1,6 @@
 package dev.communicator.helmchatrisen.ui.home
 
+import dev.communicator.helmchatrisen.MainDispatcherRule
 import dev.communicator.helmchatrisen.data.RecentRoom
 import dev.communicator.helmchatrisen.jitsi.JitsiServer
 import dev.communicator.helmchatrisen.jitsi.JitsiServers
@@ -8,15 +9,27 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 class HomeViewModelTest {
 
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
     private lateinit var viewModel: HomeViewModel
+
+    /** Servers the fake probe reports as requiring a signed-in moderator. */
+    private val moderatorServers = mutableSetOf<String>()
 
     @Before
     fun setUp() {
-        viewModel = HomeViewModel()
+        viewModel = HomeViewModel(probeServerAuth = { url -> url in moderatorServers })
+    }
+
+    /** Runs the queued server-auth probes. */
+    private fun runProbes() {
+        mainDispatcherRule.dispatcher.scheduler.advanceUntilIdle()
     }
 
     @Test
@@ -185,6 +198,7 @@ class HomeViewModelTest {
         viewModel.onRoomNameChange("ride")
 
         assertFalse(viewModel.createCallRequest()!!.hostSetup)
+        assertFalse(viewModel.createCallRequest()!!.conferenceAuthRequired)
     }
 
     @Test
@@ -195,14 +209,54 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun meetJitSiServer_isDetected() {
+    fun createCallRequest_carriesModeratorRequirement() {
+        moderatorServers += "https://meet.jit.si"
         viewModel.onUseCustomServerChange(true)
-        viewModel.onCustomServerUrlChange("meet.jit.si")
+        viewModel.onCustomServerUrlChange("https://meet.jit.si")
+        runProbes()
+        viewModel.onRoomNameChange("ride")
 
-        assertTrue(viewModel.uiState.value.isMeetJitSiServer)
+        assertTrue(viewModel.createCallRequest()!!.conferenceAuthRequired)
 
         viewModel.onCustomServerUrlChange("https://meet.ffmuc.net")
-        assertFalse(viewModel.uiState.value.isMeetJitSiServer)
+        runProbes()
+
+        assertFalse(viewModel.createCallRequest()!!.conferenceAuthRequired)
+    }
+
+    @Test
+    fun conferenceAuthRequired_followsServerConfig() {
+        moderatorServers += "https://meet.jit.si"
+        viewModel.onUseCustomServerChange(true)
+        viewModel.onCustomServerUrlChange("https://meet.jit.si")
+        runProbes()
+
+        assertTrue(viewModel.uiState.value.conferenceAuthRequired)
+
+        viewModel.onCustomServerUrlChange("https://meet.ffmuc.net")
+        runProbes()
+
+        assertFalse(viewModel.uiState.value.conferenceAuthRequired)
+    }
+
+    @Test
+    fun conferenceAuthRequired_isFalseForAnonymousServer() {
+        viewModel.onServerSelected(JitsiServers.byUrl("https://meet.ffmuc.net")!!)
+        runProbes()
+
+        assertFalse(viewModel.uiState.value.conferenceAuthRequired)
+    }
+
+    @Test
+    fun conferenceAuthRequired_ignoresInvalidCustomUrl() {
+        moderatorServers += "https://meet.jit.si"
+        viewModel.onUseCustomServerChange(true)
+        viewModel.onCustomServerUrlChange("https://meet.jit.si")
+        runProbes()
+
+        viewModel.onCustomServerUrlChange("moj serwer")
+
+        assertFalse(viewModel.uiState.value.conferenceAuthRequired)
     }
 
     @Test
@@ -269,7 +323,7 @@ class HomeViewModelTest {
         assertNull(request?.token)
     }
 
-    /** Verifies the picker's preset list and the handling of hidden or removed presets. */
+    /** Verifies the picker's preset list and the handling of servers removed from it. */
     @Test
     fun presets_containVisibleServers() {
         val hosts = JitsiServers.presets.map { it.host }
@@ -287,7 +341,7 @@ class HomeViewModelTest {
         )
         // Removed presets stay usable only through the custom-server form for old recent rooms.
         assertNull(JitsiServers.byUrl("https://fairmeeting.net"))
-        // meet.jit.si stays hidden until its moderator sign-in flow is fixed.
+        // meet.jit.si needs a signed-in host and only starts rooms in a browser, so it is not curated.
         assertNull(JitsiServers.byUrl("https://meet.jit.si"))
         assertEquals("meet.ffmuc.net", JitsiServers.default.host)
     }

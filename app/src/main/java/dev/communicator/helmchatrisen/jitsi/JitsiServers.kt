@@ -26,6 +26,11 @@ data class JitsiServer(
  * Curated list of free public Jitsi servers. All of them allow anonymous, audio-only
  * participants, which is what HelmChat needs. [default] stays in sync with
  * [JitsiCallManager.DEFAULT_SERVER_URL] and is used when the rider has not picked another one.
+ *
+ * `meet.jit.si` is intentionally not curated: it demands a signed-in moderator to start a room and
+ * its browser sign-in returns to the official Jitsi Meet app, so the room can only be started in a
+ * browser. Riders can still type it (or any other server requiring a moderator) as a custom
+ * server; the host card then explains the browser flow.
  */
 object JitsiServers {
 
@@ -55,11 +60,6 @@ object JitsiServers {
             url = "https://meet.opensuse.org",
             descriptionRes = R.string.server_opensuse_description,
         ),
-        // Hidden until the meet.jit.si moderator sign-in flow is fixed; restore in the next release.
-        // JitsiServer(
-        //     url = "https://meet.jit.si",
-        //     descriptionRes = R.string.server_jitsi_description,
-        // ),
     )
 
     /** The preset matching [JitsiCallManager.DEFAULT_SERVER_URL], used when the rider picks none. */

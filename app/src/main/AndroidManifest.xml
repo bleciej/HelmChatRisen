@@ -33,6 +33,22 @@
         rider-typed http:// scheme only for unknown servers.
     -->
     <!--
+        Android 11+ package visibility: resolving the default browser and the installed link
+        handlers is required so a meet.jit.si room opens in the browser instead of being handed
+        off to the native Jitsi Meet app.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_BROWSER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <!--
         MainActivity uses the reviewed compact PiP layout. The optional source-rect hint is
         deliberately omitted, so the recommendation is suppressed here: this lint version reports
         PictureInPictureIssue at the application element, not at the activity.

@@ -18,10 +18,9 @@
     <string name="home_jwt_label">JWT belirteci (isteğe bağlı)</string>
     <string name="home_jwt_placeholder">ör. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Yalnızca JWT kimlik doğrulaması kullanan sunucular için gerekli</string>
-    <string name="home_meet_jitsi_title">meet.jit.si oturum açmayı gerektirir</string>
-    <string name="home_meet_jitsi_warning">Bu sunucu oturum açmış bir moderatör gerektirir (Google/GitHub/Facebook). Odayı tarayıcınızda açın, oturum açın ve toplantıyı başlatın, ardından buraya dönüp katılımcı olarak katılın.</string>
+    <string name="home_meet_jitsi_title">Bu sunucu oturum açmış bir ev sahibi gerektirir</string>
+    <string name="home_meet_jitsi_warning">Yeni bir oda başlatmak için ev sahibinin tarayıcıda oturum açması gerekir. “Ben ev sahibiyim” seçeneğine dokunun, oturum açın ve toplantıyı başlatın, ardından buraya dönüp katılımcı olarak katılın. Oda zaten varsa doğrudan katılın.</string>
     <string name="home_meet_jitsi_password_note">Not: parola korumalı odalar bu uygulamada açılmayabilir — parolasız bir oda veya başka bir sunucu kullanın.</string>
-    <string name="home_meet_jitsi_open">Odayı tarayıcıda aç</string>
     <string name="home_meet_jitsi_host">Ben ev sahibiyim</string>
     <string name="home_join">Görüşmeye katıl</string>
     <string name="home_join_hint">Yalnızca sesli bağlantı — video yok, daha az veri ve daha uzun pil ömrü.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Anonimlik — Systemli ağ kolektifi.</string>
     <string name="server_inberlin_description">Berlin\'den bağımsız topluluk sunucusu.</string>
     <string name="server_opensuse_description">openSUSE projesinin topluluk sunucusu.</string>
-    <string name="server_jitsi_description">Jitsi.org tarafından geliştirilen istikrarlı ve güvenli proje.</string>
 
     <!-- Language selection -->
     <string name="language_button">Dili değiştir</string>

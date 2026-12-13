@@ -18,10 +18,9 @@
     <string name="home_jwt_label">JWT-token (optioneel)</string>
     <string name="home_jwt_placeholder">bijv. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Alleen vereist voor servers met JWT-authenticatie</string>
-    <string name="home_meet_jitsi_title">meet.jit.si vereist aanmelding</string>
-    <string name="home_meet_jitsi_warning">Deze server vereist een aangemelde moderator (Google/GitHub/Facebook). Open de kamer in je browser, meld je aan en start de vergadering, kom dan hier terug en neem deel als deelnemer.</string>
+    <string name="home_meet_jitsi_title">Deze server heeft een aangemelde host nodig</string>
+    <string name="home_meet_jitsi_warning">Om een nieuwe kamer te starten, moet de host zich in de browser aanmelden. Tik op “Ik ben de host”, meld je aan en start de vergadering, kom dan hier terug en neem deel als deelnemer. Als de kamer al bestaat, kun je gewoon deelnemen.</string>
     <string name="home_meet_jitsi_password_note">Let op: kamers met een wachtwoord openen mogelijk niet in deze app — gebruik een kamer zonder wachtwoord of een andere server.</string>
-    <string name="home_meet_jitsi_open">Kamer in browser openen</string>
     <string name="home_meet_jitsi_host">Ik ben de host</string>
     <string name="home_join">Deelnemen aan gesprek</string>
     <string name="home_join_hint">Alleen spraak — geen video, minder data en een langere batterijduur.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Anonimiteit — het netwerkcollectief Systemli.</string>
     <string name="server_inberlin_description">Onafhankelijke communityserver uit Berlijn.</string>
     <string name="server_opensuse_description">Communityserver van het openSUSE-project.</string>
-    <string name="server_jitsi_description">Stabiel en veilig project van Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">Taal wijzigen</string>

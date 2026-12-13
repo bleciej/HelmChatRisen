@@ -18,10 +18,9 @@
     <string name="home_jwt_label">Token JWT (opțional)</string>
     <string name="home_jwt_placeholder">ex. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Necesar doar pentru serverele cu autentificare JWT</string>
-    <string name="home_meet_jitsi_title">meet.jit.si necesită autentificare</string>
-    <string name="home_meet_jitsi_warning">Acest server necesită un moderator autentificat (Google/GitHub/Facebook). Deschide camera în browser, autentifică-te și începe întâlnirea, apoi întoarce-te aici și alătură-te ca participant.</string>
+    <string name="home_meet_jitsi_title">Acest server necesită o gazdă autentificată</string>
+    <string name="home_meet_jitsi_warning">Pentru a începe o cameră nouă, gazda trebuie să se autentifice în browser. Atinge „Eu sunt gazda”, autentifică-te și începe întâlnirea, apoi întoarce-te aici și alătură-te ca participant. Dacă camera există deja, alătură-te pur și simplu.</string>
     <string name="home_meet_jitsi_password_note">Notă: camerele protejate cu parolă pot să nu se deschidă în această aplicație — folosește o cameră fără parolă sau alt server.</string>
-    <string name="home_meet_jitsi_open">Deschide camera în browser</string>
     <string name="home_meet_jitsi_host">Eu sunt gazda</string>
     <string name="home_join">Alătură-te apelului</string>
     <string name="home_join_hint">Conexiune doar vocală — fără video, mai puține date și baterie mai durabilă.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">Anonimat — colectivul de rețea Systemli.</string>
     <string name="server_inberlin_description">Server comunitar independent din Berlin.</string>
     <string name="server_opensuse_description">Server comunitar al proiectului openSUSE.</string>
-    <string name="server_jitsi_description">Proiect stabil și sigur al Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">Schimbă limba</string>

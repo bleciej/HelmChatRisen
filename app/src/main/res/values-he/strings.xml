@@ -18,10 +18,9 @@
     <string name="home_jwt_label">אסימון JWT (אופציונלי)</string>
     <string name="home_jwt_placeholder">למשל eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">נדרש רק בשרתים עם אימות JWT</string>
-    <string name="home_meet_jitsi_title">meet.jit.si דורש התחברות</string>
-    <string name="home_meet_jitsi_warning">שרת זה דורש מנהל מחובר (Google/GitHub/Facebook). פתח את החדר בדפדפן, התחבר והתחל את הפגישה, ואז חזור לכאן והצטרף כמשתתף.</string>
+    <string name="home_meet_jitsi_title">שרת זה דורש מארח מחובר</string>
+    <string name="home_meet_jitsi_warning">כדי להתחיל חדר חדש, המארח חייב להתחבר בדפדפן. הקש על „אני המארח”, התחבר והתחל את הפגישה, ואז חזור לכאן והצטרף כמשתתף. אם החדר כבר קיים, פשוט הצטרף.</string>
     <string name="home_meet_jitsi_password_note">הערה: חדרים מוגנים בסיסמה עשויים שלא להיפתח באפליקציה זו — השתמש בחדר ללא סיסמה או בשרת אחר.</string>
-    <string name="home_meet_jitsi_open">פתח את החדר בדפדפן</string>
     <string name="home_meet_jitsi_host">אני המארח</string>
     <string name="home_join">הצטרף לשיחה</string>
     <string name="home_join_hint">חיבור קולי בלבד — ללא וידאו, פחות נתונים וסוללה לאורך זמן.</string>
@@ -85,7 +84,6 @@
     <string name="server_systemli_description">אנונימיות — קולקטיב הרשת Systemli.</string>
     <string name="server_inberlin_description">שרת קהילה עצמאי מברלין.</string>
     <string name="server_opensuse_description">שרת קהילה של פרויקט openSUSE.</string>
-    <string name="server_jitsi_description">פרויקט יציב ומאובטח של Jitsi.org.</string>
 
     <!-- Language selection -->
     <string name="language_button">שנה שפה</string>
