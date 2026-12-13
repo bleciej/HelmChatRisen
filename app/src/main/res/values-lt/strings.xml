@@ -9,6 +9,7 @@
     <string name="home_room_section">Patalpa</string>
     <string name="home_room_label">Patalpos pavadinimas</string>
     <string name="home_room_placeholder">pvz. sekmadienio-vaziavimas</string>
+    <string name="home_generate_room_name">Sugeneruoti kambario pavadinimą</string>
     <string name="home_display_name_label">Jūsų vardas (neprivaloma)</string>
     <string name="home_server_section">Serveris</string>
     <string name="home_server_custom_label">Jitsi serverio adresas</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT raktas (neprivaloma)</string>
     <string name="home_jwt_placeholder">pvz. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Reikalingas tik serveriams su JWT autentifikavimu</string>
-    <string name="home_meet_jitsi_title">meet.jit.si reikalauja prisijungimo</string>
-    <string name="home_meet_jitsi_warning">Šis serveris reikalauja prisijungusio moderatoriaus (Google/GitHub/Facebook). Atidarykite patalpą naršyklėje, prisijunkite ir pradėkite susitikimą, tada grįžkite čia ir prisijunkite kaip dalyvis.</string>
+    <string name="home_meet_jitsi_title">Šiam serveriui reikia prisijungusio šeimininko</string>
+    <string name="home_meet_jitsi_warning">Norint pradėti naują kambarį, šeimininkas turi prisijungti naršyklėje. Bakstelėkite „Aš esu šeimininkas“, prisijunkite ir pradėkite susitikimą, tada grįžkite čia ir prisijunkite kaip dalyvis. Jei kambarys jau yra, tiesiog prisijunkite.</string>
     <string name="home_meet_jitsi_password_note">Pastaba: slaptažodžiu apsaugotos patalpos šioje programoje gali neatsidaryti — naudokite patalpą be slaptažodžio arba kitą serverį.</string>
-    <string name="home_meet_jitsi_open">Atidaryti patalpą naršyklėje</string>
     <string name="home_meet_jitsi_host">Aš esu šeimininkas</string>
     <string name="home_join">Prisijungti prie skambučio</string>
     <string name="home_join_hint">Ryšys tik balsu — jokio vaizdo, mažiau duomenų ir ilgesnė baterijos veikimo trukmė.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Pasirinktinis serveris</string>
+    <string name="home_server_added_description">Jūsų pridėtas serveris.</string>
+    <string name="home_server_none">Nėra išsaugotų serverių</string>
+    <string name="home_server_none_hint">Pridėkite serverį arba naudokite pasirinktinį.</string>
+    <string name="home_server_remove">Pašalinti serverį %1$s</string>
+    <string name="home_server_add">Pridėti serverį</string>
+    <string name="home_server_add_title">Pridėti Jitsi serverį</string>
+    <string name="home_server_add_body">Serveris liks sąraše paleidus programą iš naujo.</string>
+    <string name="home_server_add_confirm">Pridėti</string>
+    <string name="home_server_add_cancel">Atšaukti</string>
+    <string name="home_server_duplicate">Šis serveris jau yra sąraše.</string>
     <string name="server_netcup_description">Geriausia ryšio kokybė — Netcup duomenų centras Vokietijoje.</string>
     <string name="server_ffmuc_description">Stabilus bendruomenės projektas Freifunk München.</string>
     <string name="server_ccc_description">Saugumas ir privatumas — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonimiškumas — Systemli tinklo kolektyvas.</string>
-    <string name="server_jitsi_description">Stabilus ir saugus Jitsi.org projektas.</string>
+    <string name="server_inberlin_description">Nepriklausomas bendruomenės serveris iš Berlyno.</string>
+    <string name="server_opensuse_description">openSUSE projekto bendruomenės serveris.</string>
 
     <!-- Language selection -->
     <string name="language_button">Keisti kalbą</string>

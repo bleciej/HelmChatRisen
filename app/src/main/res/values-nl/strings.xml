@@ -9,6 +9,7 @@
     <string name="home_room_section">Kamer</string>
     <string name="home_room_label">Kamernaam</string>
     <string name="home_room_placeholder">bijv. zondagrit</string>
+    <string name="home_generate_room_name">Ruimtenaam genereren</string>
     <string name="home_display_name_label">Je naam (optioneel)</string>
     <string name="home_server_section">Server</string>
     <string name="home_server_custom_label">Jitsi-serveradres</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT-token (optioneel)</string>
     <string name="home_jwt_placeholder">bijv. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Alleen vereist voor servers met JWT-authenticatie</string>
-    <string name="home_meet_jitsi_title">meet.jit.si vereist aanmelding</string>
-    <string name="home_meet_jitsi_warning">Deze server vereist een aangemelde moderator (Google/GitHub/Facebook). Open de kamer in je browser, meld je aan en start de vergadering, kom dan hier terug en neem deel als deelnemer.</string>
+    <string name="home_meet_jitsi_title">Deze server heeft een aangemelde host nodig</string>
+    <string name="home_meet_jitsi_warning">Om een nieuwe kamer te starten, moet de host zich in de browser aanmelden. Tik op “Ik ben de host”, meld je aan en start de vergadering, kom dan hier terug en neem deel als deelnemer. Als de kamer al bestaat, kun je gewoon deelnemen.</string>
     <string name="home_meet_jitsi_password_note">Let op: kamers met een wachtwoord openen mogelijk niet in deze app — gebruik een kamer zonder wachtwoord of een andere server.</string>
-    <string name="home_meet_jitsi_open">Kamer in browser openen</string>
     <string name="home_meet_jitsi_host">Ik ben de host</string>
     <string name="home_join">Deelnemen aan gesprek</string>
     <string name="home_join_hint">Alleen spraak — geen video, minder data en een langere batterijduur.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Eigen server</string>
+    <string name="home_server_added_description">Door jou toegevoegde server.</string>
+    <string name="home_server_none">Geen opgeslagen servers</string>
+    <string name="home_server_none_hint">Voeg een server toe of gebruik een eigen server.</string>
+    <string name="home_server_remove">Server %1$s verwijderen</string>
+    <string name="home_server_add">Server toevoegen</string>
+    <string name="home_server_add_title">Jitsi-server toevoegen</string>
+    <string name="home_server_add_body">De server blijft in de lijst staan na het herstarten van de app.</string>
+    <string name="home_server_add_confirm">Toevoegen</string>
+    <string name="home_server_add_cancel">Annuleren</string>
+    <string name="home_server_duplicate">Deze server staat al in de lijst.</string>
     <string name="server_netcup_description">Beste linkkwaliteit — Netcup-datacenter in Duitsland.</string>
     <string name="server_ffmuc_description">Stabiel communityproject van Freifunk München.</string>
     <string name="server_ccc_description">Veiligheid en privacy — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonimiteit — het netwerkcollectief Systemli.</string>
-    <string name="server_jitsi_description">Stabiel en veilig project van Jitsi.org.</string>
+    <string name="server_inberlin_description">Onafhankelijke communityserver uit Berlijn.</string>
+    <string name="server_opensuse_description">Communityserver van het openSUSE-project.</string>
 
     <!-- Language selection -->
     <string name="language_button">Taal wijzigen</string>

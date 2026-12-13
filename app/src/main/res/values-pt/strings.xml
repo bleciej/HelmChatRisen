@@ -9,6 +9,7 @@
     <string name="home_room_section">Sala</string>
     <string name="home_room_label">Nome da sala</string>
     <string name="home_room_placeholder">ex. passeio-de-domingo</string>
+    <string name="home_generate_room_name">Gerar nome da sala</string>
     <string name="home_display_name_label">Seu nome (opcional)</string>
     <string name="home_server_section">Servidor</string>
     <string name="home_server_custom_label">Endereço do servidor Jitsi</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">Token JWT (opcional)</string>
     <string name="home_jwt_placeholder">ex. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Necessário apenas em servidores com autenticação JWT</string>
-    <string name="home_meet_jitsi_title">O meet.jit.si exige login</string>
-    <string name="home_meet_jitsi_warning">Este servidor exige um moderador conectado (Google/GitHub/Facebook). Abra a sala no navegador, faça login e inicie a reunião, depois volte aqui e entre como participante.</string>
+    <string name="home_meet_jitsi_title">Este servidor precisa de um anfitrião conectado</string>
+    <string name="home_meet_jitsi_warning">Para iniciar uma nova sala, o anfitrião deve fazer login no navegador. Toque em “Sou o anfitrião”, faça login e inicie a reunião, depois volte aqui e entre como participante. Se a sala já existir, basta entrar.</string>
     <string name="home_meet_jitsi_password_note">Observação: salas protegidas por senha podem não abrir neste aplicativo — use uma sala sem senha ou outro servidor.</string>
-    <string name="home_meet_jitsi_open">Abrir sala no navegador</string>
     <string name="home_meet_jitsi_host">Sou o anfitrião</string>
     <string name="home_join">Entrar na chamada</string>
     <string name="home_join_hint">Conexão somente de voz — sem vídeo, menos dados e bateria mais duradoura.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Servidor personalizado</string>
+    <string name="home_server_added_description">Servidor adicionado por você.</string>
+    <string name="home_server_none">Nenhum servidor salvo</string>
+    <string name="home_server_none_hint">Adicione um servidor ou use um personalizado.</string>
+    <string name="home_server_remove">Remover servidor %1$s</string>
+    <string name="home_server_add">Adicionar servidor</string>
+    <string name="home_server_add_title">Adicionar servidor Jitsi</string>
+    <string name="home_server_add_body">O servidor permanece na lista após reiniciar o aplicativo.</string>
+    <string name="home_server_add_confirm">Adicionar</string>
+    <string name="home_server_add_cancel">Cancelar</string>
+    <string name="home_server_duplicate">Este servidor já está na lista.</string>
     <string name="server_netcup_description">Melhor qualidade de conexão — data center Netcup na Alemanha.</string>
     <string name="server_ffmuc_description">Projeto comunitário estável do Freifunk München.</string>
     <string name="server_ccc_description">Segurança e privacidade — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonimato — coletivo de rede Systemli.</string>
-    <string name="server_jitsi_description">Projeto estável e seguro da Jitsi.org.</string>
+    <string name="server_inberlin_description">Servidor comunitário independente de Berlim.</string>
+    <string name="server_opensuse_description">Servidor comunitário do projeto openSUSE.</string>
 
     <!-- Language selection -->
     <string name="language_button">Alterar idioma</string>

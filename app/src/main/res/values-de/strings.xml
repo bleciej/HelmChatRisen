@@ -9,6 +9,7 @@
     <string name="home_room_section">Raum</string>
     <string name="home_room_label">Raumname</string>
     <string name="home_room_placeholder">z. B. sonntagsausfahrt</string>
+    <string name="home_generate_room_name">Raumname generieren</string>
     <string name="home_display_name_label">Dein Name (optional)</string>
     <string name="home_server_section">Server</string>
     <string name="home_server_custom_label">Jitsi-Serveradresse</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT-Token (optional)</string>
     <string name="home_jwt_placeholder">z. B. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Nur für Server mit JWT-Authentifizierung erforderlich</string>
-    <string name="home_meet_jitsi_title">meet.jit.si erfordert Anmeldung</string>
-    <string name="home_meet_jitsi_warning">Dieser Server erfordert einen angemeldeten Moderator (Google/GitHub/Facebook). Öffne den Raum im Browser, melde dich an und starte das Meeting, dann komm hierher zurück und tritt als Teilnehmer bei.</string>
+    <string name="home_meet_jitsi_title">Dieser Server benötigt einen angemeldeten Gastgeber</string>
+    <string name="home_meet_jitsi_warning">Um einen neuen Raum zu starten, muss sich der Gastgeber im Browser anmelden. Tippe auf „Ich bin der Gastgeber“, melde dich an und starte das Meeting, dann komm hierher zurück und tritt als Teilnehmer bei. Wenn der Raum bereits existiert, tritt einfach bei.</string>
     <string name="home_meet_jitsi_password_note">Hinweis: Passwortgeschützte Räume lassen sich in dieser App möglicherweise nicht öffnen — verwende einen Raum ohne Passwort oder einen anderen Server.</string>
-    <string name="home_meet_jitsi_open">Raum im Browser öffnen</string>
     <string name="home_meet_jitsi_host">Ich bin der Gastgeber</string>
     <string name="home_join">Anruf beitreten</string>
     <string name="home_join_hint">Nur-Sprach-Verbindung — kein Video, weniger Daten und längere Akkulaufzeit.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Eigener Server</string>
+    <string name="home_server_added_description">Von dir hinzugefügter Server.</string>
+    <string name="home_server_none">Keine gespeicherten Server</string>
+    <string name="home_server_none_hint">Füge einen Server hinzu oder verwende einen eigenen.</string>
+    <string name="home_server_remove">Server %1$s entfernen</string>
+    <string name="home_server_add">Server hinzufügen</string>
+    <string name="home_server_add_title">Jitsi-Server hinzufügen</string>
+    <string name="home_server_add_body">Der Server bleibt nach einem Neustart der App in der Liste.</string>
+    <string name="home_server_add_confirm">Hinzufügen</string>
+    <string name="home_server_add_cancel">Abbrechen</string>
+    <string name="home_server_duplicate">Dieser Server ist bereits in der Liste.</string>
     <string name="server_netcup_description">Beste Verbindungsqualität — Netcup-Rechenzentrum in Deutschland.</string>
     <string name="server_ffmuc_description">Stabiles Gemeinschaftsprojekt von Freifunk München.</string>
     <string name="server_ccc_description">Sicherheit und Datenschutz — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonymität — Netz-Kollektiv Systemli.</string>
-    <string name="server_jitsi_description">Stabiles und sicheres Projekt von Jitsi.org.</string>
+    <string name="server_inberlin_description">Unabhängiger Community-Server aus Berlin.</string>
+    <string name="server_opensuse_description">Community-Server des openSUSE-Projekts.</string>
 
     <!-- Language selection -->
     <string name="language_button">Sprache ändern</string>

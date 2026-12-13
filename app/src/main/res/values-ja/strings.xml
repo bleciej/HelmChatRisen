@@ -9,6 +9,7 @@
     <string name="home_room_section">ルーム</string>
     <string name="home_room_label">ルーム名</string>
     <string name="home_room_placeholder">例: sunday-ride</string>
+    <string name="home_generate_room_name">ルーム名を生成</string>
     <string name="home_display_name_label">あなたの名前（任意）</string>
     <string name="home_server_section">サーバー</string>
     <string name="home_server_custom_label">Jitsi サーバーアドレス</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT トークン（任意）</string>
     <string name="home_jwt_placeholder">例: eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">JWT 認証を使用するサーバーでのみ必要です</string>
-    <string name="home_meet_jitsi_title">meet.jit.si はサインインが必要です</string>
-    <string name="home_meet_jitsi_warning">このサーバーではサインイン済みのモデレーターが必要です（Google/GitHub/Facebook）。ブラウザでルームを開いてサインインし、ミーティングを開始してから、ここに戻って参加者として参加してください。</string>
+    <string name="home_meet_jitsi_title">このサーバーにはサインイン済みのホストが必要です</string>
+    <string name="home_meet_jitsi_warning">新しいルームを開始するには、ホストがブラウザでサインインする必要があります。「ホストです」をタップしてサインインし、ミーティングを開始してから、ここに戻って参加者として参加してください。ルームがすでに存在する場合は、そのまま参加してください。</string>
     <string name="home_meet_jitsi_password_note">注意: パスワード保護されたルームはこのアプリで開けない場合があります。パスワードなしのルームか別のサーバーを使用してください。</string>
-    <string name="home_meet_jitsi_open">ブラウザでルームを開く</string>
     <string name="home_meet_jitsi_host">ホストです</string>
     <string name="home_join">通話に参加</string>
     <string name="home_join_hint">音声のみの接続 — 動画なし、データ使用量が少なく、バッテリーが長持ちします。</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">カスタムサーバー</string>
+    <string name="home_server_added_description">あなたが追加したサーバーです。</string>
+    <string name="home_server_none">保存されたサーバーはありません</string>
+    <string name="home_server_none_hint">サーバーを追加するか、カスタムサーバーを使用してください。</string>
+    <string name="home_server_remove">サーバー %1$s を削除</string>
+    <string name="home_server_add">サーバーを追加</string>
+    <string name="home_server_add_title">Jitsi サーバーを追加</string>
+    <string name="home_server_add_body">アプリを再起動してもサーバーは一覧に残ります。</string>
+    <string name="home_server_add_confirm">追加</string>
+    <string name="home_server_add_cancel">キャンセル</string>
+    <string name="home_server_duplicate">このサーバーはすでに一覧にあります。</string>
     <string name="server_netcup_description">最高の回線品質 — ドイツの Netcup データセンター。</string>
     <string name="server_ffmuc_description">Freifunk München による安定したコミュニティプロジェクト。</string>
     <string name="server_ccc_description">セキュリティとプライバシー — Chaos Computer Club München。</string>
     <string name="server_systemli_description">匿名性 — Systemli ネットワークコレクティブ。</string>
-    <string name="server_jitsi_description">Jitsi.org による安定かつ安全なプロジェクト。</string>
+    <string name="server_inberlin_description">ベルリンの独立したコミュニティサーバー。</string>
+    <string name="server_opensuse_description">openSUSEプロジェクトのコミュニティサーバー。</string>
 
     <!-- Language selection -->
     <string name="language_button">言語を変更</string>

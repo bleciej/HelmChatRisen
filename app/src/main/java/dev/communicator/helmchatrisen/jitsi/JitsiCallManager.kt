@@ -148,6 +148,13 @@ class JitsiCallManager {
          */
         internal const val CONNECT_RETRY_CHECK_MS = 10_000L
 
+        /**
+         * How often the first-join watchdog checks again while the rider waits in Jitsi's lobby for
+         * a host to start the room. The SDK retries the lobby on its own, so the watchdog only
+         * watches for a join or a hang-up instead of rebuilding the view.
+         */
+        internal const val MODERATOR_WAIT_RECHECK_MS = 30_000L
+
         /** Delay used to retry a stalled first join as soon as a default network returns. */
         private const val FIRST_JOIN_RETRY_ON_NETWORK_MS = 0L
 
@@ -334,6 +341,13 @@ class JitsiCallManager {
      */
     private var hasConnectedConference = false
 
+    /**
+     * Whether the current first join is expected to wait in Jitsi's lobby for a host to start the
+     * room. While set, the first-join watchdog keeps the SDK's own lobby retry alive instead of
+     * rebuilding the view, so a rider who starts the room in the browser is joined automatically.
+     */
+    private var awaitingModerator = false
+
     private var hangUpConfirmationTimeout: Runnable? = null
     private var hangUpAbortTimeout: Runnable? = null
 
@@ -404,6 +418,8 @@ class JitsiCallManager {
      * @param displayName the rider's display name, or `null` to use [DEFAULT_DISPLAY_NAME].
      * @param isMuted `true` to join with the microphone muted.
      * @param token an optional JWT for token-auth servers.
+     * @param awaitingModerator `true` when the deployment needs a signed-in host, so the rider may
+     *   legitimately wait in Jitsi's lobby instead of hitting a stalled join.
      * @throws IllegalArgumentException when [roomName] is blank.
      */
     fun join(
@@ -413,6 +429,7 @@ class JitsiCallManager {
         displayName: String? = null,
         isMuted: Boolean = false,
         token: String? = null,
+        awaitingModerator: Boolean = false,
     ) {
         require(roomName.isNotBlank()) { "Room name cannot be empty" }
 
@@ -437,6 +454,7 @@ class JitsiCallManager {
         // previous call must not push this new join into Reconnecting.
         unregisterBroadcastReceiver()
         hasConferenceConfirmation = false
+        this.awaitingModerator = awaitingModerator
         if (!isRestoredView) {
             hasConnectedConference = false
             reconnectAttemptTracker.reset()
@@ -729,6 +747,7 @@ class JitsiCallManager {
         reconnectAttemptTracker.reset()
         hasConferenceConfirmation = false
         hasConnectedConference = false
+        awaitingModerator = false
         callStartTracker.reset()
         resetMuteState()
         unregisterBroadcastReceiver()
@@ -782,7 +801,8 @@ class JitsiCallManager {
 
     /**
      * Builds [JitsiMeetConferenceOptions] configured for a low-bandwidth, audio-only
-     * "car mode" intercom call. Video is disabled both locally and remotely (`lastN = 0`).
+     * "car mode" intercom call. Video is disabled both locally and remotely (`lastN = 0`),
+     * and the remaining camera/video-mute controls are hidden.
      *
      * @param roomName the Jitsi room to join.
      * @param serverUrl the Jitsi server hosting the room; sanitized before use.
@@ -798,55 +818,42 @@ class JitsiCallManager {
         isMuted: Boolean = false,
         token: String? = null,
     ): JitsiMeetConferenceOptions {
-        val sanitizedServerUrl = sanitizeServerUrl(serverUrl)
-        val url = try {
-            URL(sanitizedServerUrl)
-        } catch (e: MalformedURLException) {
-            Timber.e(e, "Invalid server URL: $sanitizedServerUrl, falling back to default $DEFAULT_SERVER_URL")
-            URL(DEFAULT_SERVER_URL)
-        }
+        return buildConferenceOptions(
+            roomName = roomName,
+            serverUrl = serverUrl,
+            displayName = displayName,
+            isMuted = isMuted,
+            token = token,
+            flagSink = null,
+        )
+    }
 
-        val builder = JitsiMeetConferenceOptions.Builder()
-            .setServerURL(url)
+    /**
+     * Builds [JitsiMeetConferenceOptions] for a call and optionally records applied feature flags.
+     *
+     * @param roomName the Jitsi room to join.
+     * @param serverUrl the Jitsi server hosting the room; sanitized before use.
+     * @param displayName the rider's display name, or `null` to use [DEFAULT_DISPLAY_NAME].
+     * @param isMuted `true` to start with the microphone muted.
+     * @param token an optional JWT for token-auth servers.
+     * @param flagSink optional sink populated with feature flags applied by this builder.
+     * @return the options passed to [JitsiMeetView.join].
+     */
+    internal fun buildConferenceOptions(
+        roomName: String,
+        serverUrl: String = DEFAULT_SERVER_URL,
+        displayName: String? = null,
+        isMuted: Boolean = false,
+        token: String? = null,
+        flagSink: MutableMap<String, Boolean>? = null,
+    ): JitsiMeetConferenceOptions {
+        val builder = applySharedAudioOnlyOptions(
+            builder = JitsiMeetConferenceOptions.Builder(),
+            serverUrl = serverUrl,
+            flagSink = flagSink,
+        )
             .setRoom(roomName)
-            .setAudioOnly(true)
-            .setVideoMuted(true)
             .setAudioMuted(isMuted)
-            // Low-bandwidth / car mode: never receive remote video and skip prejoin/welcome.
-            .setConfigOverride("startLastN", 0)
-            .setConfigOverride("channelLastN", 0)
-            .setConfigOverride("startCarMode", true)
-            .setConfigOverride("prejoinPageEnabled", false)
-            .setConfigOverride("enableWelcomePage", false)
-            .setConfigOverride("opusMaxAverageBitrate", OPUS_MAX_AVERAGE_BITRATE)
-            .setConfigOverride("stereo", false)
-            .setConfigOverride("noiseSuppression", true)
-            .setConfigOverride("echoCancellation", true)
-            .setConfigOverride("autoGainControl", true)
-            .setFeatureFlag("welcomepage.enabled", false)
-            .setFeatureFlag("prejoinpage.enabled", false)
-            .setFeatureFlag("tile-view.enabled", false)
-            .setFeatureFlag("video-share.enabled", false)
-            .setFeatureFlag("lobby-mode.enabled", false)
-            .setFeatureFlag("car-mode.enabled", true)
-            .setFeatureFlag("audio-only.enabled", true)
-            .setFeatureFlag("filmstrip.enabled", false)
-            .setFeatureFlag("chat.enabled", false)
-            .setFeatureFlag("invite.enabled", false)
-            .setFeatureFlag("add-people.enabled", false)
-            .setFeatureFlag("calendar.enabled", false)
-            .setFeatureFlag("recording.enabled", false)
-            .setFeatureFlag("livestreaming.enabled", false)
-            .setFeatureFlag("screen-sharing.enabled", false)
-            .setFeatureFlag("android.screensharing.enabled", false)
-            .setFeatureFlag("notifications.enabled", false)
-            .setFeatureFlag("call-integration.enabled", false)
-            .setFeatureFlag("pip.enabled", false)
-            // HelmChat owns audio mode, routing and the ducking focus request through
-            // BluetoothAudioRouter. Jitsi must not take a second, conflicting focus.
-            // Hiding Jitsi's audio-device picker prevents a route choice the native layer cannot apply.
-            .setFeatureFlag("audio-focus.disabled", true)
-            .setFeatureFlag("audio-device-button.enabled", false)
 
         token?.trim()?.takeIf { it.isNotEmpty() }?.let { builder.setToken(it) }
 
@@ -859,35 +866,87 @@ class JitsiCallManager {
     }
 
     /**
-     * Set the default conference options globally on JitsiMeet.
+     * Builds the default conference options used by [configureDefaultOptions].
+     *
+     * @param serverUrl the Jitsi server used as the default for every conference.
+     * @return audio-only default options with shared feature flags and config overrides.
+     */
+    internal fun buildDefaultConferenceOptions(
+        serverUrl: String = DEFAULT_SERVER_URL,
+    ): JitsiMeetConferenceOptions {
+        return buildDefaultConferenceOptions(serverUrl = serverUrl, flagSink = null)
+    }
+
+    /**
+     * Builds the default conference options and optionally records applied feature flags.
+     *
+     * @param serverUrl the Jitsi server used as the default for every conference.
+     * @param flagSink optional sink populated with feature flags applied by this builder.
+     * @return audio-only default options with shared feature flags and config overrides.
+     */
+    internal fun buildDefaultConferenceOptions(
+        serverUrl: String = DEFAULT_SERVER_URL,
+        flagSink: MutableMap<String, Boolean>? = null,
+    ): JitsiMeetConferenceOptions {
+        return applySharedAudioOnlyOptions(
+            builder = JitsiMeetConferenceOptions.Builder(),
+            serverUrl = serverUrl,
+            flagSink = flagSink,
+        ).build()
+    }
+
+    /**
+     * Set the default conference options globally on JitsiMeet with video controls hidden.
      *
      * @param serverUrl the Jitsi server used as the default for every conference.
      */
     fun configureDefaultOptions(serverUrl: String = DEFAULT_SERVER_URL) {
-        val sanitized = sanitizeServerUrl(serverUrl)
+        JitsiMeet.setDefaultConferenceOptions(buildDefaultConferenceOptions(serverUrl))
+    }
+
+    /**
+     * Applies the shared audio-only, low-bandwidth and privacy-safe conference settings.
+     *
+     * @param builder the builder receiving the shared settings.
+     * @param serverUrl the server URL to sanitize and apply.
+     * @param flagSink optional sink populated with feature flags applied by this builder.
+     * @return [builder] for chaining.
+     */
+    private fun applySharedAudioOnlyOptions(
+        builder: JitsiMeetConferenceOptions.Builder,
+        serverUrl: String,
+        flagSink: MutableMap<String, Boolean>? = null,
+    ): JitsiMeetConferenceOptions.Builder {
+        val sanitizedServerUrl = sanitizeServerUrl(serverUrl)
         val url = try {
-            URL(sanitized)
+            URL(sanitizedServerUrl)
         } catch (e: MalformedURLException) {
-            Timber.i("Error: '$e'; Invalid server URL: $sanitized, falling back to default $DEFAULT_SERVER_URL")
+            Timber.w(e, "Invalid server URL: $sanitizedServerUrl, falling back to default $DEFAULT_SERVER_URL")
             URL(DEFAULT_SERVER_URL)
         }
 
-        val defaultOptions = JitsiMeetConferenceOptions.Builder()
+        val configuredBuilder = builder
             .setServerURL(url)
             .setAudioOnly(true)
             .setVideoMuted(true)
+            // Low-bandwidth / car mode: never receive remote video and skip prejoin/welcome.
             .setConfigOverride("startLastN", 0)
             .setConfigOverride("channelLastN", 0)
+            .setConfigOverride("startCarMode", true)
+            .setConfigOverride("prejoinPageEnabled", false)
+            .setConfigOverride("enableWelcomePage", false)
+            .setConfigOverride("opusMaxAverageBitrate", OPUS_MAX_AVERAGE_BITRATE)
+            .setConfigOverride("stereo", false)
             .setConfigOverride("noiseSuppression", true)
             .setConfigOverride("echoCancellation", true)
             .setConfigOverride("autoGainControl", true)
-            .setFeatureFlag("welcomepage.enabled", false)
-            .setFeatureFlag("prejoinpage.enabled", false)
-            .setFeatureFlag("audio-focus.disabled", true)
-            .setFeatureFlag("audio-device-button.enabled", false)
-            .build()
 
-        JitsiMeet.setDefaultConferenceOptions(defaultOptions)
+        audioOnlyFeatureFlags().forEach { (flag, enabled) ->
+            configuredBuilder.setFeatureFlag(flag, enabled)
+            flagSink?.put(flag, enabled)
+        }
+
+        return configuredBuilder
     }
 
     /**
@@ -1021,6 +1080,19 @@ class JitsiCallManager {
             if (shouldPostponeJoinRetry(isNetworkAvailable = _isNetworkAvailable.value)) {
                 Timber.d("Still offline, postponing the first join retry for '$roomName'")
                 scheduleConnectTimeout(roomName, CONNECT_RETRY_CHECK_MS)
+                return@Runnable
+            }
+            if (shouldKeepWaitingForModerator(
+                    awaitingModerator = awaitingModerator,
+                    isLeaving = isLeaving,
+                    callState = _callState.value,
+                    roomName = roomName,
+                    currentRoomName = currentRoomName,
+                    hasConnectedConference = hasConnectedConference,
+                )
+            ) {
+                Timber.d("Waiting in Jitsi's lobby for the host of '$roomName'")
+                scheduleConnectTimeout(roomName, MODERATOR_WAIT_RECHECK_MS)
                 return@Runnable
             }
             Timber.w("Connection to room '$roomName' timed out, retrying with a fresh view")
@@ -1319,6 +1391,7 @@ class JitsiCallManager {
         val room = currentRoomName ?: return
         hasConferenceConfirmation = true
         hasConnectedConference = true
+        awaitingModerator = false
         reconnectAttemptTracker.reset()
         callStartTracker.onConferenceJoined()
         _callState.value = CallState.Connected(room, currentServerUrl)
@@ -1379,6 +1452,52 @@ class JitsiCallManager {
      */
     private fun BroadcastEvent.participantId(): String? = participantIdFrom(data)
 }
+
+/**
+ * Feature flags that disable video-capable UI and keep the call in audio-only car mode.
+ *
+ * Keeping the flags in one place makes the per-call and default conference options consistent.
+ *
+ * @return feature flags to apply to every Jitsi options builder.
+ */
+internal fun audioOnlyFeatureFlags(): Map<String, Boolean> = mapOf(
+    "welcomepage.enabled" to false,
+    "prejoinpage.enabled" to false,
+    "tile-view.enabled" to false,
+    "video-share.enabled" to false,
+    "lobby-mode.enabled" to false,
+    "car-mode.enabled" to true,
+    "audio-only.enabled" to true,
+    "filmstrip.enabled" to false,
+    "chat.enabled" to false,
+    "invite.enabled" to false,
+    "add-people.enabled" to false,
+    "calendar.enabled" to false,
+    "recording.enabled" to false,
+    "livestreaming.enabled" to false,
+    "screen-sharing.enabled" to false,
+    "android.screensharing.enabled" to false,
+    "notifications.enabled" to false,
+    "call-integration.enabled" to false,
+    "pip.enabled" to false,
+    // HelmChat owns audio mode, routing and the ducking focus request through
+    // BluetoothAudioRouter. Jitsi must not take a second, conflicting focus.
+    // Hiding Jitsi's audio-device picker prevents a route choice the native layer cannot apply.
+    "audio-focus.disabled" to true,
+    "audio-device-button.enabled" to false,
+    "toggle-camera-button.enabled" to false,
+    "video-mute.enabled" to false,
+)
+
+/**
+ * Feature flags that hide Jitsi's remaining video controls for the audio-only intercom.
+ *
+ * @return the video-control flags to apply to every Jitsi options builder.
+ */
+internal fun videoFeatureFlags(): Map<String, Boolean> = mapOf(
+    "toggle-camera-button.enabled" to false,
+    "video-mute.enabled" to false,
+)
 
 /**
  * Extracts a participant id from a Jitsi broadcast payload.
@@ -1551,6 +1670,37 @@ internal fun handsOverJoinDeadlineToRejoin(
  * @return `true` while offline, so the retry loop only polls until coverage returns.
  */
 internal fun shouldPostponeJoinRetry(isNetworkAvailable: Boolean): Boolean = !isNetworkAvailable
+
+/**
+ * Reports whether the first-join watchdog must keep waiting for a host instead of rebuilding the
+ * Jitsi view.
+ *
+ * A deployment that requires a signed-in host keeps anonymous participants in Jitsi's lobby, which
+ * retries on its own every few seconds. Recreating the view on the regular connect deadline would
+ * throw that lobby wait away, so the watchdog only polls again until the conference joins or the
+ * rider leaves. Reconnects are unaffected: they use the separate reconnect deadline.
+ *
+ * @param awaitingModerator `true` when the join expects Jitsi's lobby because the room still has to
+ *   be started by its host.
+ * @param isLeaving whether a hang-up is in progress.
+ * @param callState the current call state.
+ * @param roomName the room the pending deadline belongs to.
+ * @param currentRoomName the room still owned by the manager, or `null` when none is active.
+ * @param hasConnectedConference whether this join attempt already reported a joined conference.
+ * @return `true` when the deadline must be re-armed instead of forcing a fresh view.
+ */
+internal fun shouldKeepWaitingForModerator(
+    awaitingModerator: Boolean,
+    isLeaving: Boolean,
+    callState: CallState,
+    roomName: String,
+    currentRoomName: String?,
+    hasConnectedConference: Boolean,
+): Boolean = awaitingModerator &&
+    !isLeaving &&
+    callState is CallState.Connecting &&
+    !hasConnectedConference &&
+    currentRoomName == roomName
 
 /**
  * Reports whether a callback still belongs to the embedded view that produced it.

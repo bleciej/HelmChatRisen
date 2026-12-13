@@ -9,6 +9,7 @@
     <string name="home_room_section">חדר</string>
     <string name="home_room_label">שם החדר</string>
     <string name="home_room_placeholder">למשל נסיעת-יום-ראשון</string>
+    <string name="home_generate_room_name">צור שם חדר</string>
     <string name="home_display_name_label">השם שלך (אופציונלי)</string>
     <string name="home_server_section">שרת</string>
     <string name="home_server_custom_label">כתובת שרת Jitsi</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">אסימון JWT (אופציונלי)</string>
     <string name="home_jwt_placeholder">למשל eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">נדרש רק בשרתים עם אימות JWT</string>
-    <string name="home_meet_jitsi_title">meet.jit.si דורש התחברות</string>
-    <string name="home_meet_jitsi_warning">שרת זה דורש מנהל מחובר (Google/GitHub/Facebook). פתח את החדר בדפדפן, התחבר והתחל את הפגישה, ואז חזור לכאן והצטרף כמשתתף.</string>
+    <string name="home_meet_jitsi_title">שרת זה דורש מארח מחובר</string>
+    <string name="home_meet_jitsi_warning">כדי להתחיל חדר חדש, המארח חייב להתחבר בדפדפן. הקש על „אני המארח”, התחבר והתחל את הפגישה, ואז חזור לכאן והצטרף כמשתתף. אם החדר כבר קיים, פשוט הצטרף.</string>
     <string name="home_meet_jitsi_password_note">הערה: חדרים מוגנים בסיסמה עשויים שלא להיפתח באפליקציה זו — השתמש בחדר ללא סיסמה או בשרת אחר.</string>
-    <string name="home_meet_jitsi_open">פתח את החדר בדפדפן</string>
     <string name="home_meet_jitsi_host">אני המארח</string>
     <string name="home_join">הצטרף לשיחה</string>
     <string name="home_join_hint">חיבור קולי בלבד — ללא וידאו, פחות נתונים וסוללה לאורך זמן.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">שרת מותאם אישית</string>
+    <string name="home_server_added_description">שרת שהוספת.</string>
+    <string name="home_server_none">אין שרתים שמורים</string>
+    <string name="home_server_none_hint">הוסף שרת או השתמש בשרת מותאם אישית.</string>
+    <string name="home_server_remove">הסר שרת %1$s</string>
+    <string name="home_server_add">הוסף שרת</string>
+    <string name="home_server_add_title">הוסף שרת Jitsi</string>
+    <string name="home_server_add_body">השרת יישאר ברשימה לאחר הפעלה מחדש של האפליקציה.</string>
+    <string name="home_server_add_confirm">הוסף</string>
+    <string name="home_server_add_cancel">ביטול</string>
+    <string name="home_server_duplicate">השרת הזה כבר ברשימה.</string>
     <string name="server_netcup_description">איכות קישור הטובה ביותר — מרכז נתונים Netcup בגרמניה.</string>
     <string name="server_ffmuc_description">פרויקט קהילתי יציב של Freifunk München.</string>
     <string name="server_ccc_description">אבטחה ופרטיות — Chaos Computer Club München.</string>
     <string name="server_systemli_description">אנונימיות — קולקטיב הרשת Systemli.</string>
-    <string name="server_jitsi_description">פרויקט יציב ומאובטח של Jitsi.org.</string>
+    <string name="server_inberlin_description">שרת קהילה עצמאי מברלין.</string>
+    <string name="server_opensuse_description">שרת קהילה של פרויקט openSUSE.</string>
 
     <!-- Language selection -->
     <string name="language_button">שנה שפה</string>

@@ -997,7 +997,7 @@ HelmChatReborn is an Android voice communication (audio call) application tailor
   - Final tag and recipe pin updated after merge to `master` (manual, pending)
 
 ### Task_96_HideMeetJitsiPresetTemporarily: Remove meet.jit.si from the server picker for 1.7.
-- **Status:** COMPLETED
+- **Status:** SUPERSEDED by Task_123 (preset restored) and Task_124 (removed from the curated list for good, custom-server only)
 - **Updates:** Commented out the `https://meet.jit.si` entry in `JitsiServers.presets` with an
   explanatory note to restore it in the next release, because moderator sign-in does not work
   reliably yet. `JitsiCallManager.DEFAULT_SERVER_URL` remains `https://meet.ffmuc.net`, so the
@@ -1382,3 +1382,159 @@ HelmChatReborn is an Android voice communication (audio call) application tailor
   - The recipe has no `Binaries:` reference to a signed upstream APK
   - F-Droid metadata validation passes with fdroidserver 2.2.1
   - `fdroiddata/config.yml` remains uncommitted and byte-for-byte unchanged
+
+### Task_112_AddBerlinAndOpenSuseServers: Add two public Jitsi presets and verify connectivity.
+- **Status:** COMPLETED (live and in-app joins verified; physical helmet routing on the S25 is still a separate manual check)
+- **Updates:** Added `https://meet.in-berlin.de` and `https://meet.opensuse.org` to
+  `JitsiServers.presets` (the second was supplied as a bare host and is canonicalized to HTTPS as
+  usual) with short descriptions in the English default and all 29 locale catalogs. Escaped the
+  apostrophe in the Turkish description for aapt2. Added `byUrl()` cases to `JitsiServersTest` and
+  extended `HomeViewModelTest.presets_containVisibleServers` with both hosts and the curated
+  server list in `README.md`. No Jitsi call, audio, routing or navigation code changed;
+  `JitsiCallManager.DEFAULT_SERVER_URL` stays `https://meet.ffmuc.net`.
+- **Verification:** Live checks: both hosts answer `/config.js` with HTTP 200 and a matching Jitsi
+  domain, neither enables `requireLogin` nor an active `authdomain`, and a fresh BOSH session was
+  created at `/http-bind` (`<body ... sid=... authid=...>` with XMPP stream features). Plain HTTP
+  probes of `/xmpp-websocket` returned 404/501 without a Jitsi handshake, which did not block the
+  client. On `emulator-5554`, the universal debug APK joined `helmchatprob` audio-only on both new
+  presets: the UI showed Connected/01:57 on `meet.in-berlin.de` and Connected/00:29 on
+  `meet.opensuse.org`, and logcat recorded `CONFERENCE_JOINED` for each; openSUSE negotiated
+  `wss://meet.opensuse.org/xmpp-websocket`. `./gradlew testDebugUnitTest lintDebug assembleDebug
+  --no-daemon` passed: 211 JVM tests (0 failures/errors), lint 0 errors (only pre-existing
+  warnings), and arm64-v8a / armeabi-v7a / universal debug APKs.
+- **Acceptance Criteria:**
+  - Both servers appear in the home-screen picker with localized descriptions
+  - Bare host and full HTTPS URL resolve to the same canonical preset
+  - Live config and BOSH connectivity confirmed for both servers
+  - Short audio-only in-app calls succeed on both new servers
+  - `assembleDebug`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: short audio-only call on each new server from the S25 to confirm helmet routing
+
+### Task_113_FixBaselineProfileInstallFailure: Restore Android Studio release APK deploys.
+- **Status:** COMPLETED (CLI and Studio-shaped install verified; final Android Studio Run click still a manual confirmation)
+- **Updates:** Kept the user's AGP 9.5.3 catalog bump. Android Studio 2026.2.2 reports compatibility only through AGP 9.5.1 and deploys AGP's separate per-SDK dex-metadata (`.dm`) profiles alongside the release APK; that install path returned `INSTALL_BASELINE_PROFILE_FAILED` on `emulator-5554` (API 37, x86_64). Comparing the cached AGP 9.5.2 and 9.5.3 source jars showed only `version.properties` differs, so reverting the bump would not change build behavior. Disabled only `android.installation.enableBaselineProfile` in `app/build.gradle.kts`, leaving `release.optimization.enable = true`, R8, resource shrinking and the embedded `assets/dexopt/baseline.prof` / `baseline.profm` unchanged. Aligned the current README and 1.7 release-note AGP references from 9.5.2 to 9.5.3 (the historical 9.5.1 entry stays unchanged) and documented the IDE-install opt-out.
+- **Verification:** `clean assembleRelease` passed with AGP 9.5.3. The clean output metadata no longer contains a `baselineProfiles` section, no `.dm` files are generated anywhere under `app/build`, and the signed release APKs still contain the embedded baseline profile. A second `assembleRelease` with Android Studio's injected ABI/API properties produced the same 43 MB IDE APK with no `.dm` files. `adb install-multiple -r -t --user current --full --dont-kill --skip-verification` of that IDE APK succeeded and the app launched to its main activity. `apksigner verify` passed for all release outputs (certificate SHA-256 `dbce6bc9199558ae86ed0774d300adc2ecdd97b6438ae60c8af9e871876254c2`). `./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 211 JVM tests (0 failures/errors/skipped), lint 0 errors / 25 pre-existing warnings, and arm64-v8a / armeabi-v7a / universal debug APKs. `git diff --check` is clean.
+- **Acceptance Criteria:**
+  - AGP remains at 9.5.3 and release optimization stays enabled
+  - Android Studio receives no separate `.dm` profiles for release installs
+  - The release APK still contains an embedded baseline profile
+  - Clean release build, IDE-shaped release build, install and launch succeed on the x86_64 emulator
+  - `testDebugUnitTest`, `lintDebug`, `assembleDebug` and `git diff --check` pass
+  - Manual: run the release configuration again from Android Studio to confirm the IDE no longer reports `INSTALL_BASELINE_PROFILE_FAILED`
+
+### Task_114_AddRoomNameGeneratorButton: Add a one-tap hyphenated three-word meeting-name suggestion.
+- **Status:** COMPLETED (unit tests, lint, debug build and on-device emulator interaction verified)
+- **Updates:** Added a 25-character `RoomNameGenerator` that combines three recognizable English words separated by hyphens plus a random `0-9` suffix (for example `Restful-Glorious-Silence6`). Restored the length-map approach: 58 adjectives and 71 nouns are grouped by word length, and adjective/adjective/noun triples are computed to consume exactly 22 characters; the two hyphens and trailing digit complete the 25-character name. Wired `HomeViewModel.onGenerateRoomName()` to replace the room-name field, and added a 56 dp `Icons.Filled.Casino` trailing icon button inside the room-name `OutlinedTextField`. Added `home_generate_room_name` content-description text to the default and all 29 locale catalogs. Updated the `HomeScreen` preview and all call sites. No Jitsi call, audio, routing or navigation behavior changed.
+- **Verification:** `./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 217 JVM tests (0 failures/errors/skipped), lint 0 errors / 25 pre-existing warnings, and arm64-v8a / armeabi-v7a / universal debug APKs. On `emulator-5554`, the installed universal debug APK exposed the `Generate room name` semantics node inside the room field; tapping it changed the empty field to `Restful-Glorious-Silence6`, and a second tap changed it to `Silver-Daring-Landscapes2`.
+- **Acceptance Criteria:**
+  - The generator button sits at the right edge of the room-name field and is icon-only
+  - Generated names are 25-character hyphen-separated triples of recognizable English words followed by a random digit 0-9
+  - Adjective and noun lists each contain at least 20 words and are grouped by length to keep the total at 25 characters
+  - Generated names contain only upper- and lowercase ASCII letters, hyphens and the trailing digit
+  - Tapping the button replaces the current room name with a new valid suggestion
+  - New generator and ViewModel tests pass, and lint/build remain clean
+
+### Task_115_GooglePlayReleaseProcedure: Document the Play Store release workflow.
+- **Status:** COMPLETED (documentation only; no Kotlin/build changes)
+- **Updates:** Added `GOOGLE_PLAY_RELEASE.md`, a Polish, repo-specific release checklist covering version/tag synchronization (`app/build.gradle.kts`, `RELEASE_NOTES.md`, `README.md`, fastlane changelog, F-Droid recipe), Play Console setup (new vs existing app, Play App Signing/upload key, privacy policy, permissions and data-safety declarations, store listing assets), local FLOSS Jitsi SDK and signing prerequisites, quality gates, `bundleRelease` invocation separate from `assembleRelease`, signature verification with `jarsigner`, internal/closed/production tracks with the 12 testers / 14 days rule, staged rollout and artifact archiving with `mapping.txt`. Flagged current gaps: tree is at 1.7/7 with post-`V1.7` commits on `V1.8-rc`, no privacy policy/link in the app, `versionCode 700` is F-Droid-only, battery-optimization permission and cleartext HTTP need reviewer justification, and physical helmet/reconnect checks remain pending. Linked the procedure from `README.md`. Verified current facts with `git status`, `git log V1.7..HEAD`, the manifest, Gradle files and official Play Console help pages. No build/test run is required for Markdown-only changes.
+- **Acceptance Criteria:**
+  - The procedure is specific to this repository's package, versioning, signing and AAB packaging
+  - Play-specific requirements (target API 36+, App Signing, AAB, testing tracks, privacy policy) are included with official links
+  - README links to the procedure and `.agent/plan.md` records the change
+
+### Task_116_CompressReleaseNativeLibs: Halve per-ABI release APK size.
+- **Status:** COMPLETED (build, unit tests, lint and emulator install/launch verified; physical call not rechecked)
+- **Updates:** Investigated why the arm64 release APK (~41 MB) was over twice upstream Jitsi Meet's 18 MiB APK. Upstream explicitly uses `android:extractNativeLibs="true"`, so its WebRTC/React Native `.so` files are deflated, while our AGP 9 build stored them uncompressed. First tried the same manifest attribute; AGP 9.5.3 rejected it during `packageRelease` and directed the setting into the build script. Reverted the manifest and added `packaging { jniLibs { useLegacyPackaging = true } }` to `app/build.gradle.kts` with a comment on the install-time trade-off. Updated README's release section and the 1.7 release notes with the new sizes. No Kotlin/UI/Jitsi call behavior changed.
+- **Verification:** `./gradlew assembleRelease testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: arm64 25,687,106 bytes (24.5 MiB), armeabi-v7a 23,544,550 bytes (22.5 MiB), universal 56,152,003 bytes (53.5 MiB); previously ~41 MB / ~32 MB for the per-ABI builds. Merged release manifest contains `android:extractNativeLibs="true"`, and `libhermesvm.so` is DEFLATED (compress_type 8) in the arm64 APK. 217 JVM tests passed (0 failures/errors/skipped) and lint reported 0 errors / 25 pre-existing warnings. The universal release APK installed successfully on `emulator-5554` and launched to the home screen with no FATAL/ANR in logcat, confirming the extracted-library install path works. A separate `./gradlew bundleRelease --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` also passed, so the Play AAB is unaffected.
+- **Acceptance Criteria:**
+  - Native libraries are compressed in all release APKs without a deprecated manifest attribute
+  - Per-ABI release APKs are clearly smaller than before and documented in README/RELEASE_NOTES
+  - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: confirm install/update time and that Jitsi audio calls still work with extracted libraries on a physical device
+
+### Task_117_HideVideoControlsAndDropCameraPermission: Finish the safe audio-only hardening step.
+- **Status:** COMPLETED (build, unit tests and lint verified; physical call not rechecked)
+- **Updates:** Removed the CAMERA permission that the Jitsi SDK merges into app manifests by adding a `tools:node="remove"` declaration in `app/src/main/AndroidManifest.xml`. Added `toggle-camera-button.enabled=false` and `video-mute.enabled=false` through a shared, testable `videoFeatureFlags()` helper in `JitsiCallManager.kt`, applied to both per-call options and `configureDefaultOptions()`. The helper keeps the two option builders consistent and avoids relying on Android `Bundle` behaviour in JVM tests. The manifest removal node needed a local `tools:ignore="PermissionImpliesUnsupportedChromeOsHardware"` because lint analyses the node as a permission request even though the merger removes it. No SDK source, Jitsi audio routing or Compose UI changed.
+- **Verification:** `./gradlew assembleRelease testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed. No `android.permission.CAMERA` remains in the merged release manifest, any packaged release manifest, or `aapt dump permissions` of the arm64 APK. Both new flag strings are present in `classes3.dex`. 218 JVM tests passed (0 failures/errors/skipped; one new helper test) and lint reported 0 errors / 25 pre-existing warnings. APK sizes were unchanged apart from a few manifest bytes: arm64 25,687,598 B, armeabi-v7a 23,545,042 B, universal 56,152,491 B.
+- **Acceptance Criteria:**
+  - The released APK does not request CAMERA even though the SDK manifest declares it
+  - Camera and video-mute controls are hidden in both per-call and default Jitsi options
+  - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: confirm on a device that no camera permission prompt appears and that audio calls still connect
+
+### Task_118_PruneVideoPlaybackFromSourceSdk: Remove unused video playback backends from the source-built SDK.
+- **Status:** COMPLETED (build, unit tests and lint verified; physical call not rechecked)
+- **Updates:** Extended `scripts/build-jitsi-libre-sdk.sh` to prune the audio-only SDK: `react-native-video` and `react-native-youtube-iframe` are removed from `android/settings.gradle` autolinking/codegen, Metro resolves their JS imports to no-op stubs in `patches/helmchat-audio-only/`, and the direct `com.brentvatne.react.ReactVideoPackage()` registration is removed from `ReactHostHolder.java`. The first rebuild attempt failed on that hardcoded registration; the script was made idempotent and the SDK was rebuilt and published. WebRTC/native call libs remain intact.
+- **Verification:** SDK rebuilt and published with `SKIP_NPM_CI=1 ./scripts/build-jitsi-libre-sdk.sh`, then `./gradlew assembleRelease testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed. 218 JVM tests, 0 failures/errors/skipped; lint 0 errors / 25 warnings. Release APKs: arm64 23,496,283 B (was 25,687,598 B, -2.09 MiB), armeabi-v7a 21,353,727 B (was 23,545,042 B, -2.09 MiB), universal 53,961,180 B. `classes.dex` dropped from ~8.27 MiB to ~8.44 MiB total DEX moved to 8,855,148 + 8,501,524 + 364,244 B (from 8,663,172 + 7,467,832 + 5,576,108 B) and `com/brentvatne`, `androidx/media3`, `ExoPlayer` strings are absent from all release DEX. No `android.permission.CAMERA` in the APK.
+- **Acceptance Criteria:**
+  - The source-built SDK publishes successfully with the audio-only patches
+  - Media3/ExoPlayer/video package classes disappear from the release DEX and APKs shrink measurably
+  - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass with the new SDK
+  - Manual: confirm an audio call still connects with the pruned SDK
+
+### Task_119_BumpReleaseMetadataTo18: Prepare the 1.8/8 release line.
+- **Status:** COMPLETED (build, unit tests, lint and AAB verified; physical call not rechecked)
+- **Updates:** Set `appVersionName = "1.8"`, `appVersionCode = 8`, `appReleaseTag = "V1.8"` (derived) and `appReleaseDate = "2026-12-20"` in `app/build.gradle.kts`. Treated the requested `2026-12-j20` as a typo because `AppInfoMetadataTest.releaseDate_isIsoDate` requires `yyyy-MM-dd`. Updated release artifact names and the 1.7 → 1.8 upgrade note in `README.md`; added the 1.8 section/header/matrix/history entries in `RELEASE_NOTES.md`. Left the F-Droid recipe pinned to the tagged `V1.7` commit because no final `V1.8` commit exists yet, and left the untracked `GOOGLE_PLAY_RELEASE.md` untouched.
+- **Verification:** `./gradlew assembleRelease testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 218 tests, 0 failures/errors/skipped; lint 0 errors / 25 warnings. Debug and release `BuildConfig` contain `VERSION_CODE=8`, `VERSION_NAME="1.8"`, `RELEASE_TAG="V1.8"`, `RELEASE_DATE="2026-12-20"`. `assembleRelease` produced `HelmChatRisen-1.8-release-{arm64-v8a,armeabi-v7a}.apk` and the universal APK; a separate `./gradlew bundleRelease` produced `HelmChatRisen-1.8-release.aab` (56,284,177 B).
+- **Acceptance Criteria:**
+  - Version name/code/date are 1.8/8/2026-12-20 and the derived tag is `V1.8`
+  - Generated BuildConfig and artifact names use the new values
+  - `assembleRelease`, `testDebugUnitTest`, `lintDebug` and `bundleRelease` pass
+  - Manual: create the final `V1.8` tag, then update the F-Droid recipe commit/code and re-run `fdroid lint`/`build`
+
+### Task_120_PruneJitsiSoundAssets: Remove unreachable Jitsi notification assets.
+- **Status:** COMPLETED (SDK rebuild, build, unit tests, lint and AAB verified; physical call not rechecked)
+- **Updates:** Audited the pinned Jitsi 13.1.1 checkout: the seven bundled `.wav` files are copied by a Gradle wildcard but never referenced by any JS/native source, while many `.mp3` files are registered at startup for features HelmChatRisen disables (chat, lobby, reactions, recording/live streaming, E2EE). Extended `scripts/build-jitsi-libre-sdk.sh` with idempotent patches that bundle only the ten reachable notification files and make `registerSound()` skip every other name with an empty source, preventing `react-native-sound` load errors. Added a post-publish check that compares the AAR sound list with the Gradle allowlist. No Kotlin, navigation or WebRTC/audio routing code changed.
+- **Verification:** `SKIP_NPM_CI=1 ./scripts/build-jitsi-libre-sdk.sh` rebuilt and published the SDK, and the published AAR contains exactly the ten allowlisted `.mp3` files. `./gradlew assembleRelease testDebugUnitTest lintDebug --refresh-dependencies --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 218 tests, 0 failures/errors/skipped, lint 0 errors / 25 warnings. Release APKs: arm64 22,391,488 B, armeabi-v7a 20,248,932 B, universal 52,856,385 B — each 1,104,795 B smaller than before. The arm64 APK has ten `assets/sounds/` entries and no `.wav`. A separate `./gradlew bundleRelease` passed with a 55,534,726 B AAB. `git diff --check` is clean.
+- **Acceptance Criteria:**
+  - No `.wav` or unreachable `.mp3` file remains under `assets/sounds` in release APKs
+  - The pruned SDK still registers the join/leave, mute/noise and outgoing-call sounds used by the audio-only call UI
+  - `assembleRelease`, `testDebugUnitTest` and `lintDebug` pass with equal or smaller APKs
+  - Manual: confirm notification sounds and helmet audio still behave correctly on a physical phone
+
+### Task_121_EditableServerList: Let riders add and remove Jitsi servers.
+- **Status:** COMPLETED (build, unit tests and lint verified; physical UI check not performed)
+- **Updates:** Added a persisted server catalog that keeps the curated `JitsiServers.presets` as the installation default while letting riders hide presets and add custom servers. `ServerCatalog.kt` holds a `@Serializable` preferences model plus pure merge/add/remove functions; `ServerListRepository.kt` stores only the differences (`addedServers`, `removedServers` canonical keys) as JSON in DataStore, so future preset-list changes still reach existing installs. `JitsiServer.descriptionRes` is now nullable for rider-added entries, and `JitsiServers.byUrl()` gained a list overload. `HomeUiState` carries the stored `servers` list, `onServersChanged()` keeps or repoints the selection when an entry disappears, and `applyRecentRoom()` recognizes rider-added servers. `HomeScreen`'s `ServerPicker` now renders the stored list, has a 56 dp remove action on every row, an "Add server" menu entry, and a validation dialog that rejects invalid, whitespace-containing or duplicate URLs. `HelmChatApp` wires the repository flow and auto-selects a newly added server. Added the ten server-list strings to English, Polish and all 28 other shipped locale catalogs (bg, cs, da, de, el, es, et, fi, fr, he, hi, hr, hu, it, ja, lt, lv, nl, no, pt, ro, ru, sk, sr, sv, tr, uk, zh), keeping the `%1$s` placeholder in `home_server_remove`, then removed the temporary `MissingTranslation` suppression from the new default strings. Updated the README feature line.
+- **Verification:** `./gradlew assembleDebug testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 245 JVM tests (0 failures/errors/skipped), lint 0 errors / 30 warnings (all pre-existing project warnings; no new source/resource warnings), and arm64-v8a, armeabi-v7a plus universal debug APKs produced. Every locale catalog now carries all 15 `home_server_*` keys and preserves the `home_server_remove` placeholder; lint reports no `MissingTranslation` findings. `git diff --check` is clean.
+- **Acceptance Criteria:**
+  - A fresh install shows the curated preset list unchanged
+  - Riders can add a valid server, remove any list entry, and both changes persist across restarts
+  - Invalid and duplicate additions are rejected in the dialog
+  - Removing the selected server never leaves a stale picker selection
+  - `assembleDebug`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: exercise the dropdown with gloves on a device, including add, remove, restart persistence and joining an added server
+
+### Task_122_HostSignInOpensInTheBrowser: Keep the meet.jit.si host sign-in in the browser.
+- **Status:** COMPLETED (build, unit tests and lint verified; detection of when to show the prompt fixed in Task_123; device UI check with the Jitsi app installed still pending)
+- **Updates:** Added `ui/ExternalBrowser.kt` with `openInExternalBrowser(context, url)`. It resolves the default browser through `Intent.CATEGORY_APP_BROWSER` and launches the URL with that explicit package, so the native Jitsi Meet app can no longer claim `meet.jit.si` App Links and drop the rider out of HelmChatRisen. When no browser declares the category, it falls back to the first installed link handler that is neither this app nor the official `org.jitsi.meet` package, then to a plain view intent; `ActivityNotFoundException` is logged instead of crashing. Added an Android 11+ `<queries>` block (MAIN + APP_BROWSER and VIEW + https) so those lookups are not filtered by package visibility. The meet.jit.si card keeps its single primary "Jestem gospodarzem"/"I am the host" action, but `openMeetJitSiHostSignIn()` now opens the room in the browser instead of the embedded Jitsi UI (the native UI only offers XMPP user/password and cannot complete the Google/GitHub/Facebook sign-in that meet.jit.si requires). After signing in and starting the meeting the rider returns to HelmChatRisen and joins as a participant. The warning title, body and password note were reworded in English and Polish to describe that path; the redundant "open in browser" action and its `home_meet_jitsi_open` key were removed, while `home_meet_jitsi_host` stays translated in all 30 catalogs (the 28 other catalogs keep their existing host label and warning wording). `hostSetup` plumbing in `HomeViewModel`, `CallRoute` and `CallScreen` is left in place for a future token-auth flow. Updated the README feature line.
+- **Verification:** `./gradlew assembleDebug testDebugUnitTest lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 250 JVM tests (0 failures/errors/skipped, including the new `ExternalBrowserTest` with 5 cases for browser selection), lint 0 errors / 30 warnings (all pre-existing template/dependency warnings, no new source, resource or manifest findings), and the arm64-v8a, armeabi-v7a and universal debug APKs were produced. The merged debug manifest contains the `<queries>` block. `git diff --check` is clean. Launching the resolved package needs a real `PackageManager`, so only the selection logic is unit-tested; the intent launch itself is verified manually.
+- **Acceptance Criteria:**
+  - Tapping "Jestem gospodarzem" on a `meet.jit.si` room opens the browser, also when the Jitsi Meet app is installed
+  - The rider can sign in as the host, start the meeting, return to HelmChatRisen and join the room as a participant
+  - The host action never opens the native Jitsi app and never shows the embedded sign-in that cannot complete Google/GitHub/Facebook auth
+  - `assembleDebug`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: verify on a device with the Jitsi Meet app installed, including the no-default-browser fallback
+
+### Task_123_DetectModeratorAuthFromServerConfig: Show the host prompt only when the server requires it.
+- **Status:** COMPLETED (build, unit tests and lint verified; device check with `meet.jit.si` still pending; preset restored here was removed again in Task_124)
+- **Updates:** Found that the previous "auth required" hook could never fire: Jitsi SDK 13.1.1 marks `AUTHENTICATION_REQUIRED`/members-only lobby errors as `recoverable`, and `mobile/external-api` only forwards non-recoverable `CONFERENCE_FAILED` events, so no broadcast or `auth_required` extra reaches the app. Anonymous joins of a moderator-gated room simply wait in the lobby with no `CONFERENCE_JOINED`. Replaced the dead SDK signal with `jitsi/ServerAuthProbe.kt`, which reads the deployment's public `config.js` (5 s timeouts, `Dispatchers.IO`, in-memory cache per server) and reports `true` only for an uncommented `tokenAuthUrl`, `authdomain` or `anonymousdomain`; the template's commented-out examples are ignored, and non-Jitsi/HTML responses are rejected. `HomeUiState.conferenceAuthRequired` is now a real constructor field driven by `HomeViewModel`, which probes on init, preset selection, stored-list changes, recent-room restore and (debounced by 600 ms) custom-URL typing; stale results are discarded by re-checking the current URL before updating the state. `HomeViewModel` takes an injectable `probeServerAuth` so JVM tests never hit the network; added `MainDispatcherRule` because `viewModelScope` needs a test main dispatcher. Removed the unused `JitsiCallManager.conferenceAuthRequired`/`_conferenceAuthRequired` and the unreachable duplicate `CONFERENCE_TERMINATED` auth branch. `HomeScreen` now has a single glove-sized "Jestem gospodarzem" action (`HostSignInPrompt`); the redundant "open in browser" button, its `home_meet_jitsi_open` key (all 30 catalogs) and the `onOpenMeetJitSiInBrowser` callback were deleted. `openMeetJitSiHostSignIn()` normalizes the server URL before building the room link. Restored `https://meet.jit.si` to `JitsiServers.presets` (supersedes Task_96) and updated the README feature line.
+- **Verification:** `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 259 JVM tests (0 failures/errors/skipped, including new `ServerAuthProbeTest` cases for active token auth, secure domain, commented/block-commented settings, non-Jitsi content and URL building), lint 0 errors, and per-ABI debug APKs were produced. `git diff --check` is clean.
+- **Acceptance Criteria:**
+  - The "Jestem gospodarzem" card appears for `meet.jit.si` (and any server with active moderator auth) and stays hidden for plain anonymous servers
+  - Servers with authentication settings only in comments never show the card
+  - Custom-URL typing does not trigger one network probe per keystroke, and stale probe results are ignored
+  - The host action opens the current room in the system browser and the rider can return and join as a participant
+  - `assembleDebug`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: on a device, select `meet.jit.si`, confirm the card appears, tap "Jestem gospodarzem", start the meeting in the browser, return and join
+
+### Task_124_HostCardWhileWaitingInLobby: Offer the host action from the call screen and drop meet.jit.si from the presets.
+- **Status:** COMPLETED (build, unit tests and lint verified; device check still pending)
+- **Updates:** Verified in the SDK sources that an app-level "server requires authentication" event cannot be obtained in any current release: `react/features/authentication/middleware.ts` forces `recoverable = true` for `AUTHENTICATION_REQUIRED` and `MEMBERS_ONLY_ERROR + lobbyWaitingForHost`, `react/features/mobile/external-api/middleware.ts` forwards only non-recoverable `CONFERENCE_FAILED`, and `BroadcastEvent.java` has no auth type. 13.3.0's external-api file is byte-identical to 13.1.1; 13.4.0 only adds a `DISPLAY_NAME_REQUIRED` lobby exception, so an SDK upgrade would not help. The hosted `meet.jit.si` sign-in page also hardcodes `DEEP_LINKING.android = { scheme: org.jitsi.meet, package: org.jitsi.meet }`, so a JWT can never return to HelmChatRisen. Implemented the hybrid instead: `CallRequest`/`CallRoute`/`CallScreenState` carry `conferenceAuthRequired` from the `ServerAuthProbe` result, `CallScreen` renders a glove-sized `HostWaitingCard` while the participant waits in Jitsi's lobby (`!isConnected`, no error, not ending) and calls `openMeetJitSiHostSignIn()` for the active room. `JitsiCallManager.join()` takes `awaitingModerator`; while set, `scheduleConnectTimeout` re-arms with `MODERATOR_WAIT_RECHECK_MS` (30 s) through the new pure `shouldKeepWaitingForModerator()` instead of recreating the view, so the SDK's own 5 s lobby retry survives and the app joins automatically once the host starts the room in the browser; reconnects still use the untouched `scheduleReconnectTimeout`, and the flag is cleared on `CONFERENCE_JOINED` and in `finalizeSession()`. Removed `https://meet.jit.si` from `JitsiServers.presets` and deleted `server_jitsi_description` from all 30 locale catalogs; `meet.jit.si` (and any other moderator-gated deployment) remains usable as a custom server, and the README now says so. To keep the safety-critical hang-up button reachable, the call column switches to scrolling on medium-height windows whenever the host card is visible.
+- **Verification:** `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` passed: 262 JVM tests (0 failures/errors/skipped), including new `JitsiCallManagerTest` cases for the lobby wait (held only while connecting a first join in the same room, released on leave/other room/after a join) and a `HomeViewModelTest` case proving `createCallRequest()` carries the probe result; lint 0 errors with the unchanged 30-finding baseline; arm64-v8a/armeabi-v7a/universal debug APKs produced; `git diff --check` clean.
+- **Acceptance Criteria:**
+  - The "Jestem gospodarzem" action is available both before joining and while waiting in the lobby of a server that requires a signed-in host
+  - On plain servers the first-join watchdog still recreates a stalled view after 30 s, and reconnects are unchanged
+  - A participant who starts the room in the browser is joined automatically without another tap
+  - `meet.jit.si` is no longer offered in the server picker but still works as a custom server
+  - `assembleDebug`, `testDebugUnitTest` and `lintDebug` pass
+  - Manual: on a device with a moderator-gated server, join a non-existent room, confirm the in-call host card, start the room in the browser and verify the automatic join

@@ -1,0 +1,2 @@
+Build F-Droid per arm64-v8a (HelmChatRisen 1.7). Chiamate Jitsi solo audio, instradamento interfono casco e Jitsi SDK 13.1.1 libero compilato dal sorgente. Il codice 700 è il codice ABI F-Droid derivato dal 7. Attenuazione radio durante le chiamate e timer della durata.
+La finestra info mostra la versione del Jitsi SDK incluso; AppCompat 1.8.0; preset meet.jit.si temporaneamente nascosto.

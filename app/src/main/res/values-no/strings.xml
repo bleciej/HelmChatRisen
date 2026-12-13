@@ -9,6 +9,7 @@
     <string name="home_room_section">Rom</string>
     <string name="home_room_label">Romnavn</string>
     <string name="home_room_placeholder">f.eks. søndagstur</string>
+    <string name="home_generate_room_name">Generer romnavn</string>
     <string name="home_display_name_label">Navnet ditt (valgfritt)</string>
     <string name="home_server_section">Server</string>
     <string name="home_server_custom_label">Jitsi-serveradresse</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT-token (valgfritt)</string>
     <string name="home_jwt_placeholder">f.eks. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Kreves bare av servere med JWT-autentisering</string>
-    <string name="home_meet_jitsi_title">meet.jit.si krever innlogging</string>
-    <string name="home_meet_jitsi_warning">Denne serveren krever en innlogget moderator (Google/GitHub/Facebook). Åpne rommet i nettleseren, logg inn og start møtet, og kom deretter tilbake hit og bli med som deltaker.</string>
+    <string name="home_meet_jitsi_title">Denne serveren krever en innlogget vert</string>
+    <string name="home_meet_jitsi_warning">For å starte et nytt rom må verten logge inn i nettleseren. Trykk på «Jeg er verten», logg inn og start møtet, og kom deretter tilbake hit og bli med som deltaker. Hvis rommet allerede finnes, kan du bare bli med.</string>
     <string name="home_meet_jitsi_password_note">Merk: passordbeskyttede rom åpnes kanskje ikke i denne appen — bruk et rom uten passord eller en annen server.</string>
-    <string name="home_meet_jitsi_open">Åpne rommet i nettleseren</string>
     <string name="home_meet_jitsi_host">Jeg er verten</string>
     <string name="home_join">Bli med i samtalen</string>
     <string name="home_join_hint">Kun tale — ingen video, mindre data og lengre batteritid.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Tilpasset server</string>
+    <string name="home_server_added_description">Server lagt til av deg.</string>
+    <string name="home_server_none">Ingen lagrede servere</string>
+    <string name="home_server_none_hint">Legg til en server eller bruk en tilpasset.</string>
+    <string name="home_server_remove">Fjern server %1$s</string>
+    <string name="home_server_add">Legg til server</string>
+    <string name="home_server_add_title">Legg til Jitsi-server</string>
+    <string name="home_server_add_body">Serveren blir værende i listen etter at appen startes på nytt.</string>
+    <string name="home_server_add_confirm">Legg til</string>
+    <string name="home_server_add_cancel">Avbryt</string>
+    <string name="home_server_duplicate">Denne serveren er allerede i listen.</string>
     <string name="server_netcup_description">Beste lenkekvalitet — Netcup-datasenter i Tyskland.</string>
     <string name="server_ffmuc_description">Stabilt fellesskapsprosjekt av Freifunk München.</string>
     <string name="server_ccc_description">Sikkerhet og personvern — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonymitet — nettverkskollektivet Systemli.</string>
-    <string name="server_jitsi_description">Stabilt og sikkert prosjekt fra Jitsi.org.</string>
+    <string name="server_inberlin_description">Uavhengig fellesskapsserver fra Berlin.</string>
+    <string name="server_opensuse_description">Fellesskapsserver fra openSUSE-prosjektet.</string>
 
     <!-- Language selection -->
     <string name="language_button">Bytt språk</string>

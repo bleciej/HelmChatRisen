@@ -9,6 +9,7 @@
     <string name="home_room_section">Místnost</string>
     <string name="home_room_label">Název místnosti</string>
     <string name="home_room_placeholder">např. nedelni-jizda</string>
+    <string name="home_generate_room_name">Vygenerovat název místnosti</string>
     <string name="home_display_name_label">Vaše jméno (nepovinné)</string>
     <string name="home_server_section">Server</string>
     <string name="home_server_custom_label">Adresa serveru Jitsi</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">Token JWT (nepovinné)</string>
     <string name="home_jwt_placeholder">např. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Vyžadují pouze servery s autentizací JWT</string>
-    <string name="home_meet_jitsi_title">meet.jit.si vyžaduje přihlášení</string>
-    <string name="home_meet_jitsi_warning">Tento server vyžaduje přihlášeného moderátora (Google/GitHub/Facebook). Otevřete místnost v prohlížeči, přihlaste se a zahajte schůzku, poté se sem vraťte a připojte se jako účastník.</string>
+    <string name="home_meet_jitsi_title">Tento server vyžaduje přihlášeného hostitele</string>
+    <string name="home_meet_jitsi_warning">Pro zahájení nové místnosti se musí hostitel přihlásit v prohlížeči. Klepněte na „Jsem hostitel“, přihlaste se a zahajte schůzku, poté se sem vraťte a připojte se jako účastník. Pokud místnost již existuje, stačí se připojit.</string>
     <string name="home_meet_jitsi_password_note">Poznámka: místnosti chráněné heslem se v této aplikaci nemusí otevřít — použijte místnost bez hesla nebo jiný server.</string>
-    <string name="home_meet_jitsi_open">Otevřít místnost v prohlížeči</string>
     <string name="home_meet_jitsi_host">Jsem hostitel</string>
     <string name="home_join">Připojit se k hovoru</string>
     <string name="home_join_hint">Spojení pouze hlasem — žádné video, méně dat a delší výdrž baterie.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Vlastní server</string>
+    <string name="home_server_added_description">Server přidaný vámi.</string>
+    <string name="home_server_none">Žádné uložené servery</string>
+    <string name="home_server_none_hint">Přidejte server nebo použijte vlastní.</string>
+    <string name="home_server_remove">Odebrat server %1$s</string>
+    <string name="home_server_add">Přidat server</string>
+    <string name="home_server_add_title">Přidat server Jitsi</string>
+    <string name="home_server_add_body">Server zůstane v seznamu i po restartu aplikace.</string>
+    <string name="home_server_add_confirm">Přidat</string>
+    <string name="home_server_add_cancel">Zrušit</string>
+    <string name="home_server_duplicate">Tento server už je v seznamu.</string>
     <string name="server_netcup_description">Nejlepší kvalita spojení — datové centrum Netcup v Německu.</string>
     <string name="server_ffmuc_description">Stabilní komunitní projekt Freifunk München.</string>
     <string name="server_ccc_description">Bezpečnost a soukromí — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonymita — síťové kolektiv Systemli.</string>
-    <string name="server_jitsi_description">Stabilní a bezpečný projekt od Jitsi.org.</string>
+    <string name="server_inberlin_description">Nezávislý komunitní server z Berlína.</string>
+    <string name="server_opensuse_description">Komunitní server projektu openSUSE.</string>
 
     <!-- Language selection -->
     <string name="language_button">Změnit jazyk</string>

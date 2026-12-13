@@ -102,4 +102,27 @@ class JitsiServersTest {
         assertNull(JitsiServers.byUrl("http://meet.systemli.org"))
         assertNull(JitsiServers.byUrl("http://freejitsi01.netcup.net/"))
     }
+
+    /** Verifies the Berlin community server resolves from both a full URL and a bare host. */
+    @Test
+    fun byUrl_matchesInBerlinPreset() {
+        assertEquals("https://meet.in-berlin.de", JitsiServers.byUrl("https://meet.in-berlin.de")?.url)
+        assertEquals("https://meet.in-berlin.de", JitsiServers.byUrl("meet.in-berlin.de")?.url)
+    }
+
+    /** Verifies the openSUSE server is canonicalized to HTTPS when typed without a scheme. */
+    @Test
+    fun byUrl_matchesOpenSusePresetWithoutScheme() {
+        assertEquals("https://meet.opensuse.org", JitsiServers.byUrl("https://meet.opensuse.org")?.url)
+        assertEquals("https://meet.opensuse.org", JitsiServers.byUrl("meet.opensuse.org/")?.url)
+    }
+
+    /** Verifies that the picker list overload searches rider-added servers, not just presets. */
+    @Test
+    fun byUrl_matchesServerFromSuppliedList() {
+        val added = JitsiServer(url = "https://moj-serwer.pl")
+
+        assertEquals(added, JitsiServers.byUrl("moj-serwer.pl/", listOf(added)))
+        assertNull(JitsiServers.byUrl("meet.ffmuc.net", listOf(added)))
+    }
 }

@@ -9,6 +9,7 @@
     <string name="home_room_section">Δωμάτιο</string>
     <string name="home_room_label">Όνομα δωματίου</string>
     <string name="home_room_placeholder">π.χ. kyriakatiki-volta</string>
+    <string name="home_generate_room_name">Δημιουργία ονόματος δωματίου</string>
     <string name="home_display_name_label">Το όνομά σας (προαιρετικό)</string>
     <string name="home_server_section">Διακομιστής</string>
     <string name="home_server_custom_label">Διεύθυνση διακομιστή Jitsi</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">Διακριτικό JWT (προαιρετικό)</string>
     <string name="home_jwt_placeholder">π.χ. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Απαιτείται μόνο από διακομιστές με έλεγχο ταυτότητας JWT</string>
-    <string name="home_meet_jitsi_title">Το meet.jit.si απαιτεί σύνδεση</string>
-    <string name="home_meet_jitsi_warning">Αυτός ο διακομιστής απαιτεί συνδεδεμένο συντονιστή (Google/GitHub/Facebook). Ανοίξτε το δωμάτιο στο πρόγραμμα περιήγησης, συνδεθείτε και ξεκινήστε τη συνάντηση, και μετά επιστρέψτε εδώ και συνδεθείτε ως συμμετέχων.</string>
+    <string name="home_meet_jitsi_title">Αυτός ο διακομιστής χρειάζεται συνδεδεμένο οικοδεσπότη</string>
+    <string name="home_meet_jitsi_warning">Για να ξεκινήσετε ένα νέο δωμάτιο, ο οικοδεσπότης πρέπει να συνδεθεί στο πρόγραμμα περιήγησης. Πατήστε «Είμαι ο οικοδεσπότης», συνδεθείτε και ξεκινήστε τη συνάντηση, και μετά επιστρέψτε εδώ και συνδεθείτε ως συμμετέχων. Αν το δωμάτιο υπάρχει ήδη, απλώς συνδεθείτε.</string>
     <string name="home_meet_jitsi_password_note">Σημείωση: τα δωμάτια με κωδικό πρόσβασης ενδέχεται να μην ανοίγουν σε αυτήν την εφαρμογή — χρησιμοποιήστε δωμάτιο χωρίς κωδικό ή άλλον διακομιστή.</string>
-    <string name="home_meet_jitsi_open">Άνοιγμα δωματίου στο πρόγραμμα περιήγησης</string>
     <string name="home_meet_jitsi_host">Είμαι ο οικοδεσπότης</string>
     <string name="home_join">Σύνδεση στην κλήση</string>
     <string name="home_join_hint">Σύνδεση μόνο φωνής — χωρίς βίντεο, λιγότερα δεδομένα και μεγαλύτερη διάρκεια μπαταρίας.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Προσαρμοσμένος διακομιστής</string>
+    <string name="home_server_added_description">Διακομιστής που προσθέσατε εσείς.</string>
+    <string name="home_server_none">Δεν υπάρχουν αποθηκευμένοι διακομιστές</string>
+    <string name="home_server_none_hint">Προσθέστε έναν διακομιστή ή χρησιμοποιήστε προσαρμοσμένο.</string>
+    <string name="home_server_remove">Αφαίρεση διακομιστή %1$s</string>
+    <string name="home_server_add">Προσθήκη διακομιστή</string>
+    <string name="home_server_add_title">Προσθήκη διακομιστή Jitsi</string>
+    <string name="home_server_add_body">Ο διακομιστής παραμένει στη λίστα μετά την επανεκκίνηση της εφαρμογής.</string>
+    <string name="home_server_add_confirm">Προσθήκη</string>
+    <string name="home_server_add_cancel">Άκυρο</string>
+    <string name="home_server_duplicate">Αυτός ο διακομιστής είναι ήδη στη λίστα.</string>
     <string name="server_netcup_description">Καλύτερη ποιότητα σύνδεσης — κέντρο δεδομένων Netcup στη Γερμανία.</string>
     <string name="server_ffmuc_description">Σταθερό κοινοτικό έργο του Freifunk München.</string>
     <string name="server_ccc_description">Ασφάλεια και ιδιωτικότητα — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Ανωνυμία — το δίκτυο συλλογικότητας Systemli.</string>
-    <string name="server_jitsi_description">Σταθερό και ασφαλές έργο του Jitsi.org.</string>
+    <string name="server_inberlin_description">Ανεξάρτητος κοινοτικός διακομιστής από το Βερολίνο.</string>
+    <string name="server_opensuse_description">Κοινοτικός διακομιστής του έργου openSUSE.</string>
 
     <!-- Language selection -->
     <string name="language_button">Αλλαγή γλώσσας</string>

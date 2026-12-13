@@ -9,6 +9,7 @@
     <string name="home_room_section">Huone</string>
     <string name="home_room_label">Huoneen nimi</string>
     <string name="home_room_placeholder">esim. sunnuntaiajelu</string>
+    <string name="home_generate_room_name">Luo huoneen nimi</string>
     <string name="home_display_name_label">Nimesi (valinnainen)</string>
     <string name="home_server_section">Palvelin</string>
     <string name="home_server_custom_label">Jitsi-palvelimen osoite</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT-tunniste (valinnainen)</string>
     <string name="home_jwt_placeholder">esim. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Tarvitaan vain palvelimilla, joissa on JWT-todennus</string>
-    <string name="home_meet_jitsi_title">meet.jit.si vaatii kirjautumisen</string>
-    <string name="home_meet_jitsi_warning">Tämä palvelin vaatii kirjautuneen moderaattorin (Google/GitHub/Facebook). Avaa huone selaimessa, kirjaudu sisään ja aloita kokous, palaa sitten tänne ja liity osallistujana.</string>
+    <string name="home_meet_jitsi_title">Tämä palvelin vaatii kirjautuneen isännän</string>
+    <string name="home_meet_jitsi_warning">Uuden huoneen aloittamiseksi isännän täytyy kirjautua selaimessa. Napauta ”Olen isäntä”, kirjaudu sisään ja aloita kokous, palaa sitten tänne ja liity osallistujana. Jos huone on jo olemassa, liity vain mukaan.</string>
     <string name="home_meet_jitsi_password_note">Huomautus: salasanalla suojatut huoneet eivät ehkä avaudu tässä sovelluksessa — käytä huonetta ilman salasanaa tai toista palvelinta.</string>
-    <string name="home_meet_jitsi_open">Avaa huone selaimessa</string>
     <string name="home_meet_jitsi_host">Olen isäntä</string>
     <string name="home_join">Liity puheluun</string>
     <string name="home_join_hint">Vain puheyhteys — ei videota, vähemmän dataa ja pidempi akunkesto.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Mukautettu palvelin</string>
+    <string name="home_server_added_description">Sinun lisäämäsi palvelin.</string>
+    <string name="home_server_none">Ei tallennettuja palvelimia</string>
+    <string name="home_server_none_hint">Lisää palvelin tai käytä mukautettua.</string>
+    <string name="home_server_remove">Poista palvelin %1$s</string>
+    <string name="home_server_add">Lisää palvelin</string>
+    <string name="home_server_add_title">Lisää Jitsi-palvelin</string>
+    <string name="home_server_add_body">Palvelin pysyy luettelossa, kun sovellus käynnistetään uudelleen.</string>
+    <string name="home_server_add_confirm">Lisää</string>
+    <string name="home_server_add_cancel">Peruuta</string>
+    <string name="home_server_duplicate">Tämä palvelin on jo luettelossa.</string>
     <string name="server_netcup_description">Paras yhteyden laatu — Netcupin datakeskus Saksassa.</string>
     <string name="server_ffmuc_description">Vakaa yhteisöprojekti Freifunk Müncheniltä.</string>
     <string name="server_ccc_description">Turvallisuus ja yksityisyys — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonyymius — Systemli-verkkokollektiivi.</string>
-    <string name="server_jitsi_description">Jitsi.orgin vakaa ja turvallinen projekti.</string>
+    <string name="server_inberlin_description">Riippumaton yhteisöpalvelin Berliinistä.</string>
+    <string name="server_opensuse_description">openSUSE-projektin yhteisöpalvelin.</string>
 
     <!-- Language selection -->
     <string name="language_button">Vaihda kieli</string>

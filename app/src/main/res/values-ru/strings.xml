@@ -9,6 +9,7 @@
     <string name="home_room_section">Комната</string>
     <string name="home_room_label">Название комнаты</string>
     <string name="home_room_placeholder">напр. воскресная-поездка</string>
+    <string name="home_generate_room_name">Создать имя комнаты</string>
     <string name="home_display_name_label">Ваше имя (необязательно)</string>
     <string name="home_server_section">Сервер</string>
     <string name="home_server_custom_label">Адрес сервера Jitsi</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">Токен JWT (необязательно)</string>
     <string name="home_jwt_placeholder">напр. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Требуется только для серверов с аутентификацией JWT</string>
-    <string name="home_meet_jitsi_title">meet.jit.si требует входа</string>
-    <string name="home_meet_jitsi_warning">Этот сервер требует авторизованного модератора (Google/GitHub/Facebook). Откройте комнату в браузере, войдите и начните встречу, затем вернитесь сюда и присоединитесь как участник.</string>
+    <string name="home_meet_jitsi_title">Этому серверу нужен авторизованный организатор</string>
+    <string name="home_meet_jitsi_warning">Чтобы начать новую комнату, организатор должен войти в браузере. Нажмите «Я организатор», войдите и начните встречу, затем вернитесь сюда и присоединитесь как участник. Если комната уже существует, просто присоединитесь.</string>
     <string name="home_meet_jitsi_password_note">Примечание: комнаты с паролем могут не открываться в этом приложении — используйте комнату без пароля или другой сервер.</string>
-    <string name="home_meet_jitsi_open">Открыть комнату в браузере</string>
     <string name="home_meet_jitsi_host">Я организатор</string>
     <string name="home_join">Присоединиться к звонку</string>
     <string name="home_join_hint">Только голосовая связь — без видео, меньше данных и дольше работает батарея.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Свой сервер</string>
+    <string name="home_server_added_description">Сервер, добавленный вами.</string>
+    <string name="home_server_none">Нет сохранённых серверов</string>
+    <string name="home_server_none_hint">Добавьте сервер или используйте свой.</string>
+    <string name="home_server_remove">Удалить сервер %1$s</string>
+    <string name="home_server_add">Добавить сервер</string>
+    <string name="home_server_add_title">Добавить сервер Jitsi</string>
+    <string name="home_server_add_body">Сервер останется в списке после перезапуска приложения.</string>
+    <string name="home_server_add_confirm">Добавить</string>
+    <string name="home_server_add_cancel">Отмена</string>
+    <string name="home_server_duplicate">Этот сервер уже есть в списке.</string>
     <string name="server_netcup_description">Лучшее качество связи — дата-центр Netcup в Германии.</string>
     <string name="server_ffmuc_description">Стабильный общественный проект Freifunk München.</string>
     <string name="server_ccc_description">Безопасность и приватность — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Анонимность — сетевой коллектив Systemli.</string>
-    <string name="server_jitsi_description">Стабильный и безопасный проект Jitsi.org.</string>
+    <string name="server_inberlin_description">Независимый сервер сообщества из Берлина.</string>
+    <string name="server_opensuse_description">Сервер сообщества проекта openSUSE.</string>
 
     <!-- Language selection -->
     <string name="language_button">Изменить язык</string>

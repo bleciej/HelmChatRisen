@@ -1,6 +1,6 @@
 # Proposed fdroiddata metadata for HelmChatRisen 1.7 (release tag V1.7).
 # Copy this file to fdroiddata/metadata/dev.communicator.helmchatrisen.yml
-# before opening the inclusion merge request. See fdroid/README.md in this repo.
+# before opening the inclusion merge request. See docs/FDROID_RELEASE.md in this repo.
 # F-Droid publishes only the arm64-v8a package (version code 700).
 
 Categories:

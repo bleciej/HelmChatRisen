@@ -25,10 +25,20 @@ import timber.log.Timber
  * opaque overlay by [CallScreen]. Only the audio engine is taken from Jitsi; all controls,
  * status indicators and accessibility affordances come from the motorcycle-optimized UI.
  *
- * When [interactive] is true (meet.jit.si host setup) the Jitsi UI stays visible and receives
- * touches so the rider can complete Jitsi's own moderator sign-in flow. The manager can request a
+ * When [interactive] is true (in-app host setup) the Jitsi UI stays visible and receives
+ * touches so the rider can complete Jitsi's own sign-in flow. The manager can request a
  * replacement view after a stalled reconnect; the key forces Compose to build a fresh native view
  * instead of reloading the same conference URL inside the existing one.
+ *
+ * @param roomName the Jitsi room to join.
+ * @param serverUrl the base URL of the Jitsi deployment hosting the room.
+ * @param displayName the rider's display name, or `null` to let the call layer use its default.
+ * @param isMuted whether to join with the microphone muted.
+ * @param modifier the modifier applied to the embedded view.
+ * @param token an optional JWT for token-authenticated deployments.
+ * @param interactive whether Jitsi's own UI must stay visible and receive touches.
+ * @param awaitingModerator whether the rider is expected to wait in Jitsi's lobby for a host;
+ *   the manager then keeps the lobby retry alive instead of rebuilding the view.
  */
 @Composable
 fun JitsiConferenceView(
@@ -39,6 +49,7 @@ fun JitsiConferenceView(
     modifier: Modifier = Modifier,
     token: String? = null,
     interactive: Boolean = false,
+    awaitingModerator: Boolean = false,
 ) {
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
@@ -67,6 +78,7 @@ fun JitsiConferenceView(
                             displayName = displayName,
                             isMuted = isMuted,
                             token = token,
+                            awaitingModerator = awaitingModerator,
                         )
                     } else {
                         Timber.w("Skipping Jitsi join while the previous call is still ending")

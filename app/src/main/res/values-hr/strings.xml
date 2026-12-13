@@ -9,6 +9,7 @@
     <string name="home_room_section">Soba</string>
     <string name="home_room_label">Naziv sobe</string>
     <string name="home_room_placeholder">npr. nedjeljna-vožnja</string>
+    <string name="home_generate_room_name">Generiraj naziv sobe</string>
     <string name="home_display_name_label">Tvoje ime (neobavezno)</string>
     <string name="home_server_section">Poslužitelj</string>
     <string name="home_server_custom_label">Adresa Jitsi poslužitelja</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT token (neobavezno)</string>
     <string name="home_jwt_placeholder">npr. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Potrebno samo za poslužitelje s JWT autentifikacijom</string>
-    <string name="home_meet_jitsi_title">meet.jit.si zahtijeva prijavu</string>
-    <string name="home_meet_jitsi_warning">Ovaj poslužitelj zahtijeva prijavljenog moderatora (Google/GitHub/Facebook). Otvori sobu u pregledniku, prijavi se i pokreni sastanak, zatim se vrati ovdje i pridruži se kao sudionik.</string>
+    <string name="home_meet_jitsi_title">Ovaj poslužitelj zahtijeva prijavljenog domaćina</string>
+    <string name="home_meet_jitsi_warning">Za pokretanje nove sobe domaćin se mora prijaviti u pregledniku. Dodirni „Ja sam domaćin”, prijavi se i pokreni sastanak, zatim se vrati ovdje i pridruži se kao sudionik. Ako soba već postoji, jednostavno se pridruži.</string>
     <string name="home_meet_jitsi_password_note">Napomena: sobe zaštićene lozinkom možda se neće otvoriti u ovoj aplikaciji — koristi sobu bez lozinke ili drugi poslužitelj.</string>
-    <string name="home_meet_jitsi_open">Otvori sobu u pregledniku</string>
     <string name="home_meet_jitsi_host">Ja sam domaćin</string>
     <string name="home_join">Pridruži se razgovoru</string>
     <string name="home_join_hint">Veza samo za zvuk — bez videa, manje podataka i dulje trajanje baterije.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Vlastiti poslužitelj</string>
+    <string name="home_server_added_description">Poslužitelj koji ste dodali.</string>
+    <string name="home_server_none">Nema spremljenih poslužitelja</string>
+    <string name="home_server_none_hint">Dodajte poslužitelj ili upotrijebite vlastiti.</string>
+    <string name="home_server_remove">Ukloni poslužitelj %1$s</string>
+    <string name="home_server_add">Dodaj poslužitelj</string>
+    <string name="home_server_add_title">Dodaj Jitsi poslužitelj</string>
+    <string name="home_server_add_body">Poslužitelj ostaje na popisu nakon ponovnog pokretanja aplikacije.</string>
+    <string name="home_server_add_confirm">Dodaj</string>
+    <string name="home_server_add_cancel">Odustani</string>
+    <string name="home_server_duplicate">Ovaj poslužitelj je već na popisu.</string>
     <string name="server_netcup_description">Najbolja kvaliteta veze — Netcup podatkovni centar u Njemačkoj.</string>
     <string name="server_ffmuc_description">Stabilan projekt zajednice Freifunk München.</string>
     <string name="server_ccc_description">Sigurnost i privatnost — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonimnost — mrežni kolektiv Systemli.</string>
-    <string name="server_jitsi_description">Stabilan i siguran projekt organizacije Jitsi.org.</string>
+    <string name="server_inberlin_description">Neovisni zajednički poslužitelj iz Berlina.</string>
+    <string name="server_opensuse_description">Zajednički poslužitelj projekta openSUSE.</string>
 
     <!-- Language selection -->
     <string name="language_button">Promijeni jezik</string>

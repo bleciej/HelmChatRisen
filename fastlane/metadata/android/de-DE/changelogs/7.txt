@@ -1,0 +1,2 @@
+1.7: Audio-only-Gruppenanrufe mit Bluetooth-Helm-Intercom-Routing, 30 Sprachen, adaptives Layout, Reconnect-Watchdog und 5-s-Neulade-Countdown. Jitsi Meet SDK 13.1.1 wird jetzt aus dem Quellcode mit LIBRE_BUILD=true gebaut; keine GMS-, Firebase-, Analytics- oder Install-Referrer-Abhängigkeiten.
+Hintergrundradio wird während Intercom-Anrufen jetzt geduckt, und ein Anruf-Timer zeigt die Dauer über der Routing-Taste.

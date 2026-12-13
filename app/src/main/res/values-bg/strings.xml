@@ -9,6 +9,7 @@
     <string name="home_room_section">Стая</string>
     <string name="home_room_label">Име на стаята</string>
     <string name="home_room_placeholder">напр. nedelna-razhodka</string>
+    <string name="home_generate_room_name">Генериране на име на стая</string>
     <string name="home_display_name_label">Вашето име (по избор)</string>
     <string name="home_server_section">Сървър</string>
     <string name="home_server_custom_label">Адрес на Jitsi сървър</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT токен (по избор)</string>
     <string name="home_jwt_placeholder">напр. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Изисква се само от сървъри с JWT удостоверяване</string>
-    <string name="home_meet_jitsi_title">meet.jit.si изисква влизане</string>
-    <string name="home_meet_jitsi_warning">Този сървър изисква влязъл модератор (Google/GitHub/Facebook). Отворете стаята в браузъра, влезте и започнете срещата, след което се върнете тук и се присъединете като участник.</string>
+    <string name="home_meet_jitsi_title">Този сървър изисква влязъл домакин</string>
+    <string name="home_meet_jitsi_warning">За да започнете нова стая, домакинът трябва да влезе в браузъра. Докоснете „Аз съм домакинът“, влезте и започнете срещата, след което се върнете тук и се присъединете като участник. Ако стаята вече съществува, просто се присъединете.</string>
     <string name="home_meet_jitsi_password_note">Забележка: стаите със парола може да не се отворят в това приложение — използвайте стая без парола или друг сървър.</string>
-    <string name="home_meet_jitsi_open">Отвори стаята в браузъра</string>
     <string name="home_meet_jitsi_host">Аз съм домакинът</string>
     <string name="home_join">Присъедини се към разговора</string>
     <string name="home_join_hint">Връзка само с глас — без видео, по-малко данни и по-дълъг живот на батерията.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Персонализиран сървър</string>
+    <string name="home_server_added_description">Сървър, добавен от вас.</string>
+    <string name="home_server_none">Няма запазени сървъри</string>
+    <string name="home_server_none_hint">Добавете сървър или използвайте персонализиран.</string>
+    <string name="home_server_remove">Премахване на сървър %1$s</string>
+    <string name="home_server_add">Добавяне на сървър</string>
+    <string name="home_server_add_title">Добавяне на Jitsi сървър</string>
+    <string name="home_server_add_body">Сървърът остава в списъка след рестартиране на приложението.</string>
+    <string name="home_server_add_confirm">Добави</string>
+    <string name="home_server_add_cancel">Отказ</string>
+    <string name="home_server_duplicate">Този сървър вече е в списъка.</string>
     <string name="server_netcup_description">Най-добро качество на връзката — център за данни Netcup в Германия.</string>
     <string name="server_ffmuc_description">Стабилен общностен проект на Freifunk München.</string>
     <string name="server_ccc_description">Сигурност и поверителност — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Анонимност — мрежовият колектив Systemli.</string>
-    <string name="server_jitsi_description">Стабилен и сигурен проект на Jitsi.org.</string>
+    <string name="server_inberlin_description">Независим общностен сървър от Берлин.</string>
+    <string name="server_opensuse_description">Общностен сървър на проекта openSUSE.</string>
 
     <!-- Language selection -->
     <string name="language_button">Промяна на езика</string>

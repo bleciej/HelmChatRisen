@@ -2,6 +2,12 @@
 
 **Voice intercom for motorcyclists.** An Android, audio-only push-and-talk-style group calling app built on the Jitsi Meet SDK, with an interface designed to be operated with gloves on — at speed.
 
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="30%" alt="HelmChat screenshot 1" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="30%" alt="HelmChat screenshot 3" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="30%" alt="HelmChat screenshot 4" />
+</p>
+
 ## Why HelmChat?
 
 Riders need reliable voice communication, not video. HelmChat strips everything a motorcyclist doesn't need out of a standard Jitsi client:
@@ -16,11 +22,11 @@ Riders need reliable voice communication, not video. HelmChat strips everything 
 ## Features
 
 - Join or create an audio room on any Jitsi server.
-- Curated drop-down of public Jitsi servers (meet.ffmuc.net, freejitsi01.netcup.net, webex.muc.ccc.de, meet.systemli.org), plus support for custom self-hosted instances.
+- Curated drop-down of public Jitsi servers (meet.ffmuc.net, freejitsi01.netcup.net, webex.muc.ccc.de, meet.systemli.org, meet.in-berlin.de, meet.opensuse.org), plus support for custom self-hosted instances. Servers can be added to or removed from the list; the curated entries stay the defaults and the rider's changes persist across restarts. `meet.jit.si` is not curated because it requires a signed-in host to start a room, but it still works when entered as a custom server.
 - Optional **JWT token** field for token-authenticated Jitsi deployments.
 - **Recent rooms** — the last 8 rooms persist across restarts and can be re-joined with one tap, edited or deleted.
 - **Invite friends** — share a room invitation (room name + plain browser link) from the join screen or from an active call; recipients without the app can join in a browser.
-- **meet.jit.si aware** — for `meet.jit.si` the app explains its moderator-auth limitations and can open the room in the browser so the moderator can sign in before you join from the app.
+- **Host sign-in aware** — reads the server's own `config.js` and, when it requires a signed-in moderator, offers an **“I am the host”** action (on the join screen and while waiting in the room's lobby) that opens the room in the system browser (never in the native Jitsi app, even when it is installed), so the host can sign in, start the meeting and let the app join it as a participant.
 - **30 languages** with an in-app picker (flags, alphabetical, persists across restarts) and full Android 13+ per-app language integration.
 - **Adaptive layout** — one pane on phones, list-detail side-by-side on tablets and foldables (Compose Material 3 Adaptive + Navigation 3).
 
@@ -35,7 +41,7 @@ Riders need reliable voice communication, not video. HelmChat strips everything 
 | VoIP          | Jitsi Meet SDK 13.1.1, built locally from source with `LIBRE_BUILD=true`        |
 | Audio routing | Android `AudioManager`, Bluetooth SCO/HFP                                       |
 | Persistence   | DataStore Preferences (recent rooms), SharedPreferences (language < Android 13) |
-| Build         | Gradle 9.6.0 (Kotlin DSL), AGP 9.5.2, version catalog                           |
+| Build         | Gradle 9.6.0 (Kotlin DSL), AGP 9.5.3, version catalog                           |
 | SDK levels    | compileSdk 37.2 / targetSdk 37 / minSdk 26                                      |
 
 ## Project layout
@@ -93,15 +99,17 @@ finish if any non-FLOSS POM metadata is published. Built AARs are never committe
 
 Release APKs are **per-ABI** (`arm64-v8a`, `armeabi-v7a`) plus a universal build, and are R8-minified. ABI splits are disabled automatically for `bundle*`, so `bundleRelease` produces one AAB-compatible output. Outputs are written to `app/build/outputs/apk/release/` and `app/build/outputs/bundle/release/`:
 
-- `HelmChatRisen-1.7-release-arm64-v8a.apk`
-- `HelmChatRisen-1.7-release-armeabi-v7a.apk`
-- `HelmChatRisen-1.7-release.apk` (universal)
-- `HelmChatRisen-1.7-release.aab`
+- `HelmChatRisen-1.8-release-arm64-v8a.apk`
+- `HelmChatRisen-1.8-release-armeabi-v7a.apk`
+- `HelmChatRisen-1.8-release.apk` (universal)
+- `HelmChatRisen-1.8-release.aab`
+
+Release APKs keep Jitsi's WebRTC/React Native `.so` files compressed via `packaging.jniLibs.useLegacyPackaging = true` in [`app/build.gradle.kts`](app/build.gradle.kts), matching upstream Jitsi Meet. The source-built audio-only Jitsi SDK also drops the unused `react-native-video`/`react-native-youtube-iframe` playback backends and bundles only the ten Jitsi notification sounds that the intercom can still play; the unused WAV variants and MP3s for chat, lobby, reactions, recording/live streaming and E2EE are not packaged. Per-ABI downloads are about 21 MB (arm64-v8a, 22,391,488 B) and 19 MB (armeabi-v7a, 20,248,932 B), down from ~41 MB and ~32 MB with uncompressed libraries. The universal APK is 52,856,385 B. Installation takes longer and uses more app data because Android extracts the libraries at install time.
 
 Release signing is supplied out-of-band via all four Gradle properties (`releaseStoreFile`, `releaseStorePassword`, `releaseKeyAlias`, `releaseKeyPassword`) and is never committed. **If they are absent the build still succeeds but produces unsigned, unverifiable artifacts.** Verify signed APKs before publishing, for example:
 
 ```bash
-apksigner verify --print-certs app/build/outputs/apk/release/HelmChatRisen-1.7-release-arm64-v8a.apk
+apksigner verify --print-certs app/build/outputs/apk/release/HelmChatRisen-1.8-release-arm64-v8a.apk
 ```
 
 The build patches the merged Jitsi JS bundle (see the `androidComponents` block in [`app/build.gradle.kts`](app/build.gradle.kts)) to shorten the conference reload countdown to ~5 s; the patch fails loudly if the SDK bundle changes so the target can be updated deliberately.
@@ -110,6 +118,7 @@ The build patches the merged Jitsi JS bundle (see the `androidComponents` block 
 
 Full history and upgrade notes are in [`RELEASE_NOTES.md`](RELEASE_NOTES.md#installation--upgrade-notes). In short:
 
+- **1.7 → 1.8:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade with a smaller audio-only source-built SDK.
 - **1.6 → 1.7:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade to the source-built FLOSS Jitsi SDK.
 - **1.5 → 1.6:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade.
 - **1.4 → 1.5:** application ID changed from `com.example.helmChatRisen` to `dev.communicator.helmchatrisen`; installs as a separate app and does not migrate recent rooms, JWT tokens or the language choice.
@@ -118,12 +127,19 @@ Full history and upgrade notes are in [`RELEASE_NOTES.md`](RELEASE_NOTES.md#inst
 
 ## F-Droid
 
-A candidate `fdroiddata` recipe, upstream app descriptions and the buildserver
-bootstrap scripts are in [`fdroid/`](fdroid/README.md) and
-[`fastlane/metadata/android/`](fastlane/metadata/android/). The recipe builds
-the Jitsi SDK from source with `LIBRE_BUILD=true` before assembling the
-per-ABI release APKs; the linked README lists the remaining steps before an
-official inclusion request.
+A candidate `fdroiddata` recipe, upstream app descriptions and build notes are in
+[`fdroid/`](fdroid/) and [`docs/FDROID_RELEASE.md`](docs/FDROID_RELEASE.md).
+Fastlane metadata is in [`fastlane/metadata/android/`](fastlane/metadata/android/).
+The recipe builds the Jitsi SDK from source with `LIBRE_BUILD=true` before
+assembling the per-ABI release APK; the linked doc lists the remaining steps
+before an official inclusion request.
+
+## Google Play
+
+The release procedure for the Play Store — versioning, Play App Signing, AAB
+packaging, policy declarations, testing tracks and staged rollout — is in
+[`docs/GOOGLE_PLAY_RELEASE.md`](docs/GOOGLE_PLAY_RELEASE.md). Play uses the signed app
+bundle; the per-ABI APKs remain for F-Droid and sideloading.
 
 ## Permissions
 

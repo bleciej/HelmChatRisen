@@ -9,6 +9,7 @@
     <string name="home_room_section">Telpa</string>
     <string name="home_room_label">Telpas nosaukums</string>
     <string name="home_room_placeholder">piem. svētdienas-brauciens</string>
+    <string name="home_generate_room_name">Ģenerēt istabas nosaukumu</string>
     <string name="home_display_name_label">Jūsu vārds (neobligāts)</string>
     <string name="home_server_section">Serveris</string>
     <string name="home_server_custom_label">Jitsi servera adrese</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT marķieris (neobligāts)</string>
     <string name="home_jwt_placeholder">piem. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Nepieciešams tikai serveriem ar JWT autentifikāciju</string>
-    <string name="home_meet_jitsi_title">meet.jit.si prasa pieteikšanos</string>
-    <string name="home_meet_jitsi_warning">Šis serveris prasa pieteikušos moderatoru (Google/GitHub/Facebook). Atveriet telpu pārlūkā, piesakieties un sāciet sapulci, pēc tam atgriezieties šeit un pievienojieties kā dalībnieks.</string>
+    <string name="home_meet_jitsi_title">Šim serverim ir nepieciešams pieteicies saimnieks</string>
+    <string name="home_meet_jitsi_warning">Lai sāktu jaunu telpu, saimniekam jāpiesakās pārlūkā. Pieskarieties “Esmu saimnieks”, piesakieties un sāciet sapulci, pēc tam atgriezieties šeit un pievienojieties kā dalībnieks. Ja telpa jau pastāv, vienkārši pievienojieties.</string>
     <string name="home_meet_jitsi_password_note">Piezīme: ar paroli aizsargātas telpas šajā lietotnē var neatslēgties — izmantojiet telpu bez paroles vai citu serveri.</string>
-    <string name="home_meet_jitsi_open">Atvērt telpu pārlūkā</string>
     <string name="home_meet_jitsi_host">Esmu saimnieks</string>
     <string name="home_join">Pievienoties zvanam</string>
     <string name="home_join_hint">Savienojums tikai ar balsi — nav video, mazāk datu un ilgāks akumulatora darbības laiks.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Pielāgots serveris</string>
+    <string name="home_server_added_description">Jūsu pievienotais serveris.</string>
+    <string name="home_server_none">Nav saglabātu serveru</string>
+    <string name="home_server_none_hint">Pievienojiet serveri vai izmantojiet pielāgotu.</string>
+    <string name="home_server_remove">Noņemt serveri %1$s</string>
+    <string name="home_server_add">Pievienot serveri</string>
+    <string name="home_server_add_title">Pievienot Jitsi serveri</string>
+    <string name="home_server_add_body">Serveris paliks sarakstā pēc lietotnes restartēšanas.</string>
+    <string name="home_server_add_confirm">Pievienot</string>
+    <string name="home_server_add_cancel">Atcelt</string>
+    <string name="home_server_duplicate">Šis serveris jau ir sarakstā.</string>
     <string name="server_netcup_description">Labākā savienojuma kvalitāte — Netcup datu centrs Vācijā.</string>
     <string name="server_ffmuc_description">Stabils kopienas projekts Freifunk München.</string>
     <string name="server_ccc_description">Drošība un privātums — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonimitāte — Systemli tīkla kolektīvs.</string>
-    <string name="server_jitsi_description">Stabils un drošs Jitsi.org projekts.</string>
+    <string name="server_inberlin_description">Neatkarīgs kopienas serveris no Berlīnes.</string>
+    <string name="server_opensuse_description">openSUSE projekta kopienas serveris.</string>
 
     <!-- Language selection -->
     <string name="language_button">Mainīt valodu</string>

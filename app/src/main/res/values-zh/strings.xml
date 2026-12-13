@@ -9,6 +9,7 @@
     <string name="home_room_section">房间</string>
     <string name="home_room_label">房间名称</string>
     <string name="home_room_placeholder">例如 sunday-ride</string>
+    <string name="home_generate_room_name">生成房间名称</string>
     <string name="home_display_name_label">你的名字（可选）</string>
     <string name="home_server_section">服务器</string>
     <string name="home_server_custom_label">Jitsi 服务器地址</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT 令牌（可选）</string>
     <string name="home_jwt_placeholder">例如 eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">仅使用 JWT 身份验证的服务器需要</string>
-    <string name="home_meet_jitsi_title">meet.jit.si 需要登录</string>
-    <string name="home_meet_jitsi_warning">此服务器需要已登录的主持人（Google/GitHub/Facebook）。请在浏览器中打开房间、登录并开始会议，然后返回此处以参与者身份加入。</string>
+    <string name="home_meet_jitsi_title">此服务器需要已登录的主持人</string>
+    <string name="home_meet_jitsi_warning">要开始新房间，主持人必须在浏览器中登录。点按“我是主持人”，登录并开始会议，然后返回此处以参与者身份加入。如果房间已经存在，直接加入即可。</string>
     <string name="home_meet_jitsi_password_note">注意：受密码保护的房间可能无法在此应用中打开——请使用无密码房间或其他服务器。</string>
-    <string name="home_meet_jitsi_open">在浏览器中打开房间</string>
     <string name="home_meet_jitsi_host">我是主持人</string>
     <string name="home_join">加入通话</string>
     <string name="home_join_hint">仅语音连接——无视频、流量更少、续航更长。</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">自定义服务器</string>
+    <string name="home_server_added_description">你添加的服务器。</string>
+    <string name="home_server_none">没有已保存的服务器</string>
+    <string name="home_server_none_hint">添加服务器或使用自定义服务器。</string>
+    <string name="home_server_remove">移除服务器 %1$s</string>
+    <string name="home_server_add">添加服务器</string>
+    <string name="home_server_add_title">添加 Jitsi 服务器</string>
+    <string name="home_server_add_body">重启应用后服务器仍会保留在列表中。</string>
+    <string name="home_server_add_confirm">添加</string>
+    <string name="home_server_add_cancel">取消</string>
+    <string name="home_server_duplicate">此服务器已在列表中。</string>
     <string name="server_netcup_description">最佳连接质量——位于德国的 Netcup 数据中心。</string>
     <string name="server_ffmuc_description">Freifunk München 的稳定社区项目。</string>
     <string name="server_ccc_description">安全与隐私——Chaos Computer Club München。</string>
     <string name="server_systemli_description">匿名——Systemli 网络集体。</string>
-    <string name="server_jitsi_description">Jitsi.org 稳定且安全的项目。</string>
+    <string name="server_inberlin_description">来自柏林的独立社区服务器。</string>
+    <string name="server_opensuse_description">openSUSE 项目的社区服务器。</string>
 
     <!-- Language selection -->
     <string name="language_button">更改语言</string>

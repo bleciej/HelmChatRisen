@@ -8,6 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.jitsi.meet.sdk.BroadcastEvent
+import org.jitsi.meet.sdk.JitsiMeetConferenceOptions
 
 class JitsiCallManagerTest {
 
@@ -121,6 +122,86 @@ class JitsiCallManagerTest {
     fun shouldPostponeJoinRetry_waitsOnlyWhileOffline() {
         assertTrue(shouldPostponeJoinRetry(isNetworkAvailable = false))
         assertFalse(shouldPostponeJoinRetry(isNetworkAvailable = true))
+    }
+
+    /**
+     * A moderator-gated room keeps the rider in Jitsi's lobby, so the watchdog re-arms instead of
+     * rebuilding the view that runs the SDK's own lobby retry.
+     */
+    @Test
+    fun shouldKeepWaitingForModerator_holdsTheFirstJoinInTheLobby() {
+        val room = "ride"
+        val url = "https://meet.jit.si"
+
+        assertTrue(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = false,
+                callState = CallState.Connecting(room, url),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = false,
+            ),
+        )
+        // Once joined, a dropped conference must use the normal reconnect watchdog.
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = false,
+                callState = CallState.Connecting(room, url),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = true,
+            ),
+        )
+        // Leaving or a different room ends the wait.
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = true,
+                callState = CallState.Connecting(room, url),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = false,
+            ),
+        )
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = false,
+                callState = CallState.Connecting(room, url),
+                roomName = room,
+                currentRoomName = "other",
+                hasConnectedConference = false,
+            ),
+        )
+    }
+
+    /** Plain deployments keep the regular connect deadline that recreates a stalled view. */
+    @Test
+    fun shouldKeepWaitingForModerator_isFalseWithoutTheHostRequirement() {
+        val room = "ride"
+
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = false,
+                isLeaving = false,
+                callState = CallState.Connecting(room, "https://meet.ffmuc.net"),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = false,
+            ),
+        )
+        assertFalse(
+            shouldKeepWaitingForModerator(
+                awaitingModerator = true,
+                isLeaving = false,
+                callState = CallState.Reconnecting(room, "https://meet.jit.si"),
+                roomName = room,
+                currentRoomName = room,
+                hasConnectedConference = false,
+            ),
+        )
     }
 
     /** Repeated eligible timeouts increment the retry count; settled calls clear it. */
@@ -382,6 +463,66 @@ class JitsiCallManagerTest {
     fun sanitizeServerUrl_defaultsBlankInput_whileByUrlRejectsIt() {
         assertEquals(JitsiCallManager.DEFAULT_SERVER_URL, callManager.sanitizeServerUrl(""))
         assertNull(JitsiServers.byUrl(""))
+    }
+
+    /**
+     * Verifies that the shared flag map hides both video controls for audio-only calls.
+     */
+    @Test
+    fun videoFeatureFlags_hidesCameraAndVideoMuteControls() {
+        assertEquals(
+            mapOf(
+                "toggle-camera-button.enabled" to false,
+                "video-mute.enabled" to false,
+            ),
+            videoFeatureFlags(),
+        )
+    }
+
+    /**
+     * Verifies that per-call conference options apply the shared audio-only hardening.
+     */
+    @Test
+    fun buildConferenceOptions_appliesAudioOnlyVideoAndPrivacyFlags() {
+        val appliedFlags = linkedMapOf<String, Boolean>()
+        val options = callManager.buildConferenceOptions(
+            roomName = "TestRideGroup123",
+            serverUrl = "https://meet.ffmuc.net",
+            displayName = "RiderOne",
+            isMuted = true,
+            flagSink = appliedFlags,
+        )
+
+        assertNotNull(options)
+        assertAudioOnlyFlags(appliedFlags)
+    }
+
+    /**
+     * Verifies that default conference options apply the same shared audio-only hardening.
+     */
+    @Test
+    fun buildDefaultConferenceOptions_appliesAudioOnlyVideoAndPrivacyFlags() {
+        val appliedFlags = linkedMapOf<String, Boolean>()
+        val options = callManager.buildDefaultConferenceOptions(
+            serverUrl = "https://meet.ffmuc.net",
+            flagSink = appliedFlags,
+        )
+
+        assertNotNull(options)
+        assertAudioOnlyFlags(appliedFlags)
+    }
+
+    /**
+     * Verifies that the shared feature-flag map exposes the video-disable controls.
+     */
+    @Test
+    fun audioOnlyFeatureFlags_disablesVideoControls() {
+        val flags = audioOnlyFeatureFlags()
+
+        assertEquals(false, flags["toggle-camera-button.enabled"])
+        assertEquals(false, flags["video-mute.enabled"])
+        assertEquals(true, flags["audio-only.enabled"])
+        assertEquals(true, flags["car-mode.enabled"])
     }
 
     @Test
@@ -674,5 +815,42 @@ class JitsiCallManagerTest {
 
         tracker.onConferenceJoined()
         assertEquals(5_000L, tracker.startedAtMillis.value)
+    }
+
+
+    /**
+     * Asserts the shared audio-only, car-mode and privacy settings applied to Jitsi options.
+     *
+     * @param appliedFlags feature flags captured while building options.
+     */
+    private fun assertAudioOnlyFlags(appliedFlags: Map<String, Boolean>) {
+        val expectedFalseFlags = listOf(
+            "welcomepage.enabled",
+            "prejoinpage.enabled",
+            "tile-view.enabled",
+            "video-share.enabled",
+            "lobby-mode.enabled",
+            "filmstrip.enabled",
+            "chat.enabled",
+            "invite.enabled",
+            "add-people.enabled",
+            "calendar.enabled",
+            "recording.enabled",
+            "livestreaming.enabled",
+            "screen-sharing.enabled",
+            "android.screensharing.enabled",
+            "notifications.enabled",
+            "call-integration.enabled",
+            "pip.enabled",
+            "audio-device-button.enabled",
+            "toggle-camera-button.enabled",
+            "video-mute.enabled",
+        )
+        expectedFalseFlags.forEach { flag ->
+            assertEquals("Expected $flag to be disabled", false, appliedFlags[flag])
+        }
+        assertEquals(true, appliedFlags["car-mode.enabled"])
+        assertEquals(true, appliedFlags["audio-only.enabled"])
+        assertEquals(true, appliedFlags["audio-focus.disabled"])
     }
 }

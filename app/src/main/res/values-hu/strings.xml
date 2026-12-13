@@ -9,6 +9,7 @@
     <string name="home_room_section">Szoba</string>
     <string name="home_room_label">Szoba neve</string>
     <string name="home_room_placeholder">pl. vasarnapi-tura</string>
+    <string name="home_generate_room_name">Szoba nevének generálása</string>
     <string name="home_display_name_label">Neved (nem kötelező)</string>
     <string name="home_server_section">Szerver</string>
     <string name="home_server_custom_label">Jitsi szerver címe</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT token (nem kötelező)</string>
     <string name="home_jwt_placeholder">pl. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Csak JWT-hitelesítést használó szervereknél szükséges</string>
-    <string name="home_meet_jitsi_title">A meet.jit.si bejelentkezést igényel</string>
-    <string name="home_meet_jitsi_warning">Ez a szerver bejelentkezett moderátort igényel (Google/GitHub/Facebook). Nyisd meg a szobát a böngészőben, jelentkezz be és indítsd el a megbeszélést, majd gyere vissza és csatlakozz résztvevőként.</string>
+    <string name="home_meet_jitsi_title">Ez a szerver bejelentkezett házigazdát igényel</string>
+    <string name="home_meet_jitsi_warning">Új szoba indításához a házigazdának a böngészőben kell bejelentkeznie. Koppints az „Én vagyok a házigazda” gombra, jelentkezz be és indítsd el a megbeszélést, majd gyere vissza és csatlakozz résztvevőként. Ha a szoba már létezik, egyszerűen csatlakozz.</string>
     <string name="home_meet_jitsi_password_note">Megjegyzés: a jelszóval védett szobák ebben az alkalmazásban nem feltétlenül nyílnak meg — használj jelszó nélküli szobát vagy másik szervert.</string>
-    <string name="home_meet_jitsi_open">Szoba megnyitása böngészőben</string>
     <string name="home_meet_jitsi_host">Én vagyok a házigazda</string>
     <string name="home_join">Csatlakozás a híváshoz</string>
     <string name="home_join_hint">Csak hangkapcsolat — nincs videó, kevesebb adat és hosszabb akkumulátor-élettartam.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Egyéni szerver</string>
+    <string name="home_server_added_description">Az Ön által hozzáadott szerver.</string>
+    <string name="home_server_none">Nincsenek mentett szerverek</string>
+    <string name="home_server_none_hint">Adjon hozzá szervert, vagy használjon egyénit.</string>
+    <string name="home_server_remove">Szerver %1$s eltávolítása</string>
+    <string name="home_server_add">Szerver hozzáadása</string>
+    <string name="home_server_add_title">Jitsi-szerver hozzáadása</string>
+    <string name="home_server_add_body">A szerver az alkalmazás újraindítása után is a listán marad.</string>
+    <string name="home_server_add_confirm">Hozzáadás</string>
+    <string name="home_server_add_cancel">Mégse</string>
+    <string name="home_server_duplicate">Ez a szerver már szerepel a listán.</string>
     <string name="server_netcup_description">Legjobb kapcsolatminőség — Netcup adatközpont Németországban.</string>
     <string name="server_ffmuc_description">Stabil közösségi projekt a Freifunk Münchentől.</string>
     <string name="server_ccc_description">Biztonság és adatvédelem — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Névtelenség — a Systemli hálózati kollektíva.</string>
-    <string name="server_jitsi_description">A Jitsi.org stabil és biztonságos projektje.</string>
+    <string name="server_inberlin_description">Független közösségi szerver Berlinből.</string>
+    <string name="server_opensuse_description">Az openSUSE projekt közösségi szervere.</string>
 
     <!-- Language selection -->
     <string name="language_button">Nyelv módosítása</string>

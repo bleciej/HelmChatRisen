@@ -9,6 +9,7 @@
     <string name="home_room_section">Ruum</string>
     <string name="home_room_label">Ruumi nimi</string>
     <string name="home_room_placeholder">nt pühapäevane-sõit</string>
+    <string name="home_generate_room_name">Genereeri ruumi nimi</string>
     <string name="home_display_name_label">Sinu nimi (valikuline)</string>
     <string name="home_server_section">Server</string>
     <string name="home_server_custom_label">Jitsi serveri aadress</string>
@@ -17,10 +18,9 @@
     <string name="home_jwt_label">JWT luba (valikuline)</string>
     <string name="home_jwt_placeholder">nt eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Nõutav ainult JWT-autentimisega serveritel</string>
-    <string name="home_meet_jitsi_title">meet.jit.si nõuab sisselogimist</string>
-    <string name="home_meet_jitsi_warning">See server nõuab sisselogitud moderaatorit (Google/GitHub/Facebook). Ava ruum brauseris, logi sisse ja alusta koosolekut, seejärel tule siia tagasi ja liitu osalejana.</string>
+    <string name="home_meet_jitsi_title">See server vajab sisseloginud peremeest</string>
+    <string name="home_meet_jitsi_warning">Uue ruumi alustamiseks peab peremees brauseris sisse logima. Puuduta „Olen peremees“, logi sisse ja alusta koosolekut, seejärel tule siia tagasi ja liitu osalejana. Kui ruum on juba olemas, liitu lihtsalt.</string>
     <string name="home_meet_jitsi_password_note">Märkus: parooliga kaitstud ruumid ei pruugi selles rakenduses avaneda — kasuta paroolita ruumi või teist serverit.</string>
-    <string name="home_meet_jitsi_open">Ava ruum brauseris</string>
     <string name="home_meet_jitsi_host">Olen peremees</string>
     <string name="home_join">Liitu kõnega</string>
     <string name="home_join_hint">Ainult häälühendus — videot pole, vähem andmeid ja pikem aku kestvus.</string>
@@ -68,11 +68,22 @@
 
     <!-- Public server presets -->
     <string name="home_server_custom_switch">Kohandatud server</string>
+    <string name="home_server_added_description">Sinu lisatud server.</string>
+    <string name="home_server_none">Salvestatud servereid pole</string>
+    <string name="home_server_none_hint">Lisa server või kasuta kohandatud serverit.</string>
+    <string name="home_server_remove">Eemalda server %1$s</string>
+    <string name="home_server_add">Lisa server</string>
+    <string name="home_server_add_title">Lisa Jitsi server</string>
+    <string name="home_server_add_body">Server jääb rakenduse taaskäivitamisel loendisse.</string>
+    <string name="home_server_add_confirm">Lisa</string>
+    <string name="home_server_add_cancel">Tühista</string>
+    <string name="home_server_duplicate">See server on juba loendis.</string>
     <string name="server_netcup_description">Parim ühenduse kvaliteet — Netcupi andmekeskus Saksamaal.</string>
     <string name="server_ffmuc_description">Stabiilne kogukonnaprojekt Freifunk München.</string>
     <string name="server_ccc_description">Turvalisus ja privaatsus — Chaos Computer Club München.</string>
     <string name="server_systemli_description">Anonüümsus — Systemli võrgustikukollektiiv.</string>
-    <string name="server_jitsi_description">Jitsi.orgi stabiilne ja turvaline projekt.</string>
+    <string name="server_inberlin_description">Sõltumatu kogukonnaserver Berliinist.</string>
+    <string name="server_opensuse_description">openSUSE projekti kogukonnaserver.</string>
 
     <!-- Language selection -->
     <string name="language_button">Muuda keelt</string>
