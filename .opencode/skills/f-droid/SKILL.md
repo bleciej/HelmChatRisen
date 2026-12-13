@@ -89,7 +89,7 @@ Fetch the current pages before an audit or submission: the policy and the list o
   `Description` in the `.yml`, F-Droid docs say the upstream fastlane text wins
   and the metadata field would override it.
 - The `commit:` field pins the final `V1.8` commit
-  `004cef827ba92fd4186a61a7c4adcda3d4f53eae` (tag `V1.8`, 2026-12-13).
+  `c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4` (tag `V1.8`, 2026-12-13).
   `scripts/fdroid-build-local.sh` checks both recipe copies against the pinned
   commit before invoking `fdroid build`.
   For V1.7 (code 700), `readmeta -W ignore`, `rewritemeta`, `lint -f` and

@@ -29,7 +29,7 @@ MaintainerNotes: |
   Only arm64-v8a is submitted: compiling the 32-bit variant would repeat the
   long Jitsi SDK/npm build without adding a supported rider device class.
   The commit below is the final V1.8 release commit on master
-  (004cef827ba92fd4186a61a7c4adcda3d4f53eae). The GitHub V1.8 tag used by
+  (c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4). The GitHub V1.8 tag used by
   F-Droid points at this commit. Upstream appVersionCode is 8, so the
   VercodeOperation below derives F-Droid code 800 for arm64-v8a.
   prebuild replaces ./gradlew with gradle on PATH because F-Droid removes the
@@ -38,7 +38,7 @@ MaintainerNotes: |
 Builds:
   - versionName: '1.8'
     versionCode: 800
-    commit: 004cef827ba92fd4186a61a7c4adcda3d4f53eae
+    commit: c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4
     timeout: 14400
     sudo: ./scripts/fdroid-install-deps.sh
     output: app/build/outputs/apk/release/HelmChatRisen-*-release-arm64-v8a.apk

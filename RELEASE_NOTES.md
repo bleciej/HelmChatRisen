@@ -461,7 +461,7 @@ Jitsi 13.1.1 SDK.
   two additional public server presets (`meet.in-berlin.de`, `meet.opensuse.org`).
 - **Release preparation:** documented the Google Play release workflow in
   `docs/GOOGLE_PLAY_RELEASE.md`. The F-Droid recipe is updated for `V1.8`
-  (tag `V1.8`, commit `004cef827ba92fd4186a61a7c4adcda3d4f53eae`, F-Droid version
+  (tag `V1.8`, commit `c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4`, F-Droid version
   code `800` for arm64-v8a).
 
 ### Verification
@@ -776,4 +776,4 @@ APKs are written under `app/build/outputs/apk/release/` and bundles under
 local-only and ignored by Git. Create/publish the `V1.8` tag from the final
 release commit and verify it before building published binaries from a clean
 tag. The F-Droid recipe is pinned to `V1.8` commit
-`004cef827ba92fd4186a61a7c4adcda3d4f53eae`.
+`c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4`.
