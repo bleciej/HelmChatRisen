@@ -1,0 +1,1 @@
+1.8 : APK audio uniquement plus petits (libs natives compressées, sons/backends vidéo Jitsi inutilisés supprimés), permission caméra retirée du manifeste, noms de salon aléatoires en un appui et nouveaux serveurs publics (meet.in-berlin.de, meet.opensuse.org). Toujours sur Jitsi Meet SDK 13.1.1 FLOSS compilé depuis les sources.

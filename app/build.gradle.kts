@@ -14,7 +14,7 @@ val appVersionCode = 8
 val appReleaseTag = "V$appVersionName"
 
 /** Release date published for this build (kept in sync with RELEASE_NOTES.md). */
-val appReleaseDate = "2026-12-20"
+val appReleaseDate = "2026-12-13"
 
 /** Minimum supported API level, also shown in the Application info dialog. */
 val appMinSdk = 26

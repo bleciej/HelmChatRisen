@@ -1,0 +1,1 @@
+Build de F-Droid para arm64-v8a (HelmChatRisen 1.8). Llamadas Jitsi solo audio, enrutamiento al intercom del casco y Jitsi SDK 13.1.1 libre compilado desde código fuente. El código 800 es el código ABI de F-Droid derivado del 8. APKs más pequeños, permiso de cámara eliminado, nombres de sala aleatorios y nuevos servidores.

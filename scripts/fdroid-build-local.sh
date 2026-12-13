@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Local helper for verifying the F-Droid recipe for HelmChatRisen.
-# It is not part of the recipe or the V1.7 tag; it only adjusts the local environment.
+# It is not part of the release tag; it only adjusts the local environment.
 #
 # Usage:
-#   ./scripts/fdroid-build-local.sh          # build only 700 (arm64-v8a) by default
-#   ./scripts/fdroid-build-700.sh            # shortcut for 700
-#   SKIP_NPM_CI=1 ./scripts/fdroid-build-700.sh
+#   ./scripts/fdroid-build-local.sh          # build only 800 (arm64-v8a) by default
+#   ./scripts/fdroid-build-800.sh            # shortcut for 800
+#   SKIP_NPM_CI=1 ./scripts/fdroid-build-800.sh
 set -euo pipefail
 
 readonly SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -18,8 +18,8 @@ readonly TMP_DIR="$BUILD_DIR/fdroid-tmp"
 readonly SHIM_DIR="$BUILD_DIR/gradle-shim"
 readonly CONFIG="$FDROID_DATA/config.yml"
 readonly CONFIG_BACKUP="$BUILD_DIR/fdroiddata-config.yml.backup"
-readonly RELEASE_TAG="${FDROID_RELEASE_TAG:-V1.7}"
-readonly RELEASE_COMMIT="${FDROID_RELEASE_COMMIT:-62b57523121fe33ea79c4598431c7b276bafe611}"
+readonly RELEASE_TAG="${FDROID_RELEASE_TAG:-V1.8}"
+readonly RELEASE_COMMIT="${FDROID_RELEASE_COMMIT:-004cef827ba92fd4186a61a7c4adcda3d4f53eae}"
 readonly RECIPE="$PROJECT_ROOT/fdroid/dev.communicator.helmchatrisen.yml"
 readonly FDROID_RECIPE="$FDROID_DATA/metadata/$APP_ID.yml"
 
@@ -137,8 +137,8 @@ fi
 
 versions=("$@")
 if (( ${#versions[@]} == 0 )); then
-  # F-Droid publishes only the arm64-v8a package (version code 700).
-  versions=(700)
+  # F-Droid publishes only the arm64-v8a package (version code 800).
+  versions=(800)
 fi
 
 overall=0
@@ -159,10 +159,7 @@ for version in "${versions[@]}"; do
     overall=1
   else
     echo "OK: $version"
-    grep -E 'Successfully built version' "$log" | tail -2 || true
   fi
 done
 
-echo "=== Wygenerowane APK ==="
-find "$FDROID_DATA/build/$APP_ID" -name 'HelmChatRisen-*.apk' -print 2>/dev/null || true
 exit "$overall"

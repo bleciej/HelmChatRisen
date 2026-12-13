@@ -1,0 +1,1 @@
+1.8: kleinere Audio-only-Release-APKs (komprimierte native Bibliotheken, ungenutzte Jitsi-Sounds/Video-Backends entfernt), Kamera-Berechtigung aus dem Manifest entfernt, Ein-Tipp-Zufallsraumnamen und neue öffentliche Server-Presets (meet.in-berlin.de, meet.opensuse.org). Weiterhin FLOSS Jitsi Meet SDK 13.1.1 aus Quellcode.

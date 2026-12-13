@@ -1,0 +1,1 @@
+F-Droid-Build für arm64-v8a (HelmChatRisen 1.8). Audio-only-Jitsi-Anrufe, Helm-Intercom-Routing und freies Jitsi SDK 13.1.1 aus Quellcode. Version-Code 800 ist der F-Droid-ABI-Code abgeleitet von Code 8. Kleinere APKs, Kamera-Berechtigung entfernt, Zufallsraumnamen und neue Server-Presets.

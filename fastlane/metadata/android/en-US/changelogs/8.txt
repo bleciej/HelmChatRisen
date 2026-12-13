@@ -1,0 +1,1 @@
+1.8: smaller audio-only release APKs (compressed native libs, pruned unused Jitsi sounds/video backends), camera permission removed from the merged manifest, one-tap random room names, and new public server presets (meet.in-berlin.de, meet.opensuse.org). Still on FLOSS Jitsi Meet SDK 13.1.1 built from source.
