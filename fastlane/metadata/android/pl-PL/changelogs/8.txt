@@ -1,0 +1,1 @@
+1.8: mniejsze paczki APK audio-only (skompresowane biblioteki natywne, usunięte nieużywane dźwięki Jitsi i backendy wideo), usunięte uprawnienie kamery z manifestu, losowe nazwy pokoi jednym dotknięciem oraz nowe publiczne presety serwerów (meet.in-berlin.de, meet.opensuse.org). Nadal na wolnym Jitsi Meet SDK 13.1.1 budowanym ze źródeł.

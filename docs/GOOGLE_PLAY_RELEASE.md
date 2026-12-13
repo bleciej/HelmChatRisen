@@ -1,19 +1,20 @@
 # Google Play release procedure — HelmChat Risen
 
-Checklist prepared on 2026-11-29 based on the current repository state and
-official Play Console documentation (links at the end). It applies to publishing
-**this app**, not to a generic release recipe.
+Checklist prepared on 2026-11-29 and updated for the V1.8 release metadata on
+2026-12-13, based on the current repository state and official Play Console
+documentation (links at the end). It applies to publishing **this app**, not to a
+generic release recipe.
 
 ## 0. Starting state — verify before you begin
 
 | Item                  | Value in the repository                                                                                                                                                                                  |
 |-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Application ID        | `dev.communicator.helmchatrisen` (immutable; Play does not allow changing it later)                                                                                                                      |
-| Version in source     | `appVersionName = "1.8"`, `appVersionCode = 8`, tag `V1.8`, date `2026-12-20` in [`app/build.gradle.kts`](../app/build.gradle.kts)                                                                       |
+| Version in source     | `appVersionName = "1.8"`, `appVersionCode = 8`, tag `V1.8`, date `2026-12-13` in [`app/build.gradle.kts`](../app/build.gradle.kts)                                                                       |
 | Version note          | The source metadata is already bumped to 1.8/8. Before publishing, confirm the release includes only intended changes and that the final tag/commit matches what you upload.                             |
 | SDK                   | `minSdk 26`, `targetSdk 37`, `compileSdk 37.2` — meets the Play requirement (from 2026-08-31: target ≥ API 36).                                                                                          |
 | Artifact for Play     | One signed `.aab` from `bundleRelease`. The three APKs (per-ABI + universal) are for F-Droid/sideloading.                                                                                                |
-| `versionCode` on Play | `8` for this source version (must be higher than the last uploaded Play build) — **not** `700` from the F-Droid recipe.                                                                                  |
+| `versionCode` on Play | `8` for this source version (must be higher than the last uploaded Play build) — **not** `800` from the F-Droid recipe.                                                                                  |
 | Signing               | Four Gradle properties (`releaseStoreFile`, `releaseStorePassword`, `releaseKeyAlias`, `releaseKeyPassword`) provided outside the repo. Without them the build "succeeds", but the artifact is unsigned. |
 
 ## 1. Up-front decisions in Play Console
@@ -57,12 +58,12 @@ official Play Console documentation (links at the end). It applies to publishing
    - [`RELEASE_NOTES.md`](../RELEASE_NOTES.md): heading, release matrix, new chapter
      with date and verification section, installation notes.
    - [`README.md`](../README.md): output file names in "Building".
-   - [`fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`](../fastlane/metadata/android/en-US/changelogs/7.txt):
+   - [`fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`](../fastlane/metadata/android/en-US/changelogs/8.txt):
      short change description (source for the "What's new" field, 500-character
      limit).
    - Only for a parallel F-Droid release: the recipe in [`fdroid/`](../fdroid/) (see
      [`docs/FDROID_RELEASE.md`](FDROID_RELEASE.md) for notes; commit pin,
-     `versionCode = 700`, `arm64-v8a` selection). Do not use that
+     `versionCode = 800`, `arm64-v8a` selection for V1.8). Do not use that
      code on Play.
 
 2. Check that `versionCode` is higher than on Play, commit the changes, and build
@@ -70,7 +71,7 @@ official Play Console documentation (links at the end). It applies to publishing
 
    ```bash
    git status --short
-   git log --oneline V1.7..HEAD        # check what will go into the release (adjust base tag)
+   git log --oneline V1.8..HEAD        # check what will go into the release (adjust base tag)
    git add -A && git commit -m "release: X.Y"
    git tag -a VX.Y -m "HelmChat Risen X.Y"
    git push && git push origin VX.Y
@@ -144,7 +145,7 @@ jarsigner -verify -verbose -certs \
   the AAB (R8 mapping is needed to read crashes from Android vitals) and the
   certificate fingerprint.
 - **Do not upload** `HelmChatRisen-*-release-*.apk` or the F-Droid package
-  `dev.communicator.helmchatrisen_700.apk` to Play.
+  `dev.communicator.helmchatrisen_800.apk` to Play.
 
 ## 6. Configure the listing in Play Console
 
@@ -204,7 +205,7 @@ jarsigner -verify -verbose -certs \
 | AAB built together with `assembleRelease`                          | Run `bundleRelease` as a separate command (`isBundleBuild`).                                                         |
 | Missing signing properties                                         | The build will "pass", but the AAB will be unsigned — `jarsigner -verify` must pass.                                 |
 | Stale/contradictory metadata on a release branch                   | Verify `app/build.gradle.kts`, notes, README, and changelog match the intended version, then build from a clean tag. |
-| `versionCode 700` from F-Droid                                     | Use the Gradle code on Play; 700 is only in the F-Droid recipe.                                                      |
+| `versionCode 800` from F-Droid                                     | Use the Gradle code on Play (`8` for V1.8); `800` is only in the F-Droid recipe (ABI-specific `100 * versionCode`). |
 | Local FLOSS Jitsi in `mavenLocal()`                                | Run `scripts/build-jitsi-libre-sdk.sh` first; otherwise the dependency will not resolve.                             |
 | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` and cleartext HTTP          | Have justification ready; if rejected, remove the prompt/limit HTTP instead of fighting review.                      |
 | Missing privacy policy                                             | Add it before the first submission (also required in the app).                                                       |

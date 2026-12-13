@@ -81,34 +81,35 @@ Fetch the current pages before an audit or submission: the policy and the list o
   metadata `prebuild` then replaces `./gradlew` with `gradle` because F-Droid
   strips the wrapper. The npm install needs several GiB of disk.
 - Candidate recipe: `fdroid/dev.communicator.helmchatrisen.yml` publishes only
-  `arm64-v8a` with F-Droid code 700, derived from upstream code 7 via
-  `VercodeOperation: 100 * %c`; `CurrentVersionCode: 700`,
+  `arm64-v8a` with F-Droid code 800, derived from upstream code 8 via
+  `VercodeOperation: 100 * %c`; `CurrentVersionCode: 800`,
   `UpdateCheckMode: Tags V*`. The 32-bit package was dropped because it repeats
   the long Jitsi SDK/npm build. Description and summary come from
   `fastlane/metadata/android/en-US/` - do NOT duplicate `Summary` or
   `Description` in the `.yml`, F-Droid docs say the upstream fastlane text wins
   and the metadata field would override it.
-- The `commit:` field pins the final `V1.7` commit
-  `62b57523121fe33ea79c4598431c7b276bafe611`; the local tag and the `github`
-  `V1.7` tag now match it. F-Droid builds from GitHub, whose tag is correct.
+- The `commit:` field pins the final `V1.8` commit
+  `004cef827ba92fd4186a61a7c4adcda3d4f53eae` (tag `V1.8`, 2026-12-13).
   `scripts/fdroid-build-local.sh` checks both recipe copies against the pinned
   commit before invoking `fdroid build`.
-  `readmeta -W ignore`, `rewritemeta`, `lint -f` and `build -v ...:700` passed
-  in a complete `fdroiddata` checkout with fdroidserver 2.2.1; plain `readmeta`
-  is blocked by unrelated `ac.ella.peerpop` metadata. Locally, fdroidserver
-  2.2.1 needs a temporary, restored rewrite of the `{env: ...}` values in
-  `config.yml`.
+  For V1.7 (code 700), `readmeta -W ignore`, `rewritemeta`, `lint -f` and
+  `build -v ...:700` passed in a complete `fdroiddata` checkout with fdroidserver
+  2.2.1; plain `readmeta` is blocked by unrelated `ac.ella.peerpop` metadata.
+  Locally, fdroidserver 2.2.1 needs a temporary, restored rewrite of the
+  `{env: ...}` values in `config.yml`. The V1.8 recipe (code 800) must be
+  validated the same way before claiming it passes.
 
 ### Project recipe invariants
 
 Check every one of these before changing the recipe or helpers:
 
-- Exactly one build block, one `VercodeOperation`, code `700`, and an
-  `arm64-v8a` `output` glob.
+- Exactly one build block, one `VercodeOperation`, code `800` (current, derived
+  from upstream code 8), and an `arm64-v8a` `output` glob.
 - Do not declare `Binaries` for the upstream signed APK: fdroidserver compares
   it with the source build, signature copying fails and the build is rejected.
   F-Droid signs the source-built APK itself.
-- Changelogs contain `7.txt` and `700.txt`; codes `701`/`702` and their
+- Changelogs contain `7.txt`/`700.txt` and `8.txt`/`800.txt` for every locale
+  that has fastlane metadata; obsolete ABI-specific codes `701`/`702` and their
   changelogs/helpers are gone.
 - `scripts/fdroid-install-deps.sh` installs Gradle 9.6.0 with the checksum from
   `gradle/wrapper/gradle-wrapper.properties` and exposes it as `gradle` on

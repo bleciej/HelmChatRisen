@@ -5,8 +5,8 @@
 | Version              | 1.8                              |
 | Version code         | 8                                |
 | Tag                  | `V1.8`                           |
-| Release date         | 2026-12-20                       |
-| Last updated         | 2026-12-20                       |
+| Release date         | 2026-12-13                       |
+| Last updated         | 2026-12-13                       |
 | Minimum Android      | 8.0 (API 26)                     |
 | Target / compile SDK | 37 / 37.2                        |
 | Application ID       | `dev.communicator.helmchatrisen` |
@@ -22,7 +22,7 @@ functionality and build/upgrade rules that apply to the current build.
 - [1.5 — 2026-11-17](#15--2026-11-17)
 - [1.6 — 2026-11-22](#16--2026-11-22)
 - [1.7 — 2026-11-29](#17--2026-11-29)
-- [1.8 — 2026-12-20 (current)](#18--2026-12-20-current)
+- [1.8 — 2026-12-13 (current)](#18--2026-12-13-current)
 
 ## Release matrix
 
@@ -32,7 +32,7 @@ functionality and build/upgrade rules that apply to the current build.
 | 1.5     |            5 | `V1.5` | 2026-11-17   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37              |
 | 1.6     |            6 | `V1.6` | 2026-11-22   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
 | 1.7     |            7 | `V1.7` | 2026-11-29   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
-| 1.8     |            8 | `V1.8` | 2026-12-20   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
+| 1.8     |            8 | `V1.8` | 2026-12-13   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
 
 ## 1.4 — 2026-11-14
 
@@ -435,7 +435,7 @@ source and advances the release metadata to version 1.7, code 7 and tag `V1.7`.
   routing with SDK 13.1.1 on a physical device/intercom still require a manual
   check.
 
-## 1.8 — 2026-12-20 (current)
+## 1.8 — 2026-12-13 (current)
 
 ### Summary
 
@@ -460,8 +460,9 @@ Jitsi 13.1.1 SDK.
 - **Room entry:** one-tap generation of hyphenated three-word room names and
   two additional public server presets (`meet.in-berlin.de`, `meet.opensuse.org`).
 - **Release preparation:** documented the Google Play release workflow in
-  `docs/GOOGLE_PLAY_RELEASE.md`. The F-Droid recipe remains pinned to the tagged
-  `V1.7` commit until a final `V1.8` commit is available.
+  `docs/GOOGLE_PLAY_RELEASE.md`. The F-Droid recipe is updated for `V1.8`
+  (tag `V1.8`, commit `004cef827ba92fd4186a61a7c4adcda3d4f53eae`, F-Droid version
+  code `800` for arm64-v8a).
 
 ### Verification
 
@@ -476,7 +477,7 @@ Jitsi 13.1.1 SDK.
   The arm64 APK contains exactly ten files under `assets/sounds/` and no `.wav`
   files; the SDK build script verifies the same allowlist in the published AAR.
 - Generated `BuildConfig` contains `VERSION_CODE=8`, `VERSION_NAME="1.8"`,
-  `RELEASE_TAG="V1.8"` and `RELEASE_DATE="2026-12-20"`.
+  `RELEASE_TAG="V1.8"` and `RELEASE_DATE="2026-12-13"`.
 - The rebuilt SDK published successfully; no `com/brentvatne`, `androidx/media3`
   or `ExoPlayer` classes remain in release DEX, and no `CAMERA` permission is in
   the merged/packaged manifests or `aapt dump permissions`.
@@ -750,8 +751,8 @@ recipe:
   publishable artifacts.
 - Release APKs: `HelmChatRisen-1.8-release-arm64-v8a.apk`,
   `HelmChatRisen-1.8-release-armeabi-v7a.apk` and the universal
-  `HelmChatRisen-1.8-release.apk`. F-Droid currently publishes only the arm64-v8a
-  package from the pinned 1.7 recipe until the 1.8 recipe is updated.
+  `HelmChatRisen-1.8-release.apk`. F-Droid publishes the arm64-v8a package
+  (version code `800`) from the pinned `V1.8` recipe.
 
 ## Building release artifacts
 
@@ -774,5 +775,5 @@ APKs are written under `app/build/outputs/apk/release/` and bundles under
 `app/build/outputs/bundle/release/`. Any manual copy under `app/release/` is
 local-only and ignored by Git. Create/publish the `V1.8` tag from the final
 release commit and verify it before building published binaries from a clean
-tag. The F-Droid recipe remains pinned to `V1.7` until it is intentionally
-updated for 1.8.
+tag. The F-Droid recipe is pinned to `V1.8` commit
+`004cef827ba92fd4186a61a7c4adcda3d4f53eae`.

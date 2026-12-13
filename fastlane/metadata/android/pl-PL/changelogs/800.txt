@@ -1,0 +1,1 @@
+Wydanie F-Droid dla arm64-v8a (HelmChatRisen 1.8). Rozmowy Jitsi audio-only, routing do interkomu w kasku i wolny Jitsi SDK 13.1.1 ze źródeł. Kod 800 = kod ABI F-Droid (z 8). Mniejsze APK, usunięte uprawnienie kamery, losowe nazwy pokoi i nowe presety serwerów.
