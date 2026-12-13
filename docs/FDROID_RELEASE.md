@@ -11,7 +11,7 @@ universal APKs, but the F-Droid recipe has a single build block with version cod
 
 `scripts/fdroid-build-local.sh` refuses to run unless the local `V1.8` tag and
 both the candidate recipe and the `fdroiddata` copy pin commit
-`004cef827ba92fd4186a61a7c4adcda3d4f53eae`.
+`c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4`.
 
 ## What the recipe does
 

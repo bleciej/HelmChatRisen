@@ -19,7 +19,7 @@ readonly SHIM_DIR="$BUILD_DIR/gradle-shim"
 readonly CONFIG="$FDROID_DATA/config.yml"
 readonly CONFIG_BACKUP="$BUILD_DIR/fdroiddata-config.yml.backup"
 readonly RELEASE_TAG="${FDROID_RELEASE_TAG:-V1.8}"
-readonly RELEASE_COMMIT="${FDROID_RELEASE_COMMIT:-004cef827ba92fd4186a61a7c4adcda3d4f53eae}"
+readonly RELEASE_COMMIT="${FDROID_RELEASE_COMMIT:-c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4}"
 readonly RECIPE="$PROJECT_ROOT/fdroid/dev.communicator.helmchatrisen.yml"
 readonly FDROID_RECIPE="$FDROID_DATA/metadata/$APP_ID.yml"
 
