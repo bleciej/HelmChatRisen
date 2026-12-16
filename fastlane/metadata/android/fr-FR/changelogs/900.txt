@@ -1,0 +1,1 @@
+Build F-Droid pour arm64-v8a (HelmChatRisen 1.9). Mise à niveau du Jitsi Meet SDK FLOSS compilé depuis les sources de 13.1.1 vers 13.4.0 (mode faible bande passante, ICE restart/reprise réseau). Intercom audio uniquement et routage casque inchangés. Le code 900 est le code ABI F-Droid dérivé du code 9.

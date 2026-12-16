@@ -1,0 +1,1 @@
+Build de F-Droid para arm64-v8a (HelmChatRisen 1.9). Actualiza el Jitsi Meet SDK FLOSS compilado desde código fuente de 13.1.1 a 13.4.0 (modo de bajo ancho de banda, ICE restart/recuperación de red). El intercomunicador solo audio y el enrutamiento al casco no cambian. El código 900 es el código ABI de F-Droid derivado del 9.

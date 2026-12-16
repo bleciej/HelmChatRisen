@@ -14,7 +14,7 @@ rooms are remembered, and an invite can be shared as a plain browser link.
 The app offers 30 languages, per-app language selection on Android 13+, and an
 adaptive layout for phones, tablets and foldables.
 
-This build uses Jitsi Meet SDK 13.1.1 compiled from source with LIBRE_BUILD=true.
+This build uses Jitsi Meet SDK 13.4.0 compiled from source with LIBRE_BUILD=true.
 No prebuilt Jitsi AAR is consumed, and the release dependency graph contains no
 Play Services, Firebase, analytics or install-referrer libraries. The Jitsi JS
 bundle is patched at build time to shorten the conference reload countdown to

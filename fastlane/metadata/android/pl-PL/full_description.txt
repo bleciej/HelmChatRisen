@@ -17,7 +17,7 @@ zaproszenie można udostępnić jako zwykły link do przeglądarki. Aplikacja of
 30 języków, wybór języka aplikacji na Androidzie 13+ oraz adaptacyjny układ dla
 telefonów, tabletów i składanych urządzeń.
 
-To wydanie używa Jitsi Meet SDK 13.1.1 skompilowanego ze źródeł z flagą
+To wydanie używa Jitsi Meet SDK 13.4.0 skompilowanego ze źródeł z flagą
 LIBRE_BUILD=true. Nie jest używany żaden prekompilowany plik AAR Jitsi, a graf
 zależności wydania nie zawiera bibliotek Play Services, Firebase, analityki ani
 install-referrer. Pakiet JS Jitsi jest łatany podczas budowania, aby skrócić

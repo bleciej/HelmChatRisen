@@ -60,9 +60,9 @@ Fetch the current pages before an audit or submission: the policy and the list o
 ## Project notes (HelmChatRisen)
 
 - Already OK: MIT license with LICENSE at the root, public GitHub source, static version values, committed Gradle wrapper, no app-level ads/Firebase/Play Services, self-hostable Jitsi servers.
-- Jitsi Meet SDK **13.1.1** is built from source with `LIBRE_BUILD=true` by
-  `scripts/build-jitsi-libre-sdk.sh` (pinned `mobile-sdk-13.1.1` commit
-  `1a308a6873098c038cf264f3d8f5378bb975601b`). No AAR is committed and no
+- Jitsi Meet SDK **13.4.0** is built from source with `LIBRE_BUILD=true` by
+  `scripts/build-jitsi-libre-sdk.sh` (pinned `mobile-sdk-13.4.0` commit
+  `9bec5fda123c6b6fa7da972131e08a39e180365d`). No AAR is committed and no
   remote Jitsi Maven repository is declared: `settings.gradle.kts` puts
   `mavenLocal()` first, ahead of Google Maven and Maven Central.
 - The blockers from the old prebuilt AAR are gone. A checked

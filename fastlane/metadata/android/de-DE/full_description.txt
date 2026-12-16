@@ -18,7 +18,7 @@ werden gemerkt, und eine Einladung kann als normaler Browser-Link geteilt
 werden. Die App bietet 30 Sprachen, App-spezifische Sprachauswahl unter
 Android 13+ sowie ein adaptives Layout für Telefone, Tablets und Foldables.
 
-Dieser Build verwendet Jitsi Meet SDK 13.1.1, aus dem Quellcode mit
+Dieser Build verwendet Jitsi Meet SDK 13.4.0, aus dem Quellcode mit
 LIBRE_BUILD=true kompiliert. Es wird kein vorgefertigtes Jitsi-AAR verwendet,
 und der Release-Abhängigkeitsgraph enthält keine Play-Services-, Firebase-,
 Analyse- oder Install-Referrer-Bibliotheken. Das Jitsi-JS-Bundle wird beim

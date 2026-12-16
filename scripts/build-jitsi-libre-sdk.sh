@@ -11,10 +11,10 @@ set -euo pipefail
 
 readonly PROJECT_ROOT="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly JITSI_REPO="https://github.com/jitsi/jitsi-meet.git"
-readonly JITSI_TAG="mobile-sdk-13.1.1"
+readonly JITSI_TAG="mobile-sdk-13.4.0"
 # Pin the tag to an immutable commit so F-Droid and local builds use identical inputs.
-readonly JITSI_TAG_COMMIT="1a308a6873098c038cf264f3d8f5378bb975601b"
-readonly SDK_VERSION="13.1.1"
+readonly JITSI_TAG_COMMIT="9bec5fda123c6b6fa7da972131e08a39e180365d"
+readonly SDK_VERSION="13.4.0"
 # Keep the checkout on disk: node_modules alone is several GiB and /tmp is often tmpfs.
 readonly WORK_DIR="${JITSI_SOURCE_DIR:-$PROJECT_ROOT/build/helmchat-jitsi-sdk}"
 readonly LOCAL_MAVEN_REPO="${LOCAL_MAVEN_REPO:-$HOME/.m2/repository}"

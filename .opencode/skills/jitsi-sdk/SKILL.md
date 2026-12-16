@@ -40,12 +40,12 @@ version in the project's version catalog (`gradle/libs.versions.toml`, artifact
 
 ## Version-specific notes (HelmChatRisen)
 
-- This project pins the FLOSS source build of **13.1.1** from
+- This project pins the FLOSS source build of **13.4.0** from
   `scripts/build-jitsi-libre-sdk.sh` (`LIBRE_BUILD=true`), not a prebuilt AAR.
-  Keep the audio-only path: 13.1.1 still has
-  `JitsiMeetConferenceOptions.Builder.setAudioOnly()`; 13.2.0+ renamed it to
-  `setLowBandwidthMode()`, so an SDK bump needs a source change.
-- 13.1.1 starts the bridgeless ReactHost from `JitsiInitializer` (an
+  Keep the audio-only/low-bandwidth path: 13.4.0 uses
+  `JitsiMeetConferenceOptions.Builder.setLowBandwidthMode(true)` (the older
+  `setAudioOnly()` name was removed in 13.2.0+).
+- 13.4.0 still starts the bridgeless ReactHost from `JitsiInitializer` (an
   `androidx.startup` provider) during Application startup, before any app code.
   The host theme MUST descend from `Theme.AppCompat` or React Native aborts with
   "The style on this component requires your app theme to be Theme.AppCompat".
@@ -54,5 +54,5 @@ version in the project's version catalog (`gradle/libs.versions.toml`, artifact
 - `JitsiMeetActivityDelegate.onHostResume()` is null-guarded while the host is
   not started, so forwarding it from both the Activity and a Compose-hosted
   `JitsiMeetView` is safe, but keep only the calls the lifecycle actually needs.
-- `JitsiMeet.setDefaultConferenceOptions()` in 13.1.1 only stores a field; it
-  does not start React Native. Startup work happens in `ReactHostHolder`.
+- `JitsiMeet.setDefaultConferenceOptions()` only stores a field; it does not
+  start React Native. Startup work happens in `ReactHostHolder`.

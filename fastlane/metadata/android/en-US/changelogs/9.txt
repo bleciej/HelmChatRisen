@@ -1,0 +1,1 @@
+1.9: upgraded the source-built FLOSS Jitsi Meet SDK from 13.1.1 to 13.4.0 (low-bandwidth mode API, ICE restart/network-change recovery improvements). Audio-only intercom behavior unchanged.

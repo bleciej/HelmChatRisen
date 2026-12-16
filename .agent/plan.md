@@ -1538,3 +1538,12 @@ HelmChatReborn is an Android voice communication (audio call) application tailor
   - `meet.jit.si` is no longer offered in the server picker but still works as a custom server
   - `assembleDebug`, `testDebugUnitTest` and `lintDebug` pass
   - Manual: on a device with a moderator-gated server, join a non-existent room, confirm the in-call host card, start the room in the browser and verify the automatic join
+
+### Task_125_DisableBaselineProfilePackaging: Fix release APK install failure (INSTALL_BASELINE_PROFILE_FAILED).
+- **Status:** COMPLETED (build and unit tests verified; x86_64 emulator install not reproduced in this environment)
+- **Updates:** Release APKs contained dependency-merged AOT baseline profiles (`assets/dexopt/baseline.prof` / `baseline.profm`) from AndroidX/Compose dependencies. Installing the universal release APK on an x86_64 target failed with `INSTALL_BASELINE_PROFILE_FAILED` (primary ABI `x86_64`). Disabled ArtProfile packaging tasks (`*ArtProfile` / `*ArtProfileWildcards`) in `app/build.gradle.kts` so APKs/AABs no longer package those profiles. This trades a small startup-dexopt benefit for installability; acceptable for an audio-first app.
+- **Verification:** `./gradlew :app:clean :app:assembleRelease` — BUILD SUCCESSFUL (`compileReleaseArtProfile` SKIPPED; rebuilt release APK confirmed to contain no `baseline.prof`/`baseline.profm`). `./gradlew testDebugUnitTest` — BUILD SUCCESSFUL.
+- **Acceptance Criteria:**
+  - Release APK/AAB builds no longer package `assets/dexopt/baseline.prof` / `baseline.profm`
+  - `assembleRelease` and `testDebugUnitTest` pass
+  - Manual: install the rebuilt release APK on the previously failing x86_64 target and confirm installation succeeds

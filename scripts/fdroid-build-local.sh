@@ -3,9 +3,9 @@
 # It is not part of the release tag; it only adjusts the local environment.
 #
 # Usage:
-#   ./scripts/fdroid-build-local.sh          # build only 800 (arm64-v8a) by default
-#   ./scripts/fdroid-build-800.sh            # shortcut for 800
-#   SKIP_NPM_CI=1 ./scripts/fdroid-build-800.sh
+#   ./scripts/fdroid-build-local.sh          # build only 900 (arm64-v8a) by default
+#   ./scripts/fdroid-build-900.sh            # shortcut for 900
+#   SKIP_NPM_CI=1 ./scripts/fdroid-build-900.sh
 set -euo pipefail
 
 readonly SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -18,8 +18,9 @@ readonly TMP_DIR="$BUILD_DIR/fdroid-tmp"
 readonly SHIM_DIR="$BUILD_DIR/gradle-shim"
 readonly CONFIG="$FDROID_DATA/config.yml"
 readonly CONFIG_BACKUP="$BUILD_DIR/fdroiddata-config.yml.backup"
-readonly RELEASE_TAG="${FDROID_RELEASE_TAG:-V1.8}"
-readonly RELEASE_COMMIT="${FDROID_RELEASE_COMMIT:-c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4}"
+readonly RELEASE_TAG="${FDROID_RELEASE_TAG:-V1.9}"
+# TODO: replace with the final V1.9 release commit hash.
+readonly RELEASE_COMMIT="${FDROID_RELEASE_COMMIT:-0000000000000000000000000000000000000000}"
 readonly RECIPE="$PROJECT_ROOT/fdroid/dev.communicator.helmchatrisen.yml"
 readonly FDROID_RECIPE="$FDROID_DATA/metadata/$APP_ID.yml"
 
@@ -137,8 +138,8 @@ fi
 
 versions=("$@")
 if (( ${#versions[@]} == 0 )); then
-  # F-Droid publishes only the arm64-v8a package (version code 800).
-  versions=(800)
+  # F-Droid publishes only the arm64-v8a package (version code 900).
+  versions=(900)
 fi
 
 overall=0

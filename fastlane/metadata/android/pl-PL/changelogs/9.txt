@@ -1,0 +1,1 @@
+1.9: aktualizacja budowanego ze źródeł wolnego Jitsi Meet SDK z 13.1.1 do 13.4.0 (API trybu low-bandwidth, poprawy ICE restart/odzyskiwania po zmianie sieci). Działanie interkomu audio-only bez zmian.

@@ -2,19 +2,20 @@
 
 |                      |                                  |
 |----------------------|----------------------------------|
-| Version              | 1.8                              |
-| Version code         | 8                                |
-| Tag                  | `V1.8`                           |
-| Release date         | 2026-12-13                       |
-| Last updated         | 2026-12-13                       |
+| Version              | 1.9                              |
+| Version code         | 9                                |
+| Tag                  | `V1.9` (planned, not created yet) |
+| Release date         | 2027-01-03                       |
+| Last updated         | 2027-01-03                       |
 | Minimum Android      | 8.0 (API 26)                     |
 | Target / compile SDK | 37 / 37.2                        |
 | Application ID       | `dev.communicator.helmchatrisen` |
 
-Release history in chronological order (oldest first). The current release is
-**1.8** with version code 8 and tag `V1.8`; create the tag from the final release
-commit before publishing. The shared sections at the end describe the
-functionality and build/upgrade rules that apply to the current build.
+Release history in chronological order (oldest first). The current release line
+is **1.9** (RC, version code 9). Tag `V1.9` is planned but has **not** been
+created yet; create it from the final release commit before publishing. The
+shared sections at the end describe the functionality and build/upgrade rules
+that apply to the current build.
 
 ## Release history
 
@@ -22,17 +23,19 @@ functionality and build/upgrade rules that apply to the current build.
 - [1.5 — 2026-11-17](#15--2026-11-17)
 - [1.6 — 2026-11-22](#16--2026-11-22)
 - [1.7 — 2026-11-29](#17--2026-11-29)
-- [1.8 — 2026-12-13 (current)](#18--2026-12-13-current)
+- [1.8 — 2026-12-13](#18--2026-12-13)
+- [1.9 — 2027-01-03 (current RC, tag not created)](#19--2027-01-03-current-rc-tag-not-created)
 
 ## Release matrix
 
-| Release | Version code | Tag    | Release date | Application ID                   | Minimum Android | Target / compile SDK |
-|---------|-------------:|--------|--------------|----------------------------------|-----------------|----------------------|
-| 1.4     |            4 | `V1.4` | 2026-11-14   | `com.example.helmChatRisen`      | 7.0 (API 24)    | 37 / 37              |
-| 1.5     |            5 | `V1.5` | 2026-11-17   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37              |
-| 1.6     |            6 | `V1.6` | 2026-11-22   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
-| 1.7     |            7 | `V1.7` | 2026-11-29   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
-| 1.8     |            8 | `V1.8` | 2026-12-13   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
+| Release | Version code | Tag                           | Release date | Application ID                   | Minimum Android | Target / compile SDK |
+|---------|-------------:|-------------------------------|--------------|----------------------------------|-----------------|----------------------|
+| 1.4     |            4 | `V1.4`                        | 2026-11-14   | `com.example.helmChatRisen`      | 7.0 (API 24)    | 37 / 37              |
+| 1.5     |            5 | `V1.5`                        | 2026-11-17   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37              |
+| 1.6     |            6 | `V1.6`                        | 2026-11-22   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
+| 1.7     |            7 | `V1.7`                        | 2026-11-29   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
+| 1.8     |            8 | `V1.8`                        | 2026-12-13   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
+| 1.9     |            9 | `V1.9` (planned, not created) | 2027-01-03   | `dev.communicator.helmchatrisen` | 8.0 (API 26)    | 37 / 37.2            |
 
 ## 1.4 — 2026-11-14
 
@@ -435,7 +438,7 @@ source and advances the release metadata to version 1.7, code 7 and tag `V1.7`.
   routing with SDK 13.1.1 on a physical device/intercom still require a manual
   check.
 
-## 1.8 — 2026-12-13 (current)
+## 1.8 — 2026-12-13
 
 ### Summary
 
@@ -484,9 +487,61 @@ Jitsi 13.1.1 SDK.
 - Manual checks still pending: physical helmet/Bluetooth routing, camera
   permission prompt absence on device, and an audio call with the pruned SDK.
 
+## 1.9 — 2027-01-03 (current RC, tag not created)
+
+### Summary
+
+Maintenance release focused on upgrading the embedded FLOSS Jitsi Meet SDK from
+13.1.1 to 13.4.0 while keeping the audio-only intercom behavior unchanged.
+
+### Highlights
+
+- **Jitsi Meet SDK 13.4.0 (source-built, FLOSS):** `gradle/libs.versions.toml`
+  pins `org.jitsi.react:jitsi-meet-sdk:13.4.0` and
+  `scripts/build-jitsi-libre-sdk.sh` builds the pinned `mobile-sdk-13.4.0`
+  commit (`9bec5fda123c6b6fa7da972131e08a39e180365d`) with `LIBRE_BUILD=true`.
+- **Low-bandwidth mode API:** updated `JitsiCallManager` to use
+  `setLowBandwidthMode(true)` (the `setAudioOnly()` builder method was removed
+  in Jitsi 13.2.0+). Audio-only/low-bandwidth behavior remains enabled.
+- **SDK-side network recovery changes:** 13.4.0 includes upstream ICE restart on
+  network change and Android `CHANGE_NETWORK_STATE` permission for WebRTC
+  network monitoring; these may improve call recovery after mobile network
+  changes, but require physical-device verification.
+- **Release metadata:** `appVersionName = "1.9"`, `appVersionCode = 9`,
+  `appReleaseTag = "V1.9"` and `appReleaseDate = "2027-01-03"`.
+
+### Changes
+
+- **Release APK install fix (baseline profiles):** disabled dependency-shipped
+  AOT baseline-profile packaging tasks (`*ArtProfile` / `*ArtProfileWildcards`)
+  in [app/build.gradle.kts](../app/build.gradle.kts). Merged AndroidX/Compose
+  baseline profiles could cause `INSTALL_BASELINE_PROFILE_FAILED` on some
+  targets (notably x86_64 emulators) when installing release APKs. Rebuilt
+  release APKs/AABs no longer contain `assets/dexopt/baseline.prof` /
+  `baseline.profm`.
+
+### Verification
+
+- `scripts/build-jitsi-libre-sdk.sh` built and published the FLOSS Jitsi 13.4.0
+  SDK to `mavenLocal()` (POM non-FLOSS check passed; pruned sound-asset check
+  passed).
+- `./gradlew :app:testDebugUnitTest --console=plain` — BUILD SUCCESSFUL.
+- `./gradlew :app:assembleDebug --console=plain` — BUILD SUCCESSFUL; the
+  `patchDebugJitsiReconnect` task patched `index.android.bundle` for the 13.4.0
+  SDK.
+- `./gradlew :app:lintDebug --console=plain` — BUILD SUCCESSFUL.
+- `./gradlew :app:clean :app:assembleRelease` — BUILD SUCCESSFUL (release
+  rebuild after disabling ArtProfile packaging; rebuilt APK confirmed to contain
+  no `assets/dexopt/baseline.prof` / `baseline.profm`).
+- `./gradlew testDebugUnitTest` — BUILD SUCCESSFUL (after the baseline-profile
+  packaging fix).
+- Manual device checks are still required for audio routing, ICE
+  restart/network-change recovery, reconnect behavior and helmet intercom
+  routing.
+
 ## Current feature baseline
 
-The following capabilities are carried forward into the current 1.8 build.
+The following capabilities are carried forward into the current 1.9 build.
 
 - **Audio-only group calls:** any Jitsi server, with video disabled, car-mode
   defaults, Opus capped at 24 kbps, and forced WebRTC noise suppression, echo
@@ -539,9 +594,9 @@ The following capabilities are carried forward into the current 1.8 build.
   present the release tasks succeed but produce **unsigned, unverifiable**
   artifacts that must not be published. The final 1.7 artifacts were built with
   a local `keystore.jks` (PKCS#12) and verified with `apksigner`.
-- Deterministic output names: `HelmChatRisen-1.8-release-<abi>.apk`,
-  `HelmChatRisen-1.8-release.apk` (universal) and
-  `HelmChatRisen-1.8-release.aab`.
+- Deterministic output names: `HelmChatRisen-1.9-release-<abi>.apk`,
+  `HelmChatRisen-1.9-release.apk` (universal) and
+  `HelmChatRisen-1.9-release.aab`.
 - The build patches the merged Jitsi JS bundle to shorten the conference reload
   countdown to ~5 s; its pattern ignores minified identifier names and fails
   loudly if that JS logic changes in a future SDK upgrade.
@@ -693,12 +748,12 @@ recipe:
 - **Manual verification pending:** watch the label advance during a live call,
   including across a reconnect.
 
-## Known limitations (current 1.8 build)
+## Known limitations (current 1.9 build)
 
 - Physical verification of Bluetooth helmet intercom routing remains
   environment-dependent. The recent fixes still need a retest on the Samsung
   Galaxy S25 with the actual helmet intercom; available logs were captured with
-  `Redmi Buds 5 Pro (Bartosz)`.
+  `Redmi Buds 5 Pro`.
 - The one-shot communication-mode fix has now been exercised on the Samsung
   Galaxy S25 with TuneIn already running: the 1.7 focus request made the radio
   duck to 25 % volume on `2026-11-23` rather than pause it. Audible
@@ -743,22 +798,24 @@ recipe:
   upgrade.
 - **1.7 → 1.8:** the application ID and stored user data are unchanged; this is
   a normal in-place upgrade with a smaller audio-only source-built SDK.
+- **1.8 → 1.9:** the application ID and stored user data are unchanged; this is
+  a normal in-place upgrade with the same audio-only source-built SDK.
 - App label: `HelmChat Risen`; in-app title: `HelmChat - Risen`.
 - Release signing configuration is required for installable/publishable release
   artifacts: all four Gradle properties must be present, otherwise the build
   emits unsigned APKs/AABs. Debug builds work without it. Configure the keystore
   in `~/.gradle/gradle.properties` (outside the repository) before building
   publishable artifacts.
-- Release APKs: `HelmChatRisen-1.8-release-arm64-v8a.apk`,
-  `HelmChatRisen-1.8-release-armeabi-v7a.apk` and the universal
-  `HelmChatRisen-1.8-release.apk`. F-Droid publishes the arm64-v8a package
-  (version code `800`) from the pinned `V1.8` recipe.
+- Release APKs: `HelmChatRisen-1.9-release-arm64-v8a.apk`,
+  `HelmChatRisen-1.9-release-armeabi-v7a.apk` and the universal
+  `HelmChatRisen-1.9-release.apk`. F-Droid publishes the arm64-v8a package
+  (version code `900`) from the pinned `V1.9` recipe.
 
 ## Building release artifacts
 
 ```bash
-# After committing the release tree and creating the annotated V1.8 tag:
-git checkout tags/V1.8
+# After committing the release tree and creating the annotated V1.9 tag:
+git checkout tags/V1.9
 
 # Provide releaseStoreFile, releaseStorePassword, releaseKeyAlias and
 # releaseKeyPassword via ~/.gradle/gradle.properties or -P before building.
@@ -768,12 +825,12 @@ git checkout tags/V1.8
 
 # Confirm every APK is signed before publishing.
 apksigner verify --print-certs \
-  app/build/outputs/apk/release/HelmChatRisen-1.8-release-arm64-v8a.apk
+  app/build/outputs/apk/release/HelmChatRisen-1.9-release-arm64-v8a.apk
 ```
 
 APKs are written under `app/build/outputs/apk/release/` and bundles under
 `app/build/outputs/bundle/release/`. Any manual copy under `app/release/` is
-local-only and ignored by Git. Create/publish the `V1.8` tag from the final
+local-only and ignored by Git. Create/publish the `V1.9` tag from the final
 release commit and verify it before building published binaries from a clean
-tag. The F-Droid recipe is pinned to `V1.8` commit
-`c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4`.
+tag. The F-Droid recipe must be pinned to the final `V1.9` commit before the
+fdroiddata merge request is opened.

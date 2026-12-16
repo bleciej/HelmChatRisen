@@ -1,0 +1,1 @@
+1.9: aggiornamento del Jitsi Meet SDK FLOSS compilato dal sorgente da 13.1.1 a 13.4.0 (API modalità low-bandwidth, miglioramenti ICE restart/ripristino dopo cambio rete). L'interfono solo audio resta invariato.

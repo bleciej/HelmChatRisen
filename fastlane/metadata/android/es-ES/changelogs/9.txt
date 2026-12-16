@@ -1,0 +1,1 @@
+1.9: actualización del Jitsi Meet SDK FLOSS compilado desde código fuente de 13.1.1 a 13.4.0 (API de modo de bajo ancho de banda, mejoras de ICE restart/recuperación ante cambio de red). El intercomunicador solo audio sigue igual.

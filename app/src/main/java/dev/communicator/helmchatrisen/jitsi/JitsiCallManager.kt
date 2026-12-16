@@ -300,8 +300,8 @@ class JitsiCallManager {
 
     /**
      * Incremented when the app must replace the embedded view to force a real rejoin. The Compose
-     * host uses this value as an `AndroidView` key; Jitsi 13.1.1 otherwise treats a reload with the
-     * same room URL as a no-op.
+     * host uses this value as an `AndroidView` key; the pinned Jitsi SDK otherwise treats a reload
+     * with the same room URL as a no-op.
      */
     private val _viewRecreationToken = MutableStateFlow(value = 0)
     /** Token identifying the current embedded Jitsi view instance. */
@@ -927,7 +927,7 @@ class JitsiCallManager {
 
         val configuredBuilder = builder
             .setServerURL(url)
-            .setAudioOnly(true)
+            .setLowBandwidthMode(true)
             .setVideoMuted(true)
             // Low-bandwidth / car mode: never receive remote video and skip prejoin/welcome.
             .setConfigOverride("startLastN", 0)
@@ -1150,12 +1150,12 @@ class JitsiCallManager {
     /**
      * Replaces the embedded Jitsi view so the SDK cannot treat the recovery as a no-op reload.
      *
-     * Jitsi 13.1.1's `reloadNow()` navigates with the same room URL and returns early while the
-     * conference object still exists, so a dropped call can wait forever behind the app's overlay.
-     * Requesting a new `AndroidView` makes the SDK build a fresh conference. The call timer, room
-     * and "has connected" history survive this replacement. The view epoch is advanced first so
-     * callbacks already queued by the old view are ignored. This may be repeated indefinitely while
-     * the rider keeps the call screen open.
+     * The pinned Jitsi SDK's `reloadNow()` navigates with the same room URL and returns early
+     * while the conference object still exists, so a dropped call can wait forever behind the
+     * app's overlay. Requesting a new `AndroidView` makes the SDK build a fresh conference. The
+     * call timer, room and "has connected" history survive this replacement. The view epoch is
+     * advanced first so callbacks already queued by the old view are ignored. This may be repeated
+     * indefinitely while the rider keeps the call screen open.
      *
      * @param roomName the room whose watchdog expired.
      * @return `true` when a fresh view was requested; `false` when the call is no longer eligible.

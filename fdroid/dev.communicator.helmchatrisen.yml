@@ -1,7 +1,7 @@
-# Proposed fdroiddata metadata for HelmChatRisen 1.8 (release tag V1.8).
+# Proposed fdroiddata metadata for HelmChatRisen 1.9 (release tag V1.9).
 # Copy this file to fdroiddata/metadata/dev.communicator.helmchatrisen.yml
 # before opening the inclusion merge request. See docs/FDROID_RELEASE.md in this repo.
-# F-Droid publishes only the arm64-v8a package (version code 800).
+# F-Droid publishes only the arm64-v8a package (version code 900).
 
 Categories:
   - Connectivity
@@ -17,7 +17,7 @@ RepoType: git
 Repo: https://github.com/bleciej/HelmChatRisen
 
 MaintainerNotes: |
-  The Jitsi Meet SDK is built from source with LIBRE_BUILD=true before the app
+  The Jitsi Meet SDK 13.4.0 is built from source with LIBRE_BUILD=true before the app
   build; no prebuilt Jitsi AAR is consumed. Node.js 24.22.3 is downloaded with a
   pinned SHA-256 because the buildserver base image does not ship Node 24.
   Two JDKs are needed: 17 for Jitsi's Gradle toolchain and 21 for the app's
@@ -28,16 +28,17 @@ MaintainerNotes: |
   needs several GiB of disk.
   Only arm64-v8a is submitted: compiling the 32-bit variant would repeat the
   long Jitsi SDK/npm build without adding a supported rider device class.
-  The commit below is the final V1.8 release commit on master
-  (c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4). The GitHub V1.8 tag used by
-  F-Droid points at this commit. Upstream appVersionCode is 8, so the
-  VercodeOperation below derives F-Droid code 800 for arm64-v8a.
+  The commit below must be updated to the final V1.9 release commit on master
+  before opening the fdroiddata merge request. The GitHub V1.9 tag used by
+  F-Droid must point at that commit. Upstream appVersionCode is 9, so the
+  VercodeOperation below derives F-Droid code 900 for arm64-v8a.
   prebuild replaces ./gradlew with gradle on PATH because F-Droid removes the
   Gradle wrapper from the source archive.
 
 Builds:
-  - versionName: '1.8'
-    versionCode: 800
+  - versionName: '1.9'
+    versionCode: 900
+    # TODO: replace with the final V1.9 release commit hash before opening the fdroiddata MR.
     commit: c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4
     timeout: 14400
     sudo: ./scripts/fdroid-install-deps.sh
@@ -52,5 +53,5 @@ UpdateCheckMode: Tags V*
 UpdateCheckData: 'app/build.gradle.kts|val appVersionCode\s*=\s*(\d+)||val appVersionName\s*=\s*"([^"]+)"'
 VercodeOperation:
   - 100 * %c
-CurrentVersion: '1.8'
-CurrentVersionCode: 800
+CurrentVersion: '1.9'
+CurrentVersionCode: 900

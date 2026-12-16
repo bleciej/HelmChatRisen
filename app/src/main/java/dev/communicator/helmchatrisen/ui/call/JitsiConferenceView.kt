@@ -66,7 +66,7 @@ fun JitsiConferenceView(
             factory = { viewContext ->
                 val hostActivity = viewContext.findActivity() ?: activity
                 JitsiMeetView(hostActivity).also { view ->
-                    // SDK 13.1.1 starts ReactHost at app startup, but the delegate still needs the
+                    // The pinned Jitsi SDK starts ReactHost at app startup, but the delegate still needs the
                     // resume event so a view created later by Compose attaches to the Activity.
                     JitsiMeetActivityDelegate.onHostResume(hostActivity)
                     applyInteractivity(view, interactive)

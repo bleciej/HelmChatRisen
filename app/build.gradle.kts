@@ -5,16 +5,16 @@ plugins {
 }
 
 /** Version name shared by the artifact names and the in-app Application info dialog. */
-val appVersionName = "1.8"
+val appVersionName = "1.9"
 
-/** Version code for the 1.8 release line. */
-val appVersionCode = 8
+/** Version code for the 1.9 release line. */
+val appVersionCode = 9
 
 /** Release tag published for this build (kept in sync with RELEASE_NOTES.md). */
 val appReleaseTag = "V$appVersionName"
 
 /** Release date published for this build (kept in sync with RELEASE_NOTES.md). */
-val appReleaseDate = "2026-12-13"
+val appReleaseDate = "2027-01-03"
 
 /** Minimum supported API level, also shown in the Application info dialog. */
 val appMinSdk = 26
@@ -180,6 +180,15 @@ base {
  * The pattern matches the surrounding structure instead of minified identifier names, so an SDK
  * upgrade only needs a new pattern when the JS logic itself changes.
  */
+// Dependency-shipped AOT baseline profiles (Compose/AndroidX) make release installs fail on some
+// targets (notably x86_64 emulators) with INSTALL_BASELINE_PROFILE_FAILED. The app is audio-first
+// and not startup-latency-critical, so skip packaging them.
+tasks.configureEach {
+    if (name.endsWith("ArtProfile") || name.endsWith("ArtProfileWildcards")) {
+        enabled = false
+    }
+}
+
 androidComponents {
     onVariants { variant ->
         // Give release APKs the requested names, including the ABI for split outputs.
@@ -249,7 +258,7 @@ androidComponents {
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
-    // AppCompat theme parent is required by Jitsi 13.1.1's bridgeless ReactHost.
+    // AppCompat theme parent is required by the pinned Jitsi SDK's bridgeless ReactHost.
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.compose.adaptive)
     implementation(libs.androidx.compose.adaptive.layout)

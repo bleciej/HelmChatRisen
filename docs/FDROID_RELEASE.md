@@ -1,17 +1,16 @@
 # F-Droid recipe (proposal)
 
 [`dev.communicator.helmchatrisen.yml`](../fdroid/dev.communicator.helmchatrisen.yml) is a
-**proposed** `fdroiddata` metadata file for HelmChatRisen 1.8 (tag `V1.8`). It is kept in this
+**proposed** `fdroiddata` metadata file for HelmChatRisen 1.9 (tag `V1.9`). It is kept in this
 repository so the build can be reviewed together with the source; it is not a
 substitute for the authoritative metadata in `fdroiddata/metadata/`.
 
 Only the `arm64-v8a` APK is submitted to F-Droid. Upstream still builds 32-bit and
 universal APKs, but the F-Droid recipe has a single build block with version code
-`800`; the 32-bit package is deliberately not published.
+`900`; the 32-bit package is deliberately not published.
 
-`scripts/fdroid-build-local.sh` refuses to run unless the local `V1.8` tag and
-both the candidate recipe and the `fdroiddata` copy pin commit
-`c8d14ccbd22e2aa217ff4d7bc0ef9316197c4be4`.
+Before opening the fdroiddata merge request, update the recipe commit to the final
+`V1.9` release commit and confirm the local `V1.9` tag points at the same commit.
 
 ## What the recipe does
 
@@ -21,15 +20,15 @@ both the candidate recipe and the `fdroiddata` copy pin commit
    The script links that distribution to `/usr/local/bin/gradle`.
 2. `prebuild` rewrites `app/build.gradle.kts` so the version code comes from
    F-Droid's `$$VERCODE$$`. This keeps the APK version code in sync with the
-   metadata's `VercodeOperation` value (800 for `arm64-v8a`, derived from upstream
-   code 8) without changing the public source. It also replaces `./gradlew` with
+   metadata's `VercodeOperation` value (900 for `arm64-v8a`, derived from upstream
+   code 9) without changing the public source. It also replaces `./gradlew` with
    `gradle`, because F-Droid removes the wrapper and the pinned Gradle is on
    `PATH` after the `sudo` step.
 3. `build` runs [`scripts/fdroid-build.sh`](../scripts/fdroid-build.sh), which:
    - downloads Node.js 24.22.3 from nodejs.org and verifies its SHA-256
      (the F-Droid base image does not provide Node 24),
    - calls `scripts/build-jitsi-libre-sdk.sh` to build and publish Jitsi Meet
-     SDK 13.1.1 from the pinned `mobile-sdk-13.1.1` commit with
+     SDK 13.4.0 from the pinned `mobile-sdk-13.4.0` commit with
      `LIBRE_BUILD=true`,
    - assembles the release APKs against that local SDK.
 4. `output` selects the `arm64-v8a` APK from the release outputs of

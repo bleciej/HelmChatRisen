@@ -17,7 +17,7 @@ compartirse como un simple enlace del navegador. La aplicación ofrece 30
 idiomas, selección de idioma por aplicación en Android 13+ y un diseño adaptable
 para teléfonos, tabletas y plegables.
 
-Esta versión usa Jitsi Meet SDK 13.1.1 compilado desde el código fuente con
+Esta versión usa Jitsi Meet SDK 13.4.0 compilado desde el código fuente con
 LIBRE_BUILD=true. No se utiliza ningún AAR precompilado de Jitsi y el grafo de
 dependencias de la versión no contiene bibliotecas de Play Services, Firebase,
 analítica ni install-referrer. El paquete JS de Jitsi se parchea durante la

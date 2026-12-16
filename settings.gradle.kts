@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         // The libre Jitsi SDK is built from source by scripts/build-jitsi-libre-sdk.sh.
-        // Keep this first so a locally published 13.1.1 cannot be shadowed by a remote AAR.
+        // Keep this first so a locally published Jitsi SDK cannot be shadowed by a remote AAR.
         mavenLocal()
         google()
         mavenCentral()

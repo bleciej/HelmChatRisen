@@ -1,0 +1,1 @@
+Wydanie F-Droid dla arm64-v8a (HelmChatRisen 1.9). Aktualizacja wolnego Jitsi Meet SDK ze źródeł z 13.1.1 do 13.4.0 (tryb low-bandwidth, ICE restart/odzyskiwanie po zmianie sieci). Interkom audio-only i routing do kasku bez zmian. Kod 900 = kod ABI F-Droid (z 9).

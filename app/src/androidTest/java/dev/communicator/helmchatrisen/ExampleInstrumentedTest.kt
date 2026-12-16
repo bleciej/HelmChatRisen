@@ -19,7 +19,7 @@ class ExampleInstrumentedTest {
     }
 
     /**
-     * Jitsi 13.1.1 starts its bridgeless ReactHost during Application startup. React Native creates
+     * The pinned Jitsi SDK starts its bridgeless ReactHost during Application startup. React Native creates
      * AppCompat widgets and aborts the process if the host theme does not descend from
      * Theme.AppCompat, so constructing one with the application context guards the launch path.
      */

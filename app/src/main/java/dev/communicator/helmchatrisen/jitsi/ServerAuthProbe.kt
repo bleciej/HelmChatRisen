@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap
  * Detects whether a Jitsi deployment requires a signed-in moderator before a new room can be
  * started.
  *
- * The Jitsi Android SDK 13.1.1 does not surface that requirement before a join:
+ * The pinned Jitsi Android SDK does not surface that requirement before a join:
  * authentication and lobby failures are marked recoverable, and the mobile external API only
  * forwards non-recoverable `CONFERENCE_FAILED` events to the native client. The deployment's
  * public `config.js` carries the same information, so the home screen reads it instead of relying

@@ -38,7 +38,7 @@ Riders need reliable voice communication, not video. HelmChat strips everything 
 | UI            | Jetpack Compose, Material 3, Compose Material Adaptive                          |
 | Navigation    | Jetpack Navigation 3 (`rememberNavBackStack` + `NavDisplay`)                    |
 | Async / state | Kotlin Coroutines, `StateFlow`                                                  |
-| VoIP          | Jitsi Meet SDK 13.1.1, built locally from source with `LIBRE_BUILD=true`        |
+| VoIP          | Jitsi Meet SDK 13.4.0, built locally from source with `LIBRE_BUILD=true`        |
 | Audio routing | Android `AudioManager`, Bluetooth SCO/HFP                                       |
 | Persistence   | DataStore Preferences (recent rooms), SharedPreferences (language < Android 13) |
 | Build         | Gradle 9.6.0 (Kotlin DSL), AGP 9.5.3, version catalog                           |
@@ -76,7 +76,7 @@ export GRADLE_OPTS="-Dorg.gradle.java.installations.paths=$PWD/build/helmchat-ji
 ./scripts/build-jitsi-libre-sdk.sh
 ```
 
-The script pins `mobile-sdk-13.1.1`, sets `LIBRE_BUILD=true`, removes the
+The script pins `mobile-sdk-13.4.0`, sets `LIBRE_BUILD=true`, removes the
 install-attribution dependency from `react-native-device-info` and refuses to
 finish if any non-FLOSS POM metadata is published. Built AARs are never committed.
 
@@ -99,17 +99,17 @@ finish if any non-FLOSS POM metadata is published. Built AARs are never committe
 
 Release APKs are **per-ABI** (`arm64-v8a`, `armeabi-v7a`) plus a universal build, and are R8-minified. ABI splits are disabled automatically for `bundle*`, so `bundleRelease` produces one AAB-compatible output. Outputs are written to `app/build/outputs/apk/release/` and `app/build/outputs/bundle/release/`:
 
-- `HelmChatRisen-1.8-release-arm64-v8a.apk`
-- `HelmChatRisen-1.8-release-armeabi-v7a.apk`
-- `HelmChatRisen-1.8-release.apk` (universal)
-- `HelmChatRisen-1.8-release.aab`
+- `HelmChatRisen-1.9-release-arm64-v8a.apk`
+- `HelmChatRisen-1.9-release-armeabi-v7a.apk`
+- `HelmChatRisen-1.9-release.apk` (universal)
+- `HelmChatRisen-1.9-release.aab`
 
 Release APKs keep Jitsi's WebRTC/React Native `.so` files compressed via `packaging.jniLibs.useLegacyPackaging = true` in [`app/build.gradle.kts`](app/build.gradle.kts), matching upstream Jitsi Meet. The source-built audio-only Jitsi SDK also drops the unused `react-native-video`/`react-native-youtube-iframe` playback backends and bundles only the ten Jitsi notification sounds that the intercom can still play; the unused WAV variants and MP3s for chat, lobby, reactions, recording/live streaming and E2EE are not packaged. Per-ABI downloads are about 21 MB (arm64-v8a, 22,391,488 B) and 19 MB (armeabi-v7a, 20,248,932 B), down from ~41 MB and ~32 MB with uncompressed libraries. The universal APK is 52,856,385 B. Installation takes longer and uses more app data because Android extracts the libraries at install time.
 
 Release signing is supplied out-of-band via all four Gradle properties (`releaseStoreFile`, `releaseStorePassword`, `releaseKeyAlias`, `releaseKeyPassword`) and is never committed. **If they are absent the build still succeeds but produces unsigned, unverifiable artifacts.** Verify signed APKs before publishing, for example:
 
 ```bash
-apksigner verify --print-certs app/build/outputs/apk/release/HelmChatRisen-1.8-release-arm64-v8a.apk
+apksigner verify --print-certs app/build/outputs/apk/release/HelmChatRisen-1.9-release-arm64-v8a.apk
 ```
 
 The build patches the merged Jitsi JS bundle (see the `androidComponents` block in [`app/build.gradle.kts`](app/build.gradle.kts)) to shorten the conference reload countdown to ~5 s; the patch fails loudly if the SDK bundle changes so the target can be updated deliberately.
@@ -118,6 +118,7 @@ The build patches the merged Jitsi JS bundle (see the `androidComponents` block 
 
 Full history and upgrade notes are in [`RELEASE_NOTES.md`](RELEASE_NOTES.md#installation--upgrade-notes). In short:
 
+- **1.8 → 1.9:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade.
 - **1.7 → 1.8:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade with a smaller audio-only source-built SDK.
 - **1.6 → 1.7:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade to the source-built FLOSS Jitsi SDK.
 - **1.5 → 1.6:** same application ID (`dev.communicator.helmchatrisen`), normal in-place upgrade.
