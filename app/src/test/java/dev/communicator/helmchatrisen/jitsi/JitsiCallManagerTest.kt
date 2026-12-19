@@ -465,19 +465,6 @@ class JitsiCallManagerTest {
         assertNull(JitsiServers.byUrl(""))
     }
 
-    /**
-     * Verifies that the shared flag map hides both video controls for audio-only calls.
-     */
-    @Test
-    fun videoFeatureFlags_hidesCameraAndVideoMuteControls() {
-        assertEquals(
-            mapOf(
-                "toggle-camera-button.enabled" to false,
-                "video-mute.enabled" to false,
-            ),
-            videoFeatureFlags(),
-        )
-    }
 
     /**
      * Verifies that per-call conference options apply the shared audio-only hardening.
@@ -513,7 +500,7 @@ class JitsiCallManagerTest {
     }
 
     /**
-     * Verifies that the shared feature-flag map exposes the video-disable controls.
+     * Verifies that the shared feature-flag map exposes the video-disable controls and car mode.
      */
     @Test
     fun audioOnlyFeatureFlags_disablesVideoControls() {
@@ -521,8 +508,10 @@ class JitsiCallManagerTest {
 
         assertEquals(false, flags["toggle-camera-button.enabled"])
         assertEquals(false, flags["video-mute.enabled"])
-        assertEquals(true, flags["audio-only.enabled"])
         assertEquals(true, flags["car-mode.enabled"])
+        assertEquals(true, flags["audio-focus.disabled"])
+        assertNull("Bogus SDK flag must not be set", flags["audio-only.enabled"])
+        assertNull("Non-existent SDK flag must not be set", flags["screen-sharing.enabled"])
     }
 
     @Test
@@ -837,11 +826,18 @@ class JitsiCallManagerTest {
             "calendar.enabled",
             "recording.enabled",
             "livestreaming.enabled",
-            "screen-sharing.enabled",
             "android.screensharing.enabled",
             "notifications.enabled",
             "call-integration.enabled",
             "pip.enabled",
+            "reactions.enabled",
+            "raise-hand.enabled",
+            "speakerstats.enabled",
+            "close-captions.enabled",
+            "help.enabled",
+            "security-options.enabled",
+            "overflow-menu.enabled",
+            "kick-out.enabled",
             "audio-device-button.enabled",
             "toggle-camera-button.enabled",
             "video-mute.enabled",
@@ -850,7 +846,8 @@ class JitsiCallManagerTest {
             assertEquals("Expected $flag to be disabled", false, appliedFlags[flag])
         }
         assertEquals(true, appliedFlags["car-mode.enabled"])
-        assertEquals(true, appliedFlags["audio-only.enabled"])
         assertEquals(true, appliedFlags["audio-focus.disabled"])
+        assertNull("Bogus SDK flag must not be set", appliedFlags["audio-only.enabled"])
+        assertNull("Non-existent SDK flag must not be set", appliedFlags["screen-sharing.enabled"])
     }
 }

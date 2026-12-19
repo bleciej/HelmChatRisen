@@ -1457,6 +1457,7 @@ class JitsiCallManager {
  * Feature flags that disable video-capable UI and keep the call in audio-only car mode.
  *
  * Keeping the flags in one place makes the per-call and default conference options consistent.
+ * Flag names are verified against the pinned Jitsi Meet SDK 13.4.0 `flags/constants.ts`.
  *
  * @return feature flags to apply to every Jitsi options builder.
  */
@@ -1467,7 +1468,6 @@ internal fun audioOnlyFeatureFlags(): Map<String, Boolean> = mapOf(
     "video-share.enabled" to false,
     "lobby-mode.enabled" to false,
     "car-mode.enabled" to true,
-    "audio-only.enabled" to true,
     "filmstrip.enabled" to false,
     "chat.enabled" to false,
     "invite.enabled" to false,
@@ -1475,26 +1475,23 @@ internal fun audioOnlyFeatureFlags(): Map<String, Boolean> = mapOf(
     "calendar.enabled" to false,
     "recording.enabled" to false,
     "livestreaming.enabled" to false,
-    "screen-sharing.enabled" to false,
     "android.screensharing.enabled" to false,
     "notifications.enabled" to false,
     "call-integration.enabled" to false,
     "pip.enabled" to false,
+    "reactions.enabled" to false,
+    "raise-hand.enabled" to false,
+    "speakerstats.enabled" to false,
+    "close-captions.enabled" to false,
+    "help.enabled" to false,
+    "security-options.enabled" to false,
+    "overflow-menu.enabled" to false,
+    "kick-out.enabled" to false,
     // HelmChat owns audio mode, routing and the ducking focus request through
     // BluetoothAudioRouter. Jitsi must not take a second, conflicting focus.
     // Hiding Jitsi's audio-device picker prevents a route choice the native layer cannot apply.
     "audio-focus.disabled" to true,
     "audio-device-button.enabled" to false,
-    "toggle-camera-button.enabled" to false,
-    "video-mute.enabled" to false,
-)
-
-/**
- * Feature flags that hide Jitsi's remaining video controls for the audio-only intercom.
- *
- * @return the video-control flags to apply to every Jitsi options builder.
- */
-internal fun videoFeatureFlags(): Map<String, Boolean> = mapOf(
     "toggle-camera-button.enabled" to false,
     "video-mute.enabled" to false,
 )
