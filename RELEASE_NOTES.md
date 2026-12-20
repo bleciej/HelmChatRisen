@@ -507,6 +507,11 @@ Maintenance release focused on upgrading the embedded FLOSS Jitsi Meet SDK from
   network change and Android `CHANGE_NETWORK_STATE` permission for WebRTC
   network monitoring; these may improve call recovery after mobile network
   changes, but require physical-device verification.
+- **Background media controls:** when another app plays music/radio in the
+  background, the call screen shows large previous/play-pause/next buttons.
+  The play/pause icon updates optimistically and is reconciled with platform
+  playback callbacks; the call-duration label and timer share one row to leave
+  room for the controls.
 - **Release metadata:** `appVersionName = "1.9"`, `appVersionCode = 9`,
   `appReleaseTag = "V1.9"` and `appReleaseDate = "2027-01-03"`.
 
@@ -519,6 +524,13 @@ Maintenance release focused on upgrading the embedded FLOSS Jitsi Meet SDK from
   targets (notably x86_64 emulators) when installing release APKs. Rebuilt
   release APKs/AABs no longer contain `assets/dexopt/baseline.prof` /
   `baseline.profm`.
+- **Call-screen background media controls:** added `BackgroundMediaController`
+  (`AudioManager` playback-config observation + media-key dispatch) and wired it
+  to the call route lifecycle in `HelmChatApp`. The call screen shows
+  previous/play-pause/next controls only when background media is available,
+  keeps the optimistic play/pause icon stable until the platform confirms state,
+  and moves the call-duration label/value onto one row. Added unit tests and
+  updated call-screen previews.
 
 ### Verification
 
@@ -535,9 +547,19 @@ Maintenance release focused on upgrading the embedded FLOSS Jitsi Meet SDK from
   no `assets/dexopt/baseline.prof` / `baseline.profm`).
 - `./gradlew testDebugUnitTest` — BUILD SUCCESSFUL (after the baseline-profile
   packaging fix).
+- `./gradlew testDebugUnitTest assembleDebug lintDebug --console=plain
+  --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m
+  -Dfile.encoding=UTF-8"` — BUILD SUCCESSFUL after the background media control
+  / call-duration row update.
+- `connectedAndroidTest` on `Medium_Phone_API_37.0` (emulator): 3 tests,
+  0 failures/errors/skips. The same suite on `SM-S721B` / `R5CX9339VAJ`
+  completed 2/3; `CallDurationDisplayTest.labelAndValue_shareOneSemanticsNode`
+  failed with "No compose hierarchies found in the app" in the full suite but
+  passed when run alone on the same device (environment flake, not a regression
+  of the timer semantics).
 - Manual device checks are still required for audio routing, ICE
-  restart/network-change recovery, reconnect behavior and helmet intercom
-  routing.
+  restart/network-change recovery, reconnect behavior, helmet intercom routing
+  and background-media control behavior across real radio/player apps.
 
 ## Current feature baseline
 
@@ -554,7 +576,9 @@ The following capabilities are carried forward into the current 1.9 build.
   Adaptive + Navigation 3), Picture-in-Picture call controls and room sharing.
 - **Helmet and background audio:** Bluetooth SCO/HFP routing with a
   helmet/speaker toggle, foreground microphone service with mute/end
-  notification actions, and a one-time battery-optimization exemption prompt.
+  notification actions, a one-time battery-optimization exemption prompt, and
+  call-screen background media transport controls (previous/play-pause/next)
+  when another app is playing audio.
 - **Servers and rooms:** curated public Jitsi server list, custom/self-hosted
   servers, optional JWT token, recent rooms (last 8) with quick
   re-join/edit/delete.

@@ -27,6 +27,7 @@ Riders need reliable voice communication, not video. HelmChat strips everything 
 - **Recent rooms** — the last 8 rooms persist across restarts and can be re-joined with one tap, edited or deleted.
 - **Invite friends** — share a room invitation (room name + plain browser link) from the join screen or from an active call; recipients without the app can join in a browser.
 - **Host sign-in aware** — reads the server's own `config.js` and, when it requires a signed-in moderator, offers an **“I am the host”** action (on the join screen and while waiting in the room's lobby) that opens the room in the system browser (never in the native Jitsi app, even when it is installed), so the host can sign in, start the meeting and let the app join it as a participant.
+- **Background media controls** — when background music/radio is playing, the call screen shows large previous/play-pause/next buttons so the rider can control playback without leaving the intercom.
 - **30 languages** with an in-app picker (flags, alphabetical, persists across restarts) and full Android 13+ per-app language integration.
 - **Adaptive layout** — one pane on phones, list-detail side-by-side on tablets and foldables (Compose Material 3 Adaptive + Navigation 3).
 

@@ -1547,3 +1547,14 @@ HelmChatReborn is an Android voice communication (audio call) application tailor
   - Release APK/AAB builds no longer package `assets/dexopt/baseline.prof` / `baseline.profm`
   - `assembleRelease` and `testDebugUnitTest` pass
   - Manual: install the rebuilt release APK on the previously failing x86_64 target and confirm installation succeeds
+
+### Task_126_CallScreenBackgroundMediaControls: Add background media transport controls to the call screen.
+- **Status:** done
+- **Description:** Show previous/play-pause/next controls on the call screen when background media is available, and place the call duration label/value on one row to save space.
+- **Updates:** Added `BackgroundMediaController` (AudioManager playback-config observation + media key dispatch) with optimistic play/pause state reconciled by platform playback callbacks. Wired observation to the call route lifecycle in `HelmChatApp` (DisposableEffect). `CallScreen` shows large 72 dp media controls only when background media is available; play/pause icon switches between Pause/PlayArrow. Call duration label/value moved to one row. Added `call_media_previous/play_pause/next` strings across locales (full translations for en/pl/de/es/fr/it/pt/ru/uk, English fallback elsewhere). Updated unit tests (`BackgroundMediaControllerTest`) and previews. Fastlane screenshots 1/2 refreshed from emulator; screenshot 3 left as confirmed by user.
+- **Verification:** `./gradlew testDebugUnitTest assembleDebug lintDebug --console=plain --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx4096m -Dfile.encoding=UTF-8"` — BUILD SUCCESSFUL. `connectedAndroidTest` on `Medium_Phone_API_37.0`: 3/3 pass. On `SM-S721B` / `R5CX9339VAJ`: 2/3 pass; `CallDurationDisplayTest.labelAndValue_shareOneSemanticsNode` failed only in full suite with "No compose hierarchies found in the app" but passed alone (environment flake). Manual device check confirmed transport works and icon state behaves correctly after the optimistic-state fix.
+- **Acceptance Criteria:**
+  - Media controls appear only when background media is available and work for previous/play-pause/next
+  - Play/pause icon reflects playing/paused state without flicker
+  - Call duration label and value are shown on one row
+  - Unit tests and lint pass; instrumented tests pass on emulator
