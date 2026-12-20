@@ -160,6 +160,8 @@ Unit tests (`app/src/test`) cover server URL normalization, preset matching, rec
 
 ## Notes for contributors
 
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the full contribution workflow, build checks, and pull request expectations. For security issues, see [SECURITY.md](.github/SECURITY.md).
+
 - UI strings live in `app/src/main/res/values/strings.xml` (English is the default catalog) with translations in `values-*`; keep placeholders identical for every translated key. `app_name` and the documented `app_info_*` / `call_ending` fallbacks are intentionally non-translatable or English-only in some catalogs.
 - Keep the motorcycle-optimized UX intact: high contrast, extra-large touch targets, glove-friendly controls, audio-only behavior.
 - Keep video disabled and bandwidth conservative — any Jitsi configuration change must stay audio-only.

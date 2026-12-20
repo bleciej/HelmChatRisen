@@ -1,0 +1,119 @@
+name: Bug report
+description: Report a problem in HelmChat Risen.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please include enough detail to reproduce the issue.
+        For security vulnerabilities, do not use this form — use the [Security Policy](../SECURITY.md).
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This is not a security vulnerability (those should be reported privately).
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+      placeholder: The app disconnected after switching from Wi-Fi to mobile data...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      placeholder: The call should reconnect and continue audio.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest reliable reproduction you can.
+      placeholder: |
+        1. Open HelmChat Risen
+        2. Join room "test" on meet.ffmuc.net
+        3. Turn screen off / switch network / tap mute
+        4. Observe...
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Version name and/or version code (see the in-app info screen).
+      placeholder: "1.9 (9)"
+    validations:
+      required: true
+
+  - type: input
+    id: android-version
+    attributes:
+      label: Android version
+      placeholder: "Android 14 / API 34"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: "Pixel 8 / Samsung Galaxy XCover..."
+    validations:
+      required: true
+
+  - type: input
+    id: server
+    attributes:
+      label: Jitsi server
+      description: Which server was used? Include whether it was self-hosted.
+      placeholder: "meet.ffmuc.net / self-hosted https://..."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: network
+    attributes:
+      label: Network / audio setup
+      description: Select all that apply.
+      multiple: true
+      options:
+        - Wi-Fi
+        - Mobile data
+        - Bluetooth helmet/headset (HFP/SCO)
+        - Wired headset
+        - Phone speaker
+        - Network switch during call
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste relevant logs, stack traces, or attach screenshots. Remove tokens and private room names if needed.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that may help (battery saver, custom server config, JWT auth, etc.).
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/bleciej/HelmChatRisen/security/advisories/new
+    about: Report security issues privately. Do not open a public issue.
+  - name: Project README
+    url: https://github.com/bleciej/HelmChatRisen#readme
+    about: Build instructions, project overview, and installation notes.
