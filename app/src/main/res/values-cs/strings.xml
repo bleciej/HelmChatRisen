@@ -37,6 +37,9 @@
     <string name="call_speaker_off">Interkom / sluchátka</string>
     <string name="call_route_bluetooth">Interkom: %1$s</string>
     <string name="call_route_connecting">Připojování k interkomu…</string>
+    <string name="call_media_previous">Previous track</string>
+    <string name="call_media_play_pause">Pause or resume playback</string>
+    <string name="call_media_next">Next track</string>
     <string name="call_participants">Účastníci: %1$d</string>
     <string name="call_duration">Délka hovoru</string>
     <string name="call_error">Chyba připojení: %1$s</string>

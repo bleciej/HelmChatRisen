@@ -37,6 +37,9 @@
     <string name="call_speaker_off">Интерком / слушалки</string>
     <string name="call_route_bluetooth">Интерком: %1$s</string>
     <string name="call_route_connecting">Свързване с интеркома…</string>
+    <string name="call_media_previous">Previous track</string>
+    <string name="call_media_play_pause">Pause or resume playback</string>
+    <string name="call_media_next">Next track</string>
     <string name="call_participants">Участници: %1$d</string>
     <string name="call_duration">Продължителност на разговора</string>
     <string name="call_error">Грешка при свързване: %1$s</string>

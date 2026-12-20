@@ -37,6 +37,9 @@
     <string name="call_speaker_off">Interkoms / austiņas</string>
     <string name="call_route_bluetooth">Interkoms: %1$s</string>
     <string name="call_route_connecting">Savieno ar interkomu…</string>
+    <string name="call_media_previous">Previous track</string>
+    <string name="call_media_play_pause">Pause or resume playback</string>
+    <string name="call_media_next">Next track</string>
     <string name="call_participants">Dalībnieki: %1$d</string>
     <string name="call_duration">Zvana ilgums</string>
     <string name="call_error">Savienojuma kļūda: %1$s</string>

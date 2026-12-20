@@ -37,6 +37,9 @@
     <string name="call_speaker_off">Intercomunicador / fone</string>
     <string name="call_route_bluetooth">Intercomunicador: %1$s</string>
     <string name="call_route_connecting">Conectando ao intercomunicador…</string>
+    <string name="call_media_previous">Faixa anterior</string>
+    <string name="call_media_play_pause">Pausar ou retomar a reprodução</string>
+    <string name="call_media_next">Faixa seguinte</string>
     <string name="call_participants">Participantes: %1$d</string>
     <string name="call_duration">Duração da chamada</string>
     <string name="call_error">Erro de conexão: %1$s</string>

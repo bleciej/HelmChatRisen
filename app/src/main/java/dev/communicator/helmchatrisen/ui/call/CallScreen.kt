@@ -26,8 +26,12 @@ import androidx.compose.material.icons.filled.CallEnd
 import androidx.compose.material.icons.filled.Headset
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Speaker
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material.icons.filled.Warning
@@ -44,6 +48,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -85,6 +90,8 @@ import dev.communicator.helmchatrisen.ui.theme.SpeakerYellow
  *   timer should be shown.
  * @param conferenceAuthRequired whether the deployment needs a signed-in host to start the room,
  *   which triggers the in-call host card until the conference is joined.
+ * @param isMediaAvailable whether background media controls should be shown.
+ * @param isMediaPlaying whether background media is currently playing.
  */
 data class CallScreenState(
     val roomName: String,
@@ -101,6 +108,8 @@ data class CallScreenState(
     val isEnding: Boolean = false,
     val callStartedAtMillis: Long = 0L,
     val conferenceAuthRequired: Boolean = false,
+    val isMediaAvailable: Boolean = false,
+    val isMediaPlaying: Boolean = false,
 )
 
 /**
@@ -122,6 +131,9 @@ data class CallScreenState(
  * @param onHostSetupDone invoked when the rider finishes the host sign-in step.
  * @param onHostSetup invoked when the rider wants to start the room as its host in the system
  *   browser while the participant waits in Jitsi's lobby.
+ * @param onMediaPrevious invoked when the rider skips to the previous background track.
+ * @param onMediaPlayPause invoked when the rider pauses or resumes background playback.
+ * @param onMediaNext invoked when the rider skips to the next background track.
  * @param conferenceContent the embedded Jitsi view rendered behind the custom overlay.
  */
 @Composable
@@ -137,6 +149,9 @@ fun CallScreen(
     hostSetup: Boolean = false,
     onHostSetupDone: () -> Unit = {},
     onHostSetup: () -> Unit = {},
+    onMediaPrevious: () -> Unit = {},
+    onMediaPlayPause: () -> Unit = {},
+    onMediaNext: () -> Unit = {},
     conferenceContent: @Composable () -> Unit = {},
 ) {
     val haptics = LocalHapticFeedback.current
@@ -178,6 +193,9 @@ fun CallScreen(
                 onInvite = onInvite,
                 onEnterPictureInPicture = onEnterPictureInPicture,
                 onHostSetup = onHostSetup,
+                onMediaPrevious = onMediaPrevious,
+                onMediaPlayPause = onMediaPlayPause,
+                onMediaNext = onMediaNext,
             )
         }
     }
@@ -196,6 +214,9 @@ fun CallScreen(
  * @param onInvite invoked when the rider shares the room invitation.
  * @param onEnterPictureInPicture invoked when the rider minimizes the call.
  * @param onHostSetup invoked when the rider starts the room as its host in the system browser.
+ * @param onMediaPrevious invoked when the rider skips to the previous background track.
+ * @param onMediaPlayPause invoked when the rider pauses or resumes background playback.
+ * @param onMediaNext invoked when the rider skips to the next background track.
  */
 @Composable
 private fun CallContent(
@@ -206,6 +227,9 @@ private fun CallContent(
     onInvite: () -> Unit,
     onEnterPictureInPicture: () -> Unit,
     onHostSetup: () -> Unit,
+    onMediaPrevious: () -> Unit,
+    onMediaPlayPause: () -> Unit,
+    onMediaNext: () -> Unit,
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -329,6 +353,17 @@ private fun CallContent(
 
             if (state.callStartedAtMillis > 0L) {
                 CallTimer(startedAtMillis = state.callStartedAtMillis)
+                Spacer(Modifier.height(8.dp))
+            }
+
+            if (state.isMediaAvailable) {
+                MediaControlsRow(
+                    enabled = !state.isEnding,
+                    isPlaying = state.isMediaPlaying,
+                    onPrevious = onMediaPrevious,
+                    onPlayPause = onMediaPlayPause,
+                    onNext = onMediaNext,
+                )
                 Spacer(Modifier.height(12.dp))
             }
 
@@ -482,9 +517,10 @@ private fun CallTimer(startedAtMillis: Long) {
  */
 @Composable
 internal fun CallDurationDisplay(elapsedMillis: Long) {
-    Column(
+    Row(
         modifier = Modifier.semantics(mergeDescendants = true) {},
-        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
     ) {
         Text(
             text = stringResource(R.string.call_duration),
@@ -492,10 +528,10 @@ internal fun CallDurationDisplay(elapsedMillis: Long) {
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.width(8.dp))
         Text(
             text = formatCallDuration(elapsedMillis),
-            style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = "tnum"),
+            style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum"),
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -799,6 +835,96 @@ private fun MicButton(
 }
 
 /**
+ * Transport controls for background music playback (previous, play/pause, next).
+ *
+ * @param enabled whether the controls accept taps.
+ * @param isPlaying whether background media is currently playing.
+ * @param onPrevious invoked when the rider skips to the previous track.
+ * @param onPlayPause invoked when the rider pauses or resumes playback.
+ * @param onNext invoked when the rider skips to the next track.
+ */
+@Composable
+private fun MediaControlsRow(
+    enabled: Boolean,
+    isPlaying: Boolean,
+    onPrevious: () -> Unit,
+    onPlayPause: () -> Unit,
+    onNext: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        MediaControlButton(
+            icon = Icons.Filled.SkipPrevious,
+            contentDescription = stringResource(R.string.call_media_previous),
+            enabled = enabled,
+            onClick = onPrevious,
+        )
+        MediaControlButton(
+            icon = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+            contentDescription = stringResource(R.string.call_media_play_pause),
+            enabled = enabled,
+            onClick = onPlayPause,
+            emphasized = true,
+        )
+        MediaControlButton(
+            icon = Icons.Filled.SkipNext,
+            contentDescription = stringResource(R.string.call_media_next),
+            enabled = enabled,
+            onClick = onNext,
+        )
+    }
+}
+
+/**
+ * A single large media transport button.
+ *
+ * @param icon the icon shown inside the button.
+ * @param contentDescription the accessibility description of the action.
+ * @param enabled whether the button accepts taps.
+ * @param onClick invoked when the rider taps the button.
+ * @param emphasized whether the button uses the primary accent color.
+ */
+@Composable
+private fun MediaControlButton(
+    icon: ImageVector,
+    contentDescription: String,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    emphasized: Boolean = false,
+) {
+    val containerColor = if (emphasized) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant
+    }
+    val contentColor = if (emphasized) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.size(72.dp),
+        shape = CircleShape,
+        color = containerColor,
+        contentColor = contentColor,
+        tonalElevation = 2.dp,
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDescription,
+                modifier = Modifier.size(34.dp),
+            )
+        }
+    }
+}
+
+/**
  * Full-width selector showing the current helmet or speaker route.
  *
  * @param isSpeakerOn whether the built-in speaker is the active audio route.
@@ -859,6 +985,52 @@ private fun CallScreenPreview() {
                 isConnected = true,
                 isMuted = false,
                 callStartedAtMillis = SystemClock.elapsedRealtime() - 83_000L,
+            ),
+            onToggleMute = {},
+            onToggleSpeaker = {},
+            onLeaveCall = {},
+            onInvite = {},
+        )
+    }
+}
+
+/** Preview of the connected call layout with background media controls visible. */
+@Preview(showBackground = true, backgroundColor = 0xFF090B0E, heightDp = 800)
+@Composable
+private fun CallScreenMediaPlayingPreview() {
+    HelmChatRisenTheme {
+        CallScreen(
+            state = CallScreenState(
+                roomName = "niedzielna-przejezdzajka",
+                serverUrl = "https://meet.ffmuc.net",
+                isConnected = true,
+                isMuted = false,
+                callStartedAtMillis = SystemClock.elapsedRealtime() - 83_000L,
+                isMediaAvailable = true,
+                isMediaPlaying = true,
+            ),
+            onToggleMute = {},
+            onToggleSpeaker = {},
+            onLeaveCall = {},
+            onInvite = {},
+        )
+    }
+}
+
+/** Preview of the connected call layout with paused background media controls. */
+@Preview(showBackground = true, backgroundColor = 0xFF090B0E, heightDp = 800)
+@Composable
+private fun CallScreenMediaPausedPreview() {
+    HelmChatRisenTheme {
+        CallScreen(
+            state = CallScreenState(
+                roomName = "niedzielna-przejezdzajka",
+                serverUrl = "https://meet.ffmuc.net",
+                isConnected = true,
+                isMuted = false,
+                callStartedAtMillis = SystemClock.elapsedRealtime() - 83_000L,
+                isMediaAvailable = true,
+                isMediaPlaying = false,
             ),
             onToggleMute = {},
             onToggleSpeaker = {},

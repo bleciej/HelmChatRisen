@@ -35,6 +35,7 @@ import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,6 +60,7 @@ import androidx.navigation3.ui.NavDisplay
 import timber.log.Timber
 import dev.communicator.helmchatrisen.R
 import dev.communicator.helmchatrisen.audio.AudioRoutingState
+import dev.communicator.helmchatrisen.audio.BackgroundMediaController
 import dev.communicator.helmchatrisen.audio.resolveAudioRouteControl
 import dev.communicator.helmchatrisen.data.AppLanguage
 import dev.communicator.helmchatrisen.data.RecentRoom
@@ -107,6 +109,9 @@ private data class CallRouteUiState(
  * @param onInvite shares the invitation for the supplied route.
  * @param onHostSetup opens the current room in the system browser so its host can sign in.
  * @param onEnterPictureInPicture minimizes the call into Picture-in-Picture.
+ * @param onMediaPrevious skips to the previous background track.
+ * @param onMediaPlayPause pauses or resumes background playback.
+ * @param onMediaNext skips to the next background track.
  */
 private data class CallRouteUiActions(
     val onToggleMute: () -> Unit,
@@ -115,6 +120,9 @@ private data class CallRouteUiActions(
     val onInvite: (CallRoute) -> Unit,
     val onHostSetup: (CallRoute) -> Unit,
     val onEnterPictureInPicture: () -> Unit,
+    val onMediaPrevious: () -> Unit,
+    val onMediaPlayPause: () -> Unit,
+    val onMediaNext: () -> Unit,
 )
 
 /**
@@ -148,6 +156,9 @@ private fun CallRouteEntry(
         onEnterPictureInPicture = actions.onEnterPictureInPicture,
         hostSetup = hostSetupActive,
         onHostSetupDone = { hostSetupActive = false },
+        onMediaPrevious = actions.onMediaPrevious,
+        onMediaPlayPause = actions.onMediaPlayPause,
+        onMediaNext = actions.onMediaNext,
         conferenceContent = {
             JitsiConferenceView(
                 roomName = state.route.roomName,
@@ -231,6 +242,7 @@ fun HelmChatApp(
 
     val callManager = remember { JitsiCallManager.getInstance() }
     val audioRouter = remember(context) { BluetoothAudioRouter.getInstance(context) }
+    val mediaController = remember(context) { BackgroundMediaController.from(context) }
 
     val callState by callManager.callState.collectAsStateWithLifecycle()
     val callStartedAtMillis by callManager.callStartedAtMillis.collectAsStateWithLifecycle()
@@ -239,6 +251,8 @@ fun HelmChatApp(
     val isNetworkAvailable by callManager.isNetworkAvailable.collectAsStateWithLifecycle()
     val routingState by audioRouter.routingState.collectAsStateWithLifecycle()
     val isHeadsetConnected by audioRouter.isHeadsetConnected.collectAsStateWithLifecycle()
+    val isMediaPlaying by mediaController.isMediaPlaying.collectAsStateWithLifecycle()
+    val isMediaAvailable by mediaController.isMediaAvailable.collectAsStateWithLifecycle()
 
     var pendingCall by remember { mutableStateOf<CallRequest?>(null) }
     var showPermissionDialog by remember { mutableStateOf(value = false) }
@@ -296,6 +310,16 @@ fun HelmChatApp(
     val currentRoute = backStack.lastOrNull()
     var joinedRouteKey by remember { mutableStateOf<CallRoute?>(null) }
     val hasJoinedCall = ((currentRoute is CallRoute) && (joinedRouteKey == currentRoute))
+    val isCallRouteActive = currentRoute is CallRoute
+
+    DisposableEffect(isCallRouteActive, mediaController) {
+        if (isCallRouteActive) {
+            mediaController.start()
+        } else {
+            mediaController.stop()
+        }
+        onDispose { mediaController.stop() }
+    }
 
     /**
      * Removes the call destination after a terminal state, keeping at least one back-stack entry.
@@ -458,6 +482,8 @@ fun HelmChatApp(
                                 isEnding = callState is CallState.Ending,
                                 callStartedAtMillis = callStartedAtMillis,
                                 conferenceAuthRequired = route.conferenceAuthRequired && route.token.isNullOrBlank(),
+                                isMediaAvailable = isMediaAvailable,
+                                isMediaPlaying = isMediaPlaying,
                             ),
                             route = route,
                             routingState = routingState,
@@ -487,6 +513,9 @@ fun HelmChatApp(
                                 )
                             },
                             onEnterPictureInPicture = onEnterPictureInPicture,
+                            onMediaPrevious = { mediaController.previous() },
+                            onMediaPlayPause = { mediaController.togglePlayPause() },
+                            onMediaNext = { mediaController.next() },
                         ),
                     )
                 }

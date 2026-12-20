@@ -37,6 +37,9 @@
     <string name="call_speaker_off">Intercom / casque</string>
     <string name="call_route_bluetooth">Intercom : %1$s</string>
     <string name="call_route_connecting">Connexion à l\'intercom…</string>
+    <string name="call_media_previous">Piste précédente</string>
+    <string name="call_media_play_pause">Mettre en pause ou reprendre la lecture</string>
+    <string name="call_media_next">Piste suivante</string>
     <string name="call_participants">Participants : %1$d</string>
     <string name="call_duration">Durée de l’appel</string>
     <string name="call_error">Erreur de connexion : %1$s</string>
