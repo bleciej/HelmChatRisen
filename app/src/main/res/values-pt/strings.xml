@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">ex. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Necessário apenas em servidores com autenticação JWT</string>
     <string name="home_meet_jitsi_title">Este servidor precisa de um anfitrião conectado</string>
-    <string name="home_meet_jitsi_warning">Para iniciar uma nova sala, o anfitrião deve fazer login no navegador. Toque em “Sou o anfitrião”, faça login e inicie a reunião, depois volte aqui e entre como participante. Se a sala já existir, basta entrar.</string>
+    <string name="home_meet_jitsi_warning">Para iniciar uma nova sala, o anfitrião tem de iniciar sessão. Toque em “Sou o anfitrião”, inicie sessão e comece a reunião na app e, em seguida, toque em “Concluído”. Se a sala já existir, basta entrar.</string>
     <string name="home_meet_jitsi_password_note">Observação: salas protegidas por senha podem não abrir neste aplicativo — use uma sala sem senha ou outro servidor.</string>
     <string name="home_meet_jitsi_host">Sou o anfitrião</string>
     <string name="home_join">Entrar na chamada</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Conectando…</string>
     <string name="call_connected">Conectado</string>
+    <string name="call_ending">A terminar chamada…</string>
     <string name="call_mute">Silenciar microfone</string>
     <string name="call_unmute">Ativar microfone</string>
     <string name="call_leave">Encerrar chamada</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Conexão perdida — reconectando automaticamente…</string>
     <string name="call_pip_enter">Minimizar para picture-in-picture</string>
     <string name="call_host_setup_title">Login do anfitrião</string>
-    <string name="call_host_setup_body">Faça login com Google, GitHub ou Facebook e inicie a reunião. Depois toque em “Concluído”.</string>
+    <string name="call_host_setup_body">Inicie sessão no servidor e comece a reunião. Depois toque em “Concluído”.</string>
     <string name="call_host_setup_done">Concluído</string>
     <string name="call_placeholder_title">Nenhuma chamada ativa</string>
     <string name="call_placeholder_body">Digite o nome da sala e entre para iniciar o intercomunicador.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Notificações sobre uma chamada de intercomunicador ativa</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Conectado</string>
+    <string name="notification_ending">A terminar chamada…</string>
     <string name="notification_connecting">Conectando…</string>
     <string name="notification_reconnecting">Reconectando…</string>
     <string name="notification_mute">Silenciar</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Idioma do aplicativo</string>
     <string name="language_system">Idioma do sistema</string>
     <string name="language_close">Fechar</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Não foi possível ligar. Verifique o endereço do servidor e a sua ligação à Internet.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Informações da aplicação</string>
+    <string name="app_info_title">Informações da aplicação</string>
+    <string name="app_info_name">Nome da aplicação: %1$s</string>
+    <string name="app_info_version">Versão: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Data de lançamento: %1$s</string>
+    <string name="app_info_min_android">Android mínimo: %1$s</string>
+    <string name="app_info_sdk">SDK de destino / compilação: %1$s</string>
+    <string name="app_info_close">Fechar</string>
 </resources>

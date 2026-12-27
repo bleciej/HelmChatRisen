@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">nt eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Nõutav ainult JWT-autentimisega serveritel</string>
     <string name="home_meet_jitsi_title">See server vajab sisseloginud peremeest</string>
-    <string name="home_meet_jitsi_warning">Uue ruumi alustamiseks peab peremees brauseris sisse logima. Puuduta „Olen peremees“, logi sisse ja alusta koosolekut, seejärel tule siia tagasi ja liitu osalejana. Kui ruum on juba olemas, liitu lihtsalt.</string>
+    <string name="home_meet_jitsi_warning">Uue ruumi alustamiseks peab peremees sisse logima. Puuduta „Olen peremees“, logi sisse ja alusta koosolekut rakenduses, seejärel puuduta „Valmis“. Kui ruum on juba olemas, liitu lihtsalt.</string>
     <string name="home_meet_jitsi_password_note">Märkus: parooliga kaitstud ruumid ei pruugi selles rakenduses avaneda — kasuta paroolita ruumi või teist serverit.</string>
     <string name="home_meet_jitsi_host">Olen peremees</string>
     <string name="home_join">Liitu kõnega</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Ühendamine…</string>
     <string name="call_connected">Ühendatud</string>
+    <string name="call_ending">Kõne lõpetamine…</string>
     <string name="call_mute">Vaigista mikrofon</string>
     <string name="call_unmute">Lülita mikrofon sisse</string>
     <string name="call_leave">Lõpeta kõne</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Ühendus katkes — ühendan automaatselt uuesti…</string>
     <string name="call_pip_enter">Minimeeri pilt-pildis režiimi</string>
     <string name="call_host_setup_title">Peremehe sisselogimine</string>
-    <string name="call_host_setup_body">Logi sisse Google\'i, GitHubi või Facebookiga ja alusta koosolekut. Seejärel puuduta „Valmis”.</string>
+    <string name="call_host_setup_body">Logi serverisse sisse ja alusta koosolekut. Seejärel puuduta „Valmis”.</string>
     <string name="call_host_setup_done">Valmis</string>
     <string name="call_placeholder_title">Aktiivset kõnet pole</string>
     <string name="call_placeholder_body">Sisesta ruumi nimi ja liitu interkomi alustamiseks.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Teated aktiivse interkomikõne kohta</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Ühendatud</string>
+    <string name="notification_ending">Kõne lõpetamine…</string>
     <string name="notification_connecting">Ühendamine…</string>
     <string name="notification_reconnecting">Ühendan uuesti…</string>
     <string name="notification_mute">Vaigista</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Rakenduse keel</string>
     <string name="language_system">Süsteemi keel</string>
     <string name="language_close">Sulge</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Ühendust ei õnnestunud luua. Kontrolli serveri aadressi ja internetiühendust.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Rakenduse teave</string>
+    <string name="app_info_title">Rakenduse teave</string>
+    <string name="app_info_name">Rakenduse nimi: %1$s</string>
+    <string name="app_info_version">Versioon: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Väljalaskekuupäev: %1$s</string>
+    <string name="app_info_min_android">Minimaalne Android: %1$s</string>
+    <string name="app_info_sdk">Siht- / kompileerimise SDK: %1$s</string>
+    <string name="app_info_close">Sulge</string>
 </resources>

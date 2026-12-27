@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">ex. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Necesar doar pentru serverele cu autentificare JWT</string>
     <string name="home_meet_jitsi_title">Acest server necesită o gazdă autentificată</string>
-    <string name="home_meet_jitsi_warning">Pentru a începe o cameră nouă, gazda trebuie să se autentifice în browser. Atinge „Eu sunt gazda”, autentifică-te și începe întâlnirea, apoi întoarce-te aici și alătură-te ca participant. Dacă camera există deja, alătură-te pur și simplu.</string>
+    <string name="home_meet_jitsi_warning">Pentru a începe o cameră nouă, gazda trebuie să se autentifice. Atinge „Eu sunt gazda”, autentifică-te și pornește întâlnirea în aplicație, apoi atinge „Gata”. Dacă camera există deja, alătură-te pur și simplu.</string>
     <string name="home_meet_jitsi_password_note">Notă: camerele protejate cu parolă pot să nu se deschidă în această aplicație — folosește o cameră fără parolă sau alt server.</string>
     <string name="home_meet_jitsi_host">Eu sunt gazda</string>
     <string name="home_join">Alătură-te apelului</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Se conectează…</string>
     <string name="call_connected">Conectat</string>
+    <string name="call_ending">Se încheie apelul…</string>
     <string name="call_mute">Dezactivează microfonul</string>
     <string name="call_unmute">Activează microfonul</string>
     <string name="call_leave">Încheie apelul</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Conexiune pierdută — reconectare automată…</string>
     <string name="call_pip_enter">Minimizează în imagine-în-imagine</string>
     <string name="call_host_setup_title">Autentificare gazdă</string>
-    <string name="call_host_setup_body">Autentifică-te cu Google, GitHub sau Facebook și începe întâlnirea. Apoi atinge „Gata”.</string>
+    <string name="call_host_setup_body">Autentifică-te pe server și pornește întâlnirea. Apoi atinge „Gata”.</string>
     <string name="call_host_setup_done">Gata</string>
     <string name="call_placeholder_title">Niciun apel activ</string>
     <string name="call_placeholder_body">Introdu numele camerei și alătură-te pentru a porni interfonul.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Notificări despre un apel de interfon activ</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Conectat</string>
+    <string name="notification_ending">Se încheie apelul…</string>
     <string name="notification_connecting">Se conectează…</string>
     <string name="notification_reconnecting">Se reconectează…</string>
     <string name="notification_mute">Dezactivează sunetul</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Limba aplicației</string>
     <string name="language_system">Limba sistemului</string>
     <string name="language_close">Închide</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Nu s-a putut conecta. Verifică adresa serverului și conexiunea la internet.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Informații despre aplicație</string>
+    <string name="app_info_title">Informații despre aplicație</string>
+    <string name="app_info_name">Numele aplicației: %1$s</string>
+    <string name="app_info_version">Versiune: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Data lansării: %1$s</string>
+    <string name="app_info_min_android">Android minim: %1$s</string>
+    <string name="app_info_sdk">SDK țintă / compilare: %1$s</string>
+    <string name="app_info_close">Închide</string>
 </resources>

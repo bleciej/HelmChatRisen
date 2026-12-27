@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">pvz. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Reikalingas tik serveriams su JWT autentifikavimu</string>
     <string name="home_meet_jitsi_title">Šiam serveriui reikia prisijungusio šeimininko</string>
-    <string name="home_meet_jitsi_warning">Norint pradėti naują kambarį, šeimininkas turi prisijungti naršyklėje. Bakstelėkite „Aš esu šeimininkas“, prisijunkite ir pradėkite susitikimą, tada grįžkite čia ir prisijunkite kaip dalyvis. Jei kambarys jau yra, tiesiog prisijunkite.</string>
+    <string name="home_meet_jitsi_warning">Norint pradėti naują kambarį, šeimininkas turi prisijungti. Bakstelėkite „Aš esu šeimininkas“, prisijunkite ir pradėkite susitikimą programėlėje, tada bakstelėkite „Atlikta“. Jei kambarys jau yra, tiesiog prisijunkite.</string>
     <string name="home_meet_jitsi_password_note">Pastaba: slaptažodžiu apsaugotos patalpos šioje programoje gali neatsidaryti — naudokite patalpą be slaptažodžio arba kitą serverį.</string>
     <string name="home_meet_jitsi_host">Aš esu šeimininkas</string>
     <string name="home_join">Prisijungti prie skambučio</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Jungiamasi…</string>
     <string name="call_connected">Prisijungta</string>
+    <string name="call_ending">Baigiamas skambutis…</string>
     <string name="call_mute">Nutildyti mikrofoną</string>
     <string name="call_unmute">Įjungti mikrofoną</string>
     <string name="call_leave">Baigti skambutį</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Ryšys nutrūko — jungiamasi automatiškai…</string>
     <string name="call_pip_enter">Sumažinti į vaizdą vaizde</string>
     <string name="call_host_setup_title">Šeimininko prisijungimas</string>
-    <string name="call_host_setup_body">Prisijunkite per Google, GitHub ar Facebook ir pradėkite susitikimą. Tada bakstelėkite „Atlikta“.</string>
+    <string name="call_host_setup_body">Prisijunkite prie serverio ir pradėkite susitikimą. Tada bakstelėkite „Atlikta“.</string>
     <string name="call_host_setup_done">Atlikta</string>
     <string name="call_placeholder_title">Nėra aktyvaus skambučio</string>
     <string name="call_placeholder_body">Įveskite patalpos pavadinimą ir prisijunkite, kad pradėtumėte interkomą.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Pranešimai apie aktyvų interkomo skambutį</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Prisijungta</string>
+    <string name="notification_ending">Baigiamas skambutis…</string>
     <string name="notification_connecting">Jungiamasi…</string>
     <string name="notification_reconnecting">Jungiamasi iš naujo…</string>
     <string name="notification_mute">Nutildyti</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Programos kalba</string>
     <string name="language_system">Sistemos kalba</string>
     <string name="language_close">Uždaryti</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Nepavyko prisijungti. Patikrinkite serverio adresą ir interneto ryšį.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Programėlės informacija</string>
+    <string name="app_info_title">Programėlės informacija</string>
+    <string name="app_info_name">Programėlės pavadinimas: %1$s</string>
+    <string name="app_info_version">Versija: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Išleidimo data: %1$s</string>
+    <string name="app_info_min_android">Minimali „Android“ versija: %1$s</string>
+    <string name="app_info_sdk">Tikslinis / kompiliavimo SDK: %1$s</string>
+    <string name="app_info_close">Uždaryti</string>
 </resources>

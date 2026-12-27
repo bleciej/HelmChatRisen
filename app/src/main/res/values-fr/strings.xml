@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">ex. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Requis uniquement par les serveurs avec authentification JWT</string>
     <string name="home_meet_jitsi_title">Ce serveur nécessite un hôte connecté</string>
-    <string name="home_meet_jitsi_warning">Pour démarrer un nouveau salon, l\'hôte doit se connecter dans le navigateur. Touchez « Je suis l\'hôte », connectez-vous et démarrez la réunion, puis revenez ici et rejoignez en tant que participant. Si le salon existe déjà, rejoignez-le simplement.</string>
+    <string name="home_meet_jitsi_warning">Pour démarrer un nouveau salon, l\'hôte doit se connecter. Touchez « Je suis l\'hôte », connectez-vous et démarrez la réunion dans l\'application, puis touchez « Terminé ». Si le salon existe déjà, rejoignez-le simplement.</string>
     <string name="home_meet_jitsi_password_note">Remarque : les salons protégés par mot de passe peuvent ne pas s\'ouvrir dans cette application — utilisez un salon sans mot de passe ou un autre serveur.</string>
     <string name="home_meet_jitsi_host">Je suis l\'hôte</string>
     <string name="home_join">Rejoindre l\'appel</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Connexion…</string>
     <string name="call_connected">Connecté</string>
+    <string name="call_ending">Fin de l\'appel…</string>
     <string name="call_mute">Couper le microphone</string>
     <string name="call_unmute">Activer le microphone</string>
     <string name="call_leave">Terminer l\'appel</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Connexion perdue — reconnexion automatique…</string>
     <string name="call_pip_enter">Réduire en image dans l\'image</string>
     <string name="call_host_setup_title">Connexion de l\'hôte</string>
-    <string name="call_host_setup_body">Connectez-vous avec Google, GitHub ou Facebook et démarrez la réunion. Appuyez ensuite sur « Terminé ».</string>
+    <string name="call_host_setup_body">Connectez-vous sur le serveur et démarrez la réunion. Appuyez ensuite sur « Terminé ».</string>
     <string name="call_host_setup_done">Terminé</string>
     <string name="call_placeholder_title">Aucun appel actif</string>
     <string name="call_placeholder_body">Saisissez un nom de salon et rejoignez pour démarrer l\'intercom.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Notifications concernant un appel intercom actif</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Connecté</string>
+    <string name="notification_ending">Fin de l\'appel…</string>
     <string name="notification_connecting">Connexion…</string>
     <string name="notification_reconnecting">Reconnexion…</string>
     <string name="notification_mute">Couper</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Langue de l\'application</string>
     <string name="language_system">Langue du système</string>
     <string name="language_close">Fermer</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Impossible de se connecter. Vérifiez l\'adresse du serveur et votre connexion Internet.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Infos sur l\'application</string>
+    <string name="app_info_title">Infos sur l\'application</string>
+    <string name="app_info_name">Nom de l\'application : %1$s</string>
+    <string name="app_info_version">Version : %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK : %1$s</string>
+    <string name="app_info_release_date">Date de sortie : %1$s</string>
+    <string name="app_info_min_android">Android minimum : %1$s</string>
+    <string name="app_info_sdk">SDK cible / compilation : %1$s</string>
+    <string name="app_info_close">Fermer</string>
 </resources>

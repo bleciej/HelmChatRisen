@@ -129,8 +129,7 @@ data class CallScreenState(
  * @param onEnterPictureInPicture invoked when the rider minimizes the call.
  * @param hostSetup whether Jitsi's own sign-in UI must stay interactive.
  * @param onHostSetupDone invoked when the rider finishes the host sign-in step.
- * @param onHostSetup invoked when the rider wants to start the room as its host in the system
- *   browser while the participant waits in Jitsi's lobby.
+ * @param onHostSetup invoked when the rider wants to start the room as its host in the app.
  * @param onMediaPrevious invoked when the rider skips to the previous background track.
  * @param onMediaPlayPause invoked when the rider pauses or resumes background playback.
  * @param onMediaNext invoked when the rider skips to the next background track.
@@ -213,7 +212,7 @@ fun CallScreen(
  * @param onLeaveCall invoked when the rider ends the call.
  * @param onInvite invoked when the rider shares the room invitation.
  * @param onEnterPictureInPicture invoked when the rider minimizes the call.
- * @param onHostSetup invoked when the rider starts the room as its host in the system browser.
+ * @param onHostSetup invoked when the rider starts the room as its host in the app.
  * @param onMediaPrevious invoked when the rider skips to the previous background track.
  * @param onMediaPlayPause invoked when the rider pauses or resumes background playback.
  * @param onMediaNext invoked when the rider skips to the next background track.
@@ -648,8 +647,8 @@ private fun PipCallContent(
 }
 
 /**
- * Host-setup overlay for meet.jit.si. The Jitsi UI stays visible in the middle so the rider can
- * complete Jitsi's own moderator sign-in. The header and footer are the only opaque parts, and all
+ * Host-setup overlay that keeps the Jitsi UI visible so the rider can complete the server's
+ * moderator sign-in inside the app. The header and footer are the only opaque parts, and all
  * controls are disabled while the call is ending.
  *
  * @param state the call status and leave state displayed to the rider.

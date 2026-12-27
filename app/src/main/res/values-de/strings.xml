@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">z. B. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Nur für Server mit JWT-Authentifizierung erforderlich</string>
     <string name="home_meet_jitsi_title">Dieser Server benötigt einen angemeldeten Gastgeber</string>
-    <string name="home_meet_jitsi_warning">Um einen neuen Raum zu starten, muss sich der Gastgeber im Browser anmelden. Tippe auf „Ich bin der Gastgeber“, melde dich an und starte das Meeting, dann komm hierher zurück und tritt als Teilnehmer bei. Wenn der Raum bereits existiert, tritt einfach bei.</string>
+    <string name="home_meet_jitsi_warning">Um einen neuen Raum zu starten, muss sich der Gastgeber anmelden. Tippe auf „Ich bin der Gastgeber“, melde dich an und starte das Meeting in der App, und tippe dann auf „Fertig“. Wenn der Raum bereits existiert, tritt einfach bei.</string>
     <string name="home_meet_jitsi_password_note">Hinweis: Passwortgeschützte Räume lassen sich in dieser App möglicherweise nicht öffnen — verwende einen Raum ohne Passwort oder einen anderen Server.</string>
     <string name="home_meet_jitsi_host">Ich bin der Gastgeber</string>
     <string name="home_join">Anruf beitreten</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Verbinden…</string>
     <string name="call_connected">Verbunden</string>
+    <string name="call_ending">Anruf wird beendet…</string>
     <string name="call_mute">Mikrofon stummschalten</string>
     <string name="call_unmute">Mikrofon aktivieren</string>
     <string name="call_leave">Anruf beenden</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Verbindung verloren — automatischer Neuaufbau…</string>
     <string name="call_pip_enter">In Bild-in-Bild minimieren</string>
     <string name="call_host_setup_title">Gastgeber-Anmeldung</string>
-    <string name="call_host_setup_body">Melde dich mit Google, GitHub oder Facebook an und starte das Meeting. Tippe dann auf „Fertig“.</string>
+    <string name="call_host_setup_body">Melde dich auf dem Server an und starte das Meeting. Tippe dann auf „Fertig“.</string>
     <string name="call_host_setup_done">Fertig</string>
     <string name="call_placeholder_title">Kein aktiver Anruf</string>
     <string name="call_placeholder_body">Gib einen Raumnamen ein und tritt bei, um das Intercom zu starten.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Benachrichtigungen zu einem aktiven Intercom-Anruf</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Verbunden</string>
+    <string name="notification_ending">Anruf wird beendet…</string>
     <string name="notification_connecting">Verbinden…</string>
     <string name="notification_reconnecting">Verbindung wird wiederhergestellt…</string>
     <string name="notification_mute">Stumm</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">App-Sprache</string>
     <string name="language_system">Systemsprache</string>
     <string name="language_close">Schließen</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Verbindung fehlgeschlagen. Prüfe die Serveradresse und deine Internetverbindung.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">App-Info</string>
+    <string name="app_info_title">App-Info</string>
+    <string name="app_info_name">App-Name: %1$s</string>
+    <string name="app_info_version">Version: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Veröffentlichungsdatum: %1$s</string>
+    <string name="app_info_min_android">Minimales Android: %1$s</string>
+    <string name="app_info_sdk">Ziel- / Kompilierungs-SDK: %1$s</string>
+    <string name="app_info_close">Schließen</string>
 </resources>

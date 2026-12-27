@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">ör. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Yalnızca JWT kimlik doğrulaması kullanan sunucular için gerekli</string>
     <string name="home_meet_jitsi_title">Bu sunucu oturum açmış bir ev sahibi gerektirir</string>
-    <string name="home_meet_jitsi_warning">Yeni bir oda başlatmak için ev sahibinin tarayıcıda oturum açması gerekir. “Ben ev sahibiyim” seçeneğine dokunun, oturum açın ve toplantıyı başlatın, ardından buraya dönüp katılımcı olarak katılın. Oda zaten varsa doğrudan katılın.</string>
+    <string name="home_meet_jitsi_warning">Yeni bir oda başlatmak için ev sahibinin oturum açması gerekir. “Ev sahibiyim” seçeneğine dokunun, oturum açın ve toplantıyı uygulamada başlatın, ardından “Bitti”ye dokunun. Oda zaten varsa, doğrudan katılın.</string>
     <string name="home_meet_jitsi_password_note">Not: parola korumalı odalar bu uygulamada açılmayabilir — parolasız bir oda veya başka bir sunucu kullanın.</string>
     <string name="home_meet_jitsi_host">Ben ev sahibiyim</string>
     <string name="home_join">Görüşmeye katıl</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Bağlanıyor…</string>
     <string name="call_connected">Bağlandı</string>
+    <string name="call_ending">Arama sonlandırılıyor…</string>
     <string name="call_mute">Mikrofonu kapat</string>
     <string name="call_unmute">Mikrofonu aç</string>
     <string name="call_leave">Görüşmeyi bitir</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Bağlantı kesildi — otomatik olarak yeniden bağlanılıyor…</string>
     <string name="call_pip_enter">Resim içinde resme küçült</string>
     <string name="call_host_setup_title">Ev sahibi oturumu</string>
-    <string name="call_host_setup_body">Google, GitHub veya Facebook ile oturum açın ve toplantıyı başlatın. Ardından „Bitti”ye dokunun.</string>
+    <string name="call_host_setup_body">Sunucuda oturum açın ve toplantıyı başlatın. Ardından “Bitti”ye dokunun.</string>
     <string name="call_host_setup_done">Bitti</string>
     <string name="call_placeholder_title">Etkin görüşme yok</string>
     <string name="call_placeholder_body">Bir oda adı girin ve interkomu başlatmak için katılın.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Etkin interkom görüşmesiyle ilgili bildirimler</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Bağlandı</string>
+    <string name="notification_ending">Arama sonlandırılıyor…</string>
     <string name="notification_connecting">Bağlanıyor…</string>
     <string name="notification_reconnecting">Yeniden bağlanıyor…</string>
     <string name="notification_mute">Sessize al</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Uygulama dili</string>
     <string name="language_system">Sistem dili</string>
     <string name="language_close">Kapat</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Bağlanılamadı. Sunucu adresini ve internet bağlantınızı kontrol edin.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Uygulama bilgisi</string>
+    <string name="app_info_title">Uygulama bilgisi</string>
+    <string name="app_info_name">Uygulama adı: %1$s</string>
+    <string name="app_info_version">Sürüm: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Yayın tarihi: %1$s</string>
+    <string name="app_info_min_android">Minimum Android: %1$s</string>
+    <string name="app_info_sdk">Hedef / derleme SDK: %1$s</string>
+    <string name="app_info_close">Kapat</string>
 </resources>

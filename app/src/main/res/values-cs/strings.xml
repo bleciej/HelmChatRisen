@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">např. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Vyžadují pouze servery s autentizací JWT</string>
     <string name="home_meet_jitsi_title">Tento server vyžaduje přihlášeného hostitele</string>
-    <string name="home_meet_jitsi_warning">Pro zahájení nové místnosti se musí hostitel přihlásit v prohlížeči. Klepněte na „Jsem hostitel“, přihlaste se a zahajte schůzku, poté se sem vraťte a připojte se jako účastník. Pokud místnost již existuje, stačí se připojit.</string>
+    <string name="home_meet_jitsi_warning">Pro zahájení nové místnosti se musí hostitel přihlásit. Klepněte na „Jsem hostitel“, přihlaste se a zahajte schůzku v aplikaci, poté klepněte na „Hotovo“. Pokud místnost již existuje, stačí se připojit.</string>
     <string name="home_meet_jitsi_password_note">Poznámka: místnosti chráněné heslem se v této aplikaci nemusí otevřít — použijte místnost bez hesla nebo jiný server.</string>
     <string name="home_meet_jitsi_host">Jsem hostitel</string>
     <string name="home_join">Připojit se k hovoru</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Připojování…</string>
     <string name="call_connected">Připojeno</string>
+    <string name="call_ending">Ukončování hovoru…</string>
     <string name="call_mute">Ztlumit mikrofon</string>
     <string name="call_unmute">Zapnout mikrofon</string>
     <string name="call_leave">Ukončit hovor</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Spojení ztraceno — automaticky se připojuji znovu…</string>
     <string name="call_pip_enter">Minimalizovat do okna Picture-in-Picture</string>
     <string name="call_host_setup_title">Přihlášení hostitele</string>
-    <string name="call_host_setup_body">Přihlaste se přes Google, GitHub nebo Facebook a zahajte schůzku. Poté klepněte na „Hotovo“.</string>
+    <string name="call_host_setup_body">Přihlaste se na serveru a zahajte schůzku. Poté klepněte na „Hotovo“.</string>
     <string name="call_host_setup_done">Hotovo</string>
     <string name="call_placeholder_title">Žádný aktivní hovor</string>
     <string name="call_placeholder_body">Zadejte název místnosti a připojte se pro spuštění interkomu.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Oznámení o aktivním hovoru interkomu</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Připojeno</string>
+    <string name="notification_ending">Ukončování hovoru…</string>
     <string name="notification_connecting">Připojování…</string>
     <string name="notification_reconnecting">Znovu se připojuji…</string>
     <string name="notification_mute">Ztlumit</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Jazyk aplikace</string>
     <string name="language_system">Jazyk systému</string>
     <string name="language_close">Zavřít</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Nepodařilo se připojit. Zkontrolujte adresu serveru a připojení k internetu.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Informace o aplikaci</string>
+    <string name="app_info_title">Informace o aplikaci</string>
+    <string name="app_info_name">Název aplikace: %1$s</string>
+    <string name="app_info_version">Verze: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Datum vydání: %1$s</string>
+    <string name="app_info_min_android">Minimální Android: %1$s</string>
+    <string name="app_info_sdk">Cílové / kompilační SDK: %1$s</string>
+    <string name="app_info_close">Zavřít</string>
 </resources>

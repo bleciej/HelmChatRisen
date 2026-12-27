@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">piem. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Nepieciešams tikai serveriem ar JWT autentifikāciju</string>
     <string name="home_meet_jitsi_title">Šim serverim ir nepieciešams pieteicies saimnieks</string>
-    <string name="home_meet_jitsi_warning">Lai sāktu jaunu telpu, saimniekam jāpiesakās pārlūkā. Pieskarieties “Esmu saimnieks”, piesakieties un sāciet sapulci, pēc tam atgriezieties šeit un pievienojieties kā dalībnieks. Ja telpa jau pastāv, vienkārši pievienojieties.</string>
+    <string name="home_meet_jitsi_warning">Lai sāktu jaunu telpu, saimniekam jāpierakstās. Pieskarieties “Esmu saimnieks”, pierakstieties un sāciet sapulci lietotnē, pēc tam pieskarieties “Gatavs”. Ja telpa jau pastāv, vienkārši pievienojieties.</string>
     <string name="home_meet_jitsi_password_note">Piezīme: ar paroli aizsargātas telpas šajā lietotnē var neatslēgties — izmantojiet telpu bez paroles vai citu serveri.</string>
     <string name="home_meet_jitsi_host">Esmu saimnieks</string>
     <string name="home_join">Pievienoties zvanam</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Savieno…</string>
     <string name="call_connected">Savienots</string>
+    <string name="call_ending">Beidz zvanu…</string>
     <string name="call_mute">Izslēgt mikrofonu</string>
     <string name="call_unmute">Ieslēgt mikrofonu</string>
     <string name="call_leave">Beigt zvanu</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Savienojums pārtraukts — automātiski savienojas atkārtoti…</string>
     <string name="call_pip_enter">Minimizēt uz attēlu attēlā</string>
     <string name="call_host_setup_title">Saimnieka pieteikšanās</string>
-    <string name="call_host_setup_body">Piesakieties ar Google, GitHub vai Facebook un sāciet sanāksmi. Pēc tam pieskarieties „Gatavs”.</string>
+    <string name="call_host_setup_body">Pierakstieties serverī un sāciet sapulci. Pēc tam pieskarieties “Gatavs”.</string>
     <string name="call_host_setup_done">Gatavs</string>
     <string name="call_placeholder_title">Nav aktīva zvana</string>
     <string name="call_placeholder_body">Ievadiet telpas nosaukumu un pievienojieties, lai sāktu interkomu.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Paziņojumi par aktīvu interkoma zvanu</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Savienots</string>
+    <string name="notification_ending">Beidz zvanu…</string>
     <string name="notification_connecting">Savieno…</string>
     <string name="notification_reconnecting">Atkārtoti savienojas…</string>
     <string name="notification_mute">Izslēgt skaņu</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Lietotnes valoda</string>
     <string name="language_system">Sistēmas valoda</string>
     <string name="language_close">Aizvērt</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Neizdevās izveidot savienojumu. Pārbaudiet servera adresi un interneta savienojumu.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Lietotnes informācija</string>
+    <string name="app_info_title">Lietotnes informācija</string>
+    <string name="app_info_name">Lietotnes nosaukums: %1$s</string>
+    <string name="app_info_version">Versija: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Izlaišanas datums: %1$s</string>
+    <string name="app_info_min_android">Minimālais Android: %1$s</string>
+    <string name="app_info_sdk">Mērķa / kompilācijas SDK: %1$s</string>
+    <string name="app_info_close">Aizvērt</string>
 </resources>

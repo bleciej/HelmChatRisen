@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">esim. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Tarvitaan vain palvelimilla, joissa on JWT-todennus</string>
     <string name="home_meet_jitsi_title">Tämä palvelin vaatii kirjautuneen isännän</string>
-    <string name="home_meet_jitsi_warning">Uuden huoneen aloittamiseksi isännän täytyy kirjautua selaimessa. Napauta ”Olen isäntä”, kirjaudu sisään ja aloita kokous, palaa sitten tänne ja liity osallistujana. Jos huone on jo olemassa, liity vain mukaan.</string>
+    <string name="home_meet_jitsi_warning">Uuden huoneen aloittamiseksi isännän täytyy kirjautua sisään. Napauta ”Olen isäntä”, kirjaudu sisään ja aloita kokous sovelluksessa, napauta sitten ”Valmis”. Jos huone on jo olemassa, liity vain.</string>
     <string name="home_meet_jitsi_password_note">Huomautus: salasanalla suojatut huoneet eivät ehkä avaudu tässä sovelluksessa — käytä huonetta ilman salasanaa tai toista palvelinta.</string>
     <string name="home_meet_jitsi_host">Olen isäntä</string>
     <string name="home_join">Liity puheluun</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Yhdistetään…</string>
     <string name="call_connected">Yhdistetty</string>
+    <string name="call_ending">Päätetään puhelua…</string>
     <string name="call_mute">Mykistä mikrofoni</string>
     <string name="call_unmute">Kytke mikrofoni päälle</string>
     <string name="call_leave">Lopeta puhelu</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Yhteys katkesi — yhdistetään automaattisesti uudelleen…</string>
     <string name="call_pip_enter">Pienennä kuva-kuvassa-tilaan</string>
     <string name="call_host_setup_title">Isännän kirjautuminen</string>
-    <string name="call_host_setup_body">Kirjaudu sisään Googlella, GitHubilla tai Facebookilla ja aloita kokous. Napauta sitten ”Valmis”.</string>
+    <string name="call_host_setup_body">Kirjaudu palvelimelle ja aloita kokous. Napauta sitten ”Valmis”.</string>
     <string name="call_host_setup_done">Valmis</string>
     <string name="call_placeholder_title">Ei aktiivista puhelua</string>
     <string name="call_placeholder_body">Anna huoneen nimi ja liity käynnistääksesi intercomin.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Ilmoitukset aktiivisesta intercom-puhelusta</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Yhdistetty</string>
+    <string name="notification_ending">Päätetään puhelua…</string>
     <string name="notification_connecting">Yhdistetään…</string>
     <string name="notification_reconnecting">Yhdistetään uudelleen…</string>
     <string name="notification_mute">Mykistä</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Sovelluksen kieli</string>
     <string name="language_system">Järjestelmän kieli</string>
     <string name="language_close">Sulje</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Yhteyttä ei voitu muodostaa. Tarkista palvelimen osoite ja internetyhteytesi.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Sovelluksen tiedot</string>
+    <string name="app_info_title">Sovelluksen tiedot</string>
+    <string name="app_info_name">Sovelluksen nimi: %1$s</string>
+    <string name="app_info_version">Versio: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Julkaisupäivä: %1$s</string>
+    <string name="app_info_min_android">Vähimmäis-Android: %1$s</string>
+    <string name="app_info_sdk">Kohde- / käännös-SDK: %1$s</string>
+    <string name="app_info_close">Sulje</string>
 </resources>

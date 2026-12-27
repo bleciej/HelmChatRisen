@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">例如 eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">仅使用 JWT 身份验证的服务器需要</string>
     <string name="home_meet_jitsi_title">此服务器需要已登录的主持人</string>
-    <string name="home_meet_jitsi_warning">要开始新房间，主持人必须在浏览器中登录。点按“我是主持人”，登录并开始会议，然后返回此处以参与者身份加入。如果房间已经存在，直接加入即可。</string>
+    <string name="home_meet_jitsi_warning">要开始新房间，主持人必须登录。点按“我是主持人”，登录并在应用中开始会议，然后点按“完成”。如果房间已经存在，直接加入即可。</string>
     <string name="home_meet_jitsi_password_note">注意：受密码保护的房间可能无法在此应用中打开——请使用无密码房间或其他服务器。</string>
     <string name="home_meet_jitsi_host">我是主持人</string>
     <string name="home_join">加入通话</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">正在连接…</string>
     <string name="call_connected">已连接</string>
+    <string name="call_ending">正在结束通话…</string>
     <string name="call_mute">静音麦克风</string>
     <string name="call_unmute">取消麦克风静音</string>
     <string name="call_leave">结束通话</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">连接中断——正在自动重新连接…</string>
     <string name="call_pip_enter">最小化为画中画</string>
     <string name="call_host_setup_title">主持人登录</string>
-    <string name="call_host_setup_body">使用 Google、GitHub 或 Facebook 登录并开始会议，然后点击“完成”。</string>
+    <string name="call_host_setup_body">在服务器上登录并开始会议，然后点按“完成”。</string>
     <string name="call_host_setup_done">完成</string>
     <string name="call_placeholder_title">无活动通话</string>
     <string name="call_placeholder_body">输入房间名称并加入以启动对讲。</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">有关活动对讲通话的通知</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">已连接</string>
+    <string name="notification_ending">正在结束通话…</string>
     <string name="notification_connecting">正在连接…</string>
     <string name="notification_reconnecting">正在重新连接…</string>
     <string name="notification_mute">静音</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">应用语言</string>
     <string name="language_system">系统默认</string>
     <string name="language_close">关闭</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">无法连接。请检查服务器地址和互联网连接。</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">应用信息</string>
+    <string name="app_info_title">应用信息</string>
+    <string name="app_info_name">应用名称：%1$s</string>
+    <string name="app_info_version">版本：%1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK：%1$s</string>
+    <string name="app_info_release_date">发布日期：%1$s</string>
+    <string name="app_info_min_android">最低 Android 版本：%1$s</string>
+    <string name="app_info_sdk">目标/编译 SDK：%1$s</string>
+    <string name="app_info_close">关闭</string>
 </resources>

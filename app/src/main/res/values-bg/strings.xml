@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">напр. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Изисква се само от сървъри с JWT удостоверяване</string>
     <string name="home_meet_jitsi_title">Този сървър изисква влязъл домакин</string>
-    <string name="home_meet_jitsi_warning">За да започнете нова стая, домакинът трябва да влезе в браузъра. Докоснете „Аз съм домакинът“, влезте и започнете срещата, след което се върнете тук и се присъединете като участник. Ако стаята вече съществува, просто се присъединете.</string>
+    <string name="home_meet_jitsi_warning">За да започнете нова стая, домакинът трябва да влезе. Докоснете „Аз съм домакинът“, влезте и започнете срещата в приложението, след което докоснете „Готово“. Ако стаята вече съществува, просто се присъединете.</string>
     <string name="home_meet_jitsi_password_note">Забележка: стаите със парола може да не се отворят в това приложение — използвайте стая без парола или друг сървър.</string>
     <string name="home_meet_jitsi_host">Аз съм домакинът</string>
     <string name="home_join">Присъедини се към разговора</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Свързване…</string>
     <string name="call_connected">Свързано</string>
+    <string name="call_ending">Прекратяване на обаждането…</string>
     <string name="call_mute">Заглуши микрофона</string>
     <string name="call_unmute">Включи микрофона</string>
     <string name="call_leave">Край на разговора</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Връзката е загубена — автоматично повторно свързване…</string>
     <string name="call_pip_enter">Минимизиране в картина в картина</string>
     <string name="call_host_setup_title">Вход за домакин</string>
-    <string name="call_host_setup_body">Влезте с Google, GitHub или Facebook и започнете срещата. След това докоснете „Готово“.</string>
+    <string name="call_host_setup_body">Влезте на сървъра и започнете срещата. След това докоснете „Готово“.</string>
     <string name="call_host_setup_done">Готово</string>
     <string name="call_placeholder_title">Няма активен разговор</string>
     <string name="call_placeholder_body">Въведете име на стая и се присъединете, за да стартирате интеркома.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Известия за активен интерком разговор</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Свързано</string>
+    <string name="notification_ending">Прекратяване на обаждането…</string>
     <string name="notification_connecting">Свързване…</string>
     <string name="notification_reconnecting">Повторно свързване…</string>
     <string name="notification_mute">Заглуши</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Език на приложението</string>
     <string name="language_system">Език на системата</string>
     <string name="language_close">Затвори</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Неуспешно свързване. Проверете адреса на сървъра и интернет връзката си.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Информация за приложението</string>
+    <string name="app_info_title">Информация за приложението</string>
+    <string name="app_info_name">Име на приложението: %1$s</string>
+    <string name="app_info_version">Версия: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Дата на издаване: %1$s</string>
+    <string name="app_info_min_android">Минимален Android: %1$s</string>
+    <string name="app_info_sdk">Целев / компилационен SDK: %1$s</string>
+    <string name="app_info_close">Затвори</string>
 </resources>

@@ -420,6 +420,8 @@ class JitsiCallManager {
      * @param token an optional JWT for token-auth servers.
      * @param awaitingModerator `true` when the deployment needs a signed-in host, so the rider may
      *   legitimately wait in Jitsi's lobby instead of hitting a stalled join.
+     * @param hostSetup `true` when the rider is signing in as the room host inside the embedded
+     *   Jitsi UI, so the prejoin/auth UI must not be suppressed.
      * @throws IllegalArgumentException when [roomName] is blank.
      */
     fun join(
@@ -430,6 +432,7 @@ class JitsiCallManager {
         isMuted: Boolean = false,
         token: String? = null,
         awaitingModerator: Boolean = false,
+        hostSetup: Boolean = false,
     ) {
         require(roomName.isNotBlank()) { "Room name cannot be empty" }
 
@@ -490,6 +493,7 @@ class JitsiCallManager {
                 displayName = displayName,
                 isMuted = isMuted,
                 token = token,
+                hostSetup = hostSetup,
             )
 
             if (isRestoredView) {
@@ -809,6 +813,7 @@ class JitsiCallManager {
      * @param displayName the rider's display name, or `null` to use [DEFAULT_DISPLAY_NAME].
      * @param isMuted `true` to start with the microphone muted.
      * @param token an optional JWT for token-auth servers.
+     * @param hostSetup `true` when the rider must be able to complete server sign-in in-app.
      * @return the options passed to [JitsiMeetView.join].
      */
     fun buildConferenceOptions(
@@ -817,6 +822,7 @@ class JitsiCallManager {
         displayName: String? = null,
         isMuted: Boolean = false,
         token: String? = null,
+        hostSetup: Boolean = false,
     ): JitsiMeetConferenceOptions {
         return buildConferenceOptions(
             roomName = roomName,
@@ -824,6 +830,7 @@ class JitsiCallManager {
             displayName = displayName,
             isMuted = isMuted,
             token = token,
+            hostSetup = hostSetup,
             flagSink = null,
         )
     }
@@ -836,6 +843,7 @@ class JitsiCallManager {
      * @param displayName the rider's display name, or `null` to use [DEFAULT_DISPLAY_NAME].
      * @param isMuted `true` to start with the microphone muted.
      * @param token an optional JWT for token-auth servers.
+     * @param hostSetup `true` when the rider must be able to complete server sign-in in-app.
      * @param flagSink optional sink populated with feature flags applied by this builder.
      * @return the options passed to [JitsiMeetView.join].
      */
@@ -845,11 +853,13 @@ class JitsiCallManager {
         displayName: String? = null,
         isMuted: Boolean = false,
         token: String? = null,
+        hostSetup: Boolean = false,
         flagSink: MutableMap<String, Boolean>? = null,
     ): JitsiMeetConferenceOptions {
         val builder = applySharedAudioOnlyOptions(
             builder = JitsiMeetConferenceOptions.Builder(),
             serverUrl = serverUrl,
+            hostSetup = hostSetup,
             flagSink = flagSink,
         )
             .setRoom(roomName)
@@ -909,12 +919,14 @@ class JitsiCallManager {
      *
      * @param builder the builder receiving the shared settings.
      * @param serverUrl the server URL to sanitize and apply.
+     * @param hostSetup `true` when server sign-in UI must remain available.
      * @param flagSink optional sink populated with feature flags applied by this builder.
      * @return [builder] for chaining.
      */
     private fun applySharedAudioOnlyOptions(
         builder: JitsiMeetConferenceOptions.Builder,
         serverUrl: String,
+        hostSetup: Boolean = false,
         flagSink: MutableMap<String, Boolean>? = null,
     ): JitsiMeetConferenceOptions.Builder {
         val sanitizedServerUrl = sanitizeServerUrl(serverUrl)
@@ -932,8 +944,8 @@ class JitsiCallManager {
             // Low-bandwidth / car mode: never receive remote video and skip prejoin/welcome.
             .setConfigOverride("startLastN", 0)
             .setConfigOverride("channelLastN", 0)
-            .setConfigOverride("startCarMode", true)
-            .setConfigOverride("prejoinPageEnabled", false)
+            .setConfigOverride("startCarMode", !hostSetup)
+            .setConfigOverride("prejoinPageEnabled", !hostSetup)
             .setConfigOverride("enableWelcomePage", false)
             .setConfigOverride("opusMaxAverageBitrate", OPUS_MAX_AVERAGE_BITRATE)
             .setConfigOverride("stereo", false)

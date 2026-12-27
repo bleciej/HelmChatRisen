@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">bijv. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Alleen vereist voor servers met JWT-authenticatie</string>
     <string name="home_meet_jitsi_title">Deze server heeft een aangemelde host nodig</string>
-    <string name="home_meet_jitsi_warning">Om een nieuwe kamer te starten, moet de host zich in de browser aanmelden. Tik op “Ik ben de host”, meld je aan en start de vergadering, kom dan hier terug en neem deel als deelnemer. Als de kamer al bestaat, kun je gewoon deelnemen.</string>
+    <string name="home_meet_jitsi_warning">Om een nieuwe kamer te starten, moet de host zich aanmelden. Tik op “Ik ben de host”, meld je aan en start de vergadering in de app, en tik daarna op “Gereed”. Als de kamer al bestaat, kun je gewoon deelnemen.</string>
     <string name="home_meet_jitsi_password_note">Let op: kamers met een wachtwoord openen mogelijk niet in deze app — gebruik een kamer zonder wachtwoord of een andere server.</string>
     <string name="home_meet_jitsi_host">Ik ben de host</string>
     <string name="home_join">Deelnemen aan gesprek</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Verbinden…</string>
     <string name="call_connected">Verbonden</string>
+    <string name="call_ending">Oproep beëindigen…</string>
     <string name="call_mute">Microfoon dempen</string>
     <string name="call_unmute">Microfoon inschakelen</string>
     <string name="call_leave">Gesprek beëindigen</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Verbinding verbroken — automatisch opnieuw verbinden…</string>
     <string name="call_pip_enter">Minimaliseren naar picture-in-picture</string>
     <string name="call_host_setup_title">Aanmelden als host</string>
-    <string name="call_host_setup_body">Meld je aan met Google, GitHub of Facebook en start de vergadering. Tik daarna op ‘Gereed’.</string>
+    <string name="call_host_setup_body">Meld je aan op de server en start de vergadering. Tik daarna op “Gereed”.</string>
     <string name="call_host_setup_done">Gereed</string>
     <string name="call_placeholder_title">Geen actief gesprek</string>
     <string name="call_placeholder_body">Voer een kamernaam in en neem deel om de intercom te starten.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Meldingen over een actief intercomgesprek</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Verbonden</string>
+    <string name="notification_ending">Oproep beëindigen…</string>
     <string name="notification_connecting">Verbinden…</string>
     <string name="notification_reconnecting">Opnieuw verbinden…</string>
     <string name="notification_mute">Dempen</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">App-taal</string>
     <string name="language_system">Systeemtaal</string>
     <string name="language_close">Sluiten</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Kan geen verbinding maken. Controleer het serveradres en je internetverbinding.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">App-info</string>
+    <string name="app_info_title">App-info</string>
+    <string name="app_info_name">App-naam: %1$s</string>
+    <string name="app_info_version">Versie: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Releasedatum: %1$s</string>
+    <string name="app_info_min_android">Minimale Android-versie: %1$s</string>
+    <string name="app_info_sdk">Doel- / compile-SDK: %1$s</string>
+    <string name="app_info_close">Sluiten</string>
 </resources>

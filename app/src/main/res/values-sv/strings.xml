@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">t.ex. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Krävs endast av servrar med JWT-autentisering</string>
     <string name="home_meet_jitsi_title">Den här servern kräver en inloggad värd</string>
-    <string name="home_meet_jitsi_warning">För att starta ett nytt rum måste värden logga in i webbläsaren. Tryck på ”Jag är värden”, logga in och starta mötet, kom sedan tillbaka hit och anslut som deltagare. Om rummet redan finns kan du bara ansluta.</string>
+    <string name="home_meet_jitsi_warning">För att starta ett nytt rum måste värden logga in. Tryck på ”Jag är värden”, logga in och starta mötet i appen och tryck sedan på ”Klart”. Om rummet redan finns är det bara att gå med.</string>
     <string name="home_meet_jitsi_password_note">Obs: lösenordsskyddade rum kanske inte öppnas i den här appen — använd ett rum utan lösenord eller en annan server.</string>
     <string name="home_meet_jitsi_host">Jag är värden</string>
     <string name="home_join">Anslut till samtal</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Ansluter…</string>
     <string name="call_connected">Ansluten</string>
+    <string name="call_ending">Avslutar samtal…</string>
     <string name="call_mute">Stäng av mikrofonen</string>
     <string name="call_unmute">Slå på mikrofonen</string>
     <string name="call_leave">Avsluta samtal</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Anslutningen bröts — återansluter automatiskt…</string>
     <string name="call_pip_enter">Minimera till bild-i-bild</string>
     <string name="call_host_setup_title">Värdinloggning</string>
-    <string name="call_host_setup_body">Logga in med Google, GitHub eller Facebook och starta mötet. Tryck sedan på ”Klart”.</string>
+    <string name="call_host_setup_body">Logga in på servern och starta mötet. Tryck sedan på ”Klart”.</string>
     <string name="call_host_setup_done">Klart</string>
     <string name="call_placeholder_title">Inget aktivt samtal</string>
     <string name="call_placeholder_body">Ange ett rumsnamn och anslut för att starta intercomen.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Aviseringar om ett aktivt intercomsamtal</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Ansluten</string>
+    <string name="notification_ending">Avslutar samtal…</string>
     <string name="notification_connecting">Ansluter…</string>
     <string name="notification_reconnecting">Återansluter…</string>
     <string name="notification_mute">Tysta</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Appens språk</string>
     <string name="language_system">Systemets språk</string>
     <string name="language_close">Stäng</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Det gick inte att ansluta. Kontrollera serveradressen och din internetanslutning.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Appinformation</string>
+    <string name="app_info_title">Appinformation</string>
+    <string name="app_info_name">Appnamn: %1$s</string>
+    <string name="app_info_version">Version: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Utgivningsdatum: %1$s</string>
+    <string name="app_info_min_android">Minsta Android-version: %1$s</string>
+    <string name="app_info_sdk">Mål- / kompilerings-SDK: %1$s</string>
+    <string name="app_info_close">Stäng</string>
 </resources>

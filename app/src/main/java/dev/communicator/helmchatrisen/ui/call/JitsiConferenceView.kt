@@ -79,6 +79,7 @@ fun JitsiConferenceView(
                             isMuted = isMuted,
                             token = token,
                             awaitingModerator = awaitingModerator,
+                            hostSetup = interactive,
                         )
                     } else {
                         Timber.w("Skipping Jitsi join while the previous call is still ending")

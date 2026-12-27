@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">npr. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Potrebno samo za poslužitelje s JWT autentifikacijom</string>
     <string name="home_meet_jitsi_title">Ovaj poslužitelj zahtijeva prijavljenog domaćina</string>
-    <string name="home_meet_jitsi_warning">Za pokretanje nove sobe domaćin se mora prijaviti u pregledniku. Dodirni „Ja sam domaćin”, prijavi se i pokreni sastanak, zatim se vrati ovdje i pridruži se kao sudionik. Ako soba već postoji, jednostavno se pridruži.</string>
+    <string name="home_meet_jitsi_warning">Za pokretanje nove sobe domaćin se mora prijaviti. Dodirnite „Ja sam domaćin”, prijavite se i pokrenite sastanak u aplikaciji, a zatim dodirnite „Gotovo”. Ako soba već postoji, jednostavno se pridružite.</string>
     <string name="home_meet_jitsi_password_note">Napomena: sobe zaštićene lozinkom možda se neće otvoriti u ovoj aplikaciji — koristi sobu bez lozinke ili drugi poslužitelj.</string>
     <string name="home_meet_jitsi_host">Ja sam domaćin</string>
     <string name="home_join">Pridruži se razgovoru</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Povezivanje…</string>
     <string name="call_connected">Povezano</string>
+    <string name="call_ending">Završavanje poziva…</string>
     <string name="call_mute">Isključi mikrofon</string>
     <string name="call_unmute">Uključi mikrofon</string>
     <string name="call_leave">Završi razgovor</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">Veza je prekinuta — automatsko ponovno povezivanje…</string>
     <string name="call_pip_enter">Smanji u sliku u slici</string>
     <string name="call_host_setup_title">Prijava domaćina</string>
-    <string name="call_host_setup_body">Prijavi se putem Googlea, GitHuba ili Facebooka i pokreni sastanak. Zatim dodirni „Gotovo”.</string>
+    <string name="call_host_setup_body">Prijavite se na poslužitelj i pokrenite sastanak. Zatim dodirnite „Gotovo”.</string>
     <string name="call_host_setup_done">Gotovo</string>
     <string name="call_placeholder_title">Nema aktivnog razgovora</string>
     <string name="call_placeholder_body">Unesi naziv sobe i pridruži se da pokreneš interkom.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Obavijesti o aktivnom interkom razgovoru</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Povezano</string>
+    <string name="notification_ending">Završavanje poziva…</string>
     <string name="notification_connecting">Povezivanje…</string>
     <string name="notification_reconnecting">Ponovno povezivanje…</string>
     <string name="notification_mute">Isključi zvuk</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Jezik aplikacije</string>
     <string name="language_system">Jezik sustava</string>
     <string name="language_close">Zatvori</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Povezivanje nije uspjelo. Provjerite adresu poslužitelja i internetsku vezu.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Informacije o aplikaciji</string>
+    <string name="app_info_title">Informacije o aplikaciji</string>
+    <string name="app_info_name">Naziv aplikacije: %1$s</string>
+    <string name="app_info_version">Verzija: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Datum izdanja: %1$s</string>
+    <string name="app_info_min_android">Minimalni Android: %1$s</string>
+    <string name="app_info_sdk">Ciljni / kompajlirani SDK: %1$s</string>
+    <string name="app_info_close">Zatvori</string>
 </resources>

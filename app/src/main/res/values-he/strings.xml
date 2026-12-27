@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">למשל eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">נדרש רק בשרתים עם אימות JWT</string>
     <string name="home_meet_jitsi_title">שרת זה דורש מארח מחובר</string>
-    <string name="home_meet_jitsi_warning">כדי להתחיל חדר חדש, המארח חייב להתחבר בדפדפן. הקש על „אני המארח”, התחבר והתחל את הפגישה, ואז חזור לכאן והצטרף כמשתתף. אם החדר כבר קיים, פשוט הצטרף.</string>
+    <string name="home_meet_jitsi_warning">כדי להתחיל חדר חדש, המארח חייב להתחבר. הקש על „אני המארח”, התחבר והתחל את הפגישה באפליקציה, ואז הקש על „סיום”. אם החדר כבר קיים, פשוט הצטרף.</string>
     <string name="home_meet_jitsi_password_note">הערה: חדרים מוגנים בסיסמה עשויים שלא להיפתח באפליקציה זו — השתמש בחדר ללא סיסמה או בשרת אחר.</string>
     <string name="home_meet_jitsi_host">אני המארח</string>
     <string name="home_join">הצטרף לשיחה</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">מתחבר…</string>
     <string name="call_connected">מחובר</string>
+    <string name="call_ending">מסיים שיחה…</string>
     <string name="call_mute">השתק מיקרופון</string>
     <string name="call_unmute">הפעל מיקרופון</string>
     <string name="call_leave">סיים שיחה</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">החיבור נותק — מתחבר מחדש אוטומטית…</string>
     <string name="call_pip_enter">מזער לתמונה בתוך תמונה</string>
     <string name="call_host_setup_title">התחברות מארח</string>
-    <string name="call_host_setup_body">התחבר עם Google, GitHub או Facebook והתחל את הפגישה. לאחר מכן הקש על „סיום”.</string>
+    <string name="call_host_setup_body">התחבר לשרת והתחל את הפגישה. לאחר מכן הקש על „סיום”.</string>
     <string name="call_host_setup_done">סיום</string>
     <string name="call_placeholder_title">אין שיחה פעילה</string>
     <string name="call_placeholder_body">הזן שם חדר והצטרף כדי להתחיל את האינטרקום.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">התראות על שיחת אינטרקום פעילה</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">מחובר</string>
+    <string name="notification_ending">מסיים שיחה…</string>
     <string name="notification_connecting">מתחבר…</string>
     <string name="notification_reconnecting">מתחבר מחדש…</string>
     <string name="notification_mute">השתק</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">שפת האפליקציה</string>
     <string name="language_system">שפת המערכת</string>
     <string name="language_close">סגור</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">לא ניתן להתחבר. בדוק את כתובת השרת ואת חיבור האינטרנט שלך.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">פרטי האפליקציה</string>
+    <string name="app_info_title">פרטי האפליקציה</string>
+    <string name="app_info_name">שם האפליקציה: %1$s</string>
+    <string name="app_info_version">גרסה: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">תאריך פרסום: %1$s</string>
+    <string name="app_info_min_android">גרסת Android מינימלית: %1$s</string>
+    <string name="app_info_sdk">SDK יעד / הידור: %1$s</string>
+    <string name="app_info_close">סגור</string>
 </resources>

@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">例: eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">JWT 認証を使用するサーバーでのみ必要です</string>
     <string name="home_meet_jitsi_title">このサーバーにはサインイン済みのホストが必要です</string>
-    <string name="home_meet_jitsi_warning">新しいルームを開始するには、ホストがブラウザでサインインする必要があります。「ホストです」をタップしてサインインし、ミーティングを開始してから、ここに戻って参加者として参加してください。ルームがすでに存在する場合は、そのまま参加してください。</string>
+    <string name="home_meet_jitsi_warning">新しいルームを開始するには、ホストがサインインする必要があります。「ホストです」をタップしてサインインし、アプリでミーティングを開始してから「完了」をタップしてください。ルームがすでに存在する場合は、そのまま参加してください。</string>
     <string name="home_meet_jitsi_password_note">注意: パスワード保護されたルームはこのアプリで開けない場合があります。パスワードなしのルームか別のサーバーを使用してください。</string>
     <string name="home_meet_jitsi_host">ホストです</string>
     <string name="home_join">通話に参加</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">接続中…</string>
     <string name="call_connected">接続済み</string>
+    <string name="call_ending">通話を終了しています…</string>
     <string name="call_mute">マイクをミュート</string>
     <string name="call_unmute">マイクのミュートを解除</string>
     <string name="call_leave">通話を終了</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">接続が切断されました — 自動的に再接続しています…</string>
     <string name="call_pip_enter">ピクチャーインピクチャーに最小化</string>
     <string name="call_host_setup_title">ホストのサインイン</string>
-    <string name="call_host_setup_body">Google、GitHub、または Facebook でサインインし、ミーティングを開始します。その後「完了」をタップしてください。</string>
+    <string name="call_host_setup_body">サーバーにサインインしてミーティングを開始してください。その後「完了」をタップしてください。</string>
     <string name="call_host_setup_done">完了</string>
     <string name="call_placeholder_title">通話中ではありません</string>
     <string name="call_placeholder_body">ルーム名を入力して参加し、インターコムを開始します。</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">アクティブなインターコム通話に関する通知</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">接続済み</string>
+    <string name="notification_ending">通話を終了しています…</string>
     <string name="notification_connecting">接続中…</string>
     <string name="notification_reconnecting">再接続中…</string>
     <string name="notification_mute">ミュート</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">アプリの言語</string>
     <string name="language_system">システムのデフォルト</string>
     <string name="language_close">閉じる</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">接続できませんでした。サーバーアドレスとインターネット接続を確認してください。</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">アプリ情報</string>
+    <string name="app_info_title">アプリ情報</string>
+    <string name="app_info_name">アプリ名: %1$s</string>
+    <string name="app_info_version">バージョン: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">リリース日: %1$s</string>
+    <string name="app_info_min_android">最低対応 Android: %1$s</string>
+    <string name="app_info_sdk">ターゲット / コンパイル SDK: %1$s</string>
+    <string name="app_info_close">閉じる</string>
 </resources>

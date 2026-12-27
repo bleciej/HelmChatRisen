@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">np. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Wymagany tylko przez serwery z autoryzacją JWT</string>
     <string name="home_meet_jitsi_title">Ten serwer wymaga zalogowanego gospodarza</string>
-    <string name="home_meet_jitsi_warning">Aby rozpocząć nowy pokój, gospodarz musi zalogować się w przeglądarce. Dotknij „Jestem gospodarzem”, zaloguj się i rozpocznij spotkanie, a potem wróć tutaj i dołącz jako uczestnik. Jeśli pokój już istnieje, po prostu dołącz.</string>
+    <string name="home_meet_jitsi_warning">Aby rozpocząć nowy pokój, gospodarz musi się zalogować. Dotknij „Jestem gospodarzem”, zaloguj się i rozpocznij spotkanie w aplikacji, a następnie dotknij „Gotowe”. Jeśli pokój już istnieje, po prostu dołącz.</string>
     <string name="home_meet_jitsi_password_note">Uwaga: pokoje zabezpieczone hasłem mogą nie dać się otworzyć w tej aplikacji — użyj pokoju bez hasła lub innego serwera.</string>
     <string name="home_meet_jitsi_host">Jestem gospodarzem</string>
     <string name="home_join">Dołącz do rozmowy</string>
@@ -48,7 +48,7 @@
     <string name="call_reconnecting_hint">Utracono połączenie — łączę ponownie automatycznie…</string>
     <string name="call_pip_enter">Minimalizuj do okna Picture-in-Picture</string>
     <string name="call_host_setup_title">Logowanie gospodarza</string>
-    <string name="call_host_setup_body">Zaloguj się przez Google, GitHub lub Facebook i rozpocznij spotkanie. Następnie dotknij „Gotowe”.</string>
+    <string name="call_host_setup_body">Zaloguj się na serwerze i rozpocznij spotkanie. Następnie dotknij „Gotowe”.</string>
     <string name="call_host_setup_done">Gotowe</string>
     <string name="call_placeholder_title">Brak aktywnej rozmowy</string>
     <string name="call_placeholder_body">Wpisz nazwę pokoju i dołącz, aby rozpocząć interkom.</string>

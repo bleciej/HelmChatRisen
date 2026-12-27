@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">pl. eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">Csak JWT-hitelesítést használó szervereknél szükséges</string>
     <string name="home_meet_jitsi_title">Ez a szerver bejelentkezett házigazdát igényel</string>
-    <string name="home_meet_jitsi_warning">Új szoba indításához a házigazdának a böngészőben kell bejelentkeznie. Koppints az „Én vagyok a házigazda” gombra, jelentkezz be és indítsd el a megbeszélést, majd gyere vissza és csatlakozz résztvevőként. Ha a szoba már létezik, egyszerűen csatlakozz.</string>
+    <string name="home_meet_jitsi_warning">Új szoba indításához a házigazdának be kell jelentkeznie. Koppints az „Én vagyok a házigazda” gombra, jelentkezz be, és indítsd el a megbeszélést az alkalmazásban, majd koppints a „Kész” gombra. Ha a szoba már létezik, egyszerűen csatlakozz.</string>
     <string name="home_meet_jitsi_password_note">Megjegyzés: a jelszóval védett szobák ebben az alkalmazásban nem feltétlenül nyílnak meg — használj jelszó nélküli szobát vagy másik szervert.</string>
     <string name="home_meet_jitsi_host">Én vagyok a házigazda</string>
     <string name="home_join">Csatlakozás a híváshoz</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">Csatlakozás…</string>
     <string name="call_connected">Csatlakozva</string>
+    <string name="call_ending">Hívás befejezése…</string>
     <string name="call_mute">Mikrofon némítása</string>
     <string name="call_unmute">Mikrofon bekapcsolása</string>
     <string name="call_leave">Hívás befejezése</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">A kapcsolat megszakadt — automatikus újracsatlakozás…</string>
     <string name="call_pip_enter">Kicsinyítés kép a képben módba</string>
     <string name="call_host_setup_title">Házigazda bejelentkezés</string>
-    <string name="call_host_setup_body">Jelentkezzen be Google, GitHub vagy Facebook fiókkal, és indítsa el a megbeszélést. Ezután koppintson a „Kész” gombra.</string>
+    <string name="call_host_setup_body">Jelentkezz be a szerverre, és indítsd el a megbeszélést. Ezután koppints a „Kész” gombra.</string>
     <string name="call_host_setup_done">Kész</string>
     <string name="call_placeholder_title">Nincs aktív hívás</string>
     <string name="call_placeholder_body">Add meg a szoba nevét és csatlakozz az interkom indításához.</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">Értesítések az aktív interkomhívásról</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">Csatlakozva</string>
+    <string name="notification_ending">Hívás befejezése…</string>
     <string name="notification_connecting">Csatlakozás…</string>
     <string name="notification_reconnecting">Újracsatlakozás…</string>
     <string name="notification_mute">Némítás</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">Alkalmazás nyelve</string>
     <string name="language_system">Rendszer nyelve</string>
     <string name="language_close">Bezárás</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">Nem sikerült csatlakozni. Ellenőrizd a szerver címét és az internetkapcsolatot.</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">Alkalmazásinformáció</string>
+    <string name="app_info_title">Alkalmazásinformáció</string>
+    <string name="app_info_name">Alkalmazás neve: %1$s</string>
+    <string name="app_info_version">Verzió: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">Kiadás dátuma: %1$s</string>
+    <string name="app_info_min_android">Minimális Android: %1$s</string>
+    <string name="app_info_sdk">Cél- / fordítási SDK: %1$s</string>
+    <string name="app_info_close">Bezárás</string>
 </resources>

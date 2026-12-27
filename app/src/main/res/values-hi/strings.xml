@@ -19,7 +19,7 @@
     <string name="home_jwt_placeholder">जैसे eyJhbGciOiJIUzI1NiIs…</string>
     <string name="home_jwt_support">केवल JWT प्रमाणीकरण वाले सर्वर के लिए आवश्यक</string>
     <string name="home_meet_jitsi_title">इस सर्वर के लिए साइन-इन किया हुआ होस्ट आवश्यक है</string>
-    <string name="home_meet_jitsi_warning">नया कमरा शुरू करने के लिए होस्ट को ब्राउज़र में साइन इन करना होगा। “मैं होस्ट हूँ” पर टैप करें, साइन इन करें और मीटिंग शुरू करें, फिर यहाँ वापस आकर प्रतिभागी के रूप में शामिल हों। अगर कमरा पहले से मौजूद है, तो बस शामिल हो जाएँ।</string>
+    <string name="home_meet_jitsi_warning">नया कमरा शुरू करने के लिए होस्ट को साइन इन करना होगा। “मैं होस्ट हूँ” पर टैप करें, साइन इन करें और ऐप में मीटिंग शुरू करें, फिर “हो गया” पर टैप करें। अगर कमरा पहले से मौजूद है, तो बस जुड़ जाएँ।</string>
     <string name="home_meet_jitsi_password_note">नोट: पासवर्ड से सुरक्षित कमरे इस ऐप में नहीं खुल सकते — बिना पासवर्ड वाला कमरा या दूसरा सर्वर उपयोग करें।</string>
     <string name="home_meet_jitsi_host">मैं होस्ट हूँ</string>
     <string name="home_join">कॉल में शामिल हों</string>
@@ -30,6 +30,7 @@
     <!-- Call screen -->
     <string name="call_connecting">कनेक्ट हो रहा है…</string>
     <string name="call_connected">कनेक्टेड</string>
+    <string name="call_ending">कॉल समाप्त हो रही है…</string>
     <string name="call_mute">माइक्रोफ़ोन म्यूट करें</string>
     <string name="call_unmute">माइक्रोफ़ोन अनम्यूट करें</string>
     <string name="call_leave">कॉल समाप्त करें</string>
@@ -47,7 +48,7 @@
     <string name="call_reconnecting_hint">कनेक्शन टूट गया — स्वचालित रूप से फिर से कनेक्ट हो रहा है…</string>
     <string name="call_pip_enter">पिक्चर-इन-पिक्चर में छोटा करें</string>
     <string name="call_host_setup_title">होस्ट साइन-इन</string>
-    <string name="call_host_setup_body">Google, GitHub या Facebook से साइन इन करें और मीटिंग शुरू करें। फिर “पूर्ण” पर टैप करें।</string>
+    <string name="call_host_setup_body">सर्वर पर साइन इन करें और मीटिंग शुरू करें। फिर “हो गया” पर टैप करें।</string>
     <string name="call_host_setup_done">पूर्ण</string>
     <string name="call_placeholder_title">कोई सक्रिय कॉल नहीं</string>
     <string name="call_placeholder_body">कमरे का नाम दर्ज करें और इंटरकॉम शुरू करने के लिए शामिल हों।</string>
@@ -63,6 +64,7 @@
     <string name="notification_channel_description">सक्रिय इंटरकॉम कॉल के बारे में सूचनाएँ</string>
     <string name="notification_title">HelmChat — %1$s</string>
     <string name="notification_connected">कनेक्टेड</string>
+    <string name="notification_ending">कॉल समाप्त हो रही है…</string>
     <string name="notification_connecting">कनेक्ट हो रहा है…</string>
     <string name="notification_reconnecting">फिर से कनेक्ट हो रहा है…</string>
     <string name="notification_mute">म्यूट</string>
@@ -93,5 +95,16 @@
     <string name="language_dialog_title">ऐप भाषा</string>
     <string name="language_system">सिस्टम डिफ़ॉल्ट</string>
     <string name="language_close">बंद करें</string>
-        <string name="call_error_connect_timeout">Could not connect. Check the server address and your internet connection.</string>
+        <string name="call_error_connect_timeout">कनेक्ट नहीं हो सका। सर्वर पता और अपना इंटरनेट कनेक्शन जांचें।</string>
+
+    <!-- Application info dialog -->
+    <string name="app_info_button">ऐप जानकारी</string>
+    <string name="app_info_title">ऐप जानकारी</string>
+    <string name="app_info_name">ऐप का नाम: %1$s</string>
+    <string name="app_info_version">संस्करण: %1$s</string>
+    <string name="app_info_jitsi_sdk">Jitsi SDK: %1$s</string>
+    <string name="app_info_release_date">रिलीज़ तिथि: %1$s</string>
+    <string name="app_info_min_android">न्यूनतम Android: %1$s</string>
+    <string name="app_info_sdk">लक्ष्य / संकलन SDK: %1$s</string>
+    <string name="app_info_close">बंद करें</string>
 </resources>

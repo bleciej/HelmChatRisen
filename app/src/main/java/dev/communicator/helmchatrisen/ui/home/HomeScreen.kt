@@ -951,7 +951,10 @@ private fun JoinCard(
             AnimatedVisibility(visible = state.conferenceAuthRequired && state.jwtToken.isBlank()) {
                 Column {
                     Spacer(Modifier.height(20.dp))
-                    HostSignInPrompt(onHostSetup = onHostSetup)
+                    HostSignInPrompt(
+                        onHostSetup = onHostSetup,
+                        enabled = state.canJoin,
+                    )
                 }
             }
 
@@ -1016,13 +1019,17 @@ private fun JoinCard(
  * Explains that the selected server needs a signed-in host and offers the browser sign-in.
  *
  * A server with an authenticated moderator only lets guests join a room that a host has already
- * started. The embedded Jitsi UI cannot finish the OAuth sign-in those servers use, so the host
- * action leaves the app and continues in the system browser.
+ * started. Starting that room requires the moderator to sign in, which is done in the in-app
+ * host setup flow.
  *
- * @param onHostSetup opens the current room in the browser for host sign-in.
+ * @param onHostSetup starts the in-app host sign-in flow for the current room.
+ * @param enabled whether the host action can be started.
  */
 @Composable
-private fun HostSignInPrompt(onHostSetup: () -> Unit) {
+private fun HostSignInPrompt(
+    onHostSetup: () -> Unit,
+    enabled: Boolean = true,
+) {
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.error.copy(alpha = 0.08f),
@@ -1059,6 +1066,7 @@ private fun HostSignInPrompt(onHostSetup: () -> Unit) {
             Spacer(Modifier.height(12.dp))
             Button(
                 onClick = onHostSetup,
+                enabled = enabled,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 64.dp),

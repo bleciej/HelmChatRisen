@@ -39,7 +39,7 @@ object ServerAuthProbe {
     private val CONFIG_MARKER = Regex("""(?:var|let|const)\s+config\s*=""")
 
     /** Matches an active (not commented out) secure-domain or token-auth setting. */
-    private val AUTH_KEY = Regex("""\b(?:tokenAuthUrl|authdomain|anonymousdomain)\s*:""")
+    private val AUTH_KEY = Regex("""\b(?:tokenAuthUrl|authdomain|anonymousdomain|authurl|verifyfqdn)\s*:""")
 
     /** Removes block comments, so documented-but-disabled settings are ignored. */
     private val BLOCK_COMMENT = Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL)
